@@ -22,7 +22,7 @@
     });
   }
 
-  function ask(note) {
+  function ask(note, infoOnly) {
     return new Promise(function (done) {
       var wrap = document.createElement('div');
       wrap.setAttribute('role', 'dialog');
@@ -38,11 +38,12 @@
         '<button style="font:inherit;cursor:pointer;padding:8px 16px;border-radius:999px;border:0;background:#101218;color:#F4F6F9;font-weight:600">들어가기</button>' +
         '</div></form>';
       var form = wrap.querySelector('form'), input = wrap.querySelector('input');
+      if (infoOnly) { input.remove(); form.querySelector('button:not([data-x])').remove(); }
       function end(v) { wrap.remove(); done(v); }
       form.addEventListener('submit', function (e) { e.preventDefault(); end(input.value); });
       wrap.querySelector('[data-x]').addEventListener('click', function () { end(null); });
       (document.body || document.documentElement).appendChild(wrap);
-      setTimeout(function () { input.focus(); }, 30);
+      setTimeout(function () { if (!infoOnly) input.focus(); }, 30);
     });
   }
 
@@ -56,7 +57,7 @@
       try { r = await api('check'); } catch (e) { forget(); return false; }
       if (r.ok) { try { sessionStorage.setItem(KEY, pw); } catch (e) {} return true; }
       forget();
-      if (r.status === 503) { await ask('작업자 비밀번호가 아직 설정되지 않았어요. (Cloudflare 설정 필요)'); return false; }
+      if (r.status === 503) { await ask('Cloudflare에서 작업자 비밀번호를 아직 읽지 못했어요. 설정을 확인해 주세요.', true); return false; }
       note = '비밀번호가 맞지 않아요. 다시 입력해 주세요.';
     }
     return false;
