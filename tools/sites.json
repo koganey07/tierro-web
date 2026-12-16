@@ -146,16 +146,7 @@
         "video/trailer01.mp4": "ec6bee7a1c45864a17bd94581e5c93b2b96887c935e92eadacc0d631fc73af3f",
         "video/trailer02.mp4": "5f85acfa489ce9e043fbc281b9df40fc194f080c7812d698b9f0c6e3f2277314",
         "video/trailer03.mp4": "97cfc8577305db1adf8b346bd528e02a2801453376661e8062e713da0bae065e"
-      },
-      "manual_prefixes": [
-        "toon/ep01/sheets/",
-        "toon/ep02/sheets/",
-        "toon/ep03/sheets/",
-        "toon/ep04/sheets/",
-        "toon/ep05/sheets/",
-        "toon/ep06/sheets/",
-        "toon/ep07/sheets/"
-      ]
+      }
     }
   },
   "links": {
@@ -167,7 +158,8 @@
     "https://koganey07.github.io/go/hell/": "/hell/",
     "https://koganey07.github.io/go/sipo/": "/sipo/",
     "https://koganey07.github.io/go/omel/": "/omel/",
-    "https://koganey07.github.io/go/bc/": "/bc/"
+    "https://koganey07.github.io/go/bc/": "/bc/",
+    "https://koganey07.github.io/go/tbs/": "/tbs/"
   },
   "_help": {
     "own_media": "사이트에 직접 올린(압축한) 파일. 값은 그 파일에 해당하는 아티팩트 쪽 sha256. 아티팩트 쪽 sha가 이 값과 같으면 바뀌지 않은 것으로 봄",
