@@ -10,11 +10,32 @@
         "video/milktea_lover.mp4": "2059122bae980c661ec0dd4253a621cf69316b7b239c29ec8e33fca318a5432d",
         "video/zipper_kid.mp4": "7dc27627b03fd3b7d3e3e0d90c1523237f5d626655c689900fb76a0460e3bcc4"
       },
-      "synced_version": "1797267353-79d4",
-      "name": "스튜디오 홈"
+      "synced_version": "1797398490-5f6f",
+      "name": "스튜디오 홈",
+      "count": [
+        "/",
+        "메인 · Main"
+      ]
+    },
+    "star": {
+      "name": "황도 12궁 이러쿵저러쿵",
+      "artifact": "7b03682e-f754-4e3d-8ac2-3011cd94c24c",
+      "synced_version": "1797391297-3130",
+      "count": [
+        "/go/star/",
+        "황도 12궁 이러쿵저러쿵"
+      ],
+      "og_title": "황도 12궁 이러쿵저러쿵 · 티에로 스튜디오",
+      "description": "황도를 따라 사는 열두 별자리. 수호신과 수호성을 등에 업고도, 오늘도 서로 디스는 기본.",
+      "og_image": "/img/star-cover.jpg",
+      "icon": "/img/twin-y.png"
     }
   },
-  "links": {},
+  "links": {
+    "https://claude.ai/artifact/JBKL8Bm89jenwTFvrTBTZo": "/",
+    "https://koganey07.github.io/me/": "/me/",
+    "https://koganey07.github.io/go/star/": "/star/"
+  },
   "_help": {
     "own_media": "사이트에 직접 올린(압축한) 파일. 값은 그 파일에 해당하는 아티팩트 쪽 sha256. 아티팩트 쪽 sha가 이 값과 같으면 바뀌지 않은 것으로 봄"
   }

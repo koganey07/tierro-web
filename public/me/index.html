@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>작업자 설정 · TIERRO</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 4L14 16L8 28L2 16Z' fill='%2356664F'/%3E%3Cpath d='M24 4L30 16L24 28L18 16Z' fill='%232F5BC2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=IBM+Plex+Sans+KR:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/entry.css">
+<script src="/_tierro/count.js"></script>
+</head><body>
+<main class="stage"><div class="half y"></div><div class="half b"></div><div class="spot"></div>
+<div class="inner">
+<div class="twins" aria-hidden="true"><img src="/img/twin-y.png" alt="" width="625" height="760"><img src="/img/twin-b.png" alt="" width="556" height="760"></div>
+<div class="card">
+<h2>내 방문 제외 · Exclude my visits</h2>
+<p>이 브라우저: <span class="state" id="st"></span></p>
+<p>기기와 브라우저마다 따로 켜 주세요(휴대폰, PC, 다른 브라우저). 브라우저 기록을 지우면 다시 켜야 해요.</p>
+<div class="row"><button class="main" id="on" type="button">제외 켜기</button><button id="off" type="button">제외 끄기</button></div>
+<p><a href="https://tierro.goatcounter.com/" target="_blank" rel="noopener">방문 기록 대시보드 열기 · Stats ↗</a></p>
+</div>
+<script>
+(function(){
+  var st = document.getElementById('st');
+  function show(){ st.textContent = TIERRO.skip() ? '세지 않음 (제외 켜짐)' : '세고 있음 (제외 꺼짐)'; }
+  function set(v){ try{ if(v){ localStorage.setItem('tierro-skip','1'); localStorage.setItem('skipgc','t'); } else { localStorage.removeItem('tierro-skip'); localStorage.removeItem('skipgc'); } }catch(e){} show(); }
+  document.getElementById('on').onclick = function(){ set(true); };
+  document.getElementById('off').onclick = function(){ set(false); };
+  show();
+})();
+</script>
+</div></main>
+</body></html>
