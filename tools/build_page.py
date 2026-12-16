@@ -40,7 +40,8 @@ def main():
 
     cfg = json.load(open(os.path.join(ROOT, 'tools', 'sites.json'), encoding='utf-8'))
     meta = cfg['pages'].get(a.page, {})
-    folder = os.path.join(ROOT, a.page) if a.page else ROOT
+    SITE = os.path.join(ROOT, 'public')
+    folder = os.path.join(SITE, a.page) if a.page else SITE
     frag = open(os.path.join(folder, 'src', 'page.html'), encoding='utf-8').read()
 
     # 앞쪽의 title/meta/link/style 은 <head> 로

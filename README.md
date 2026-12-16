@@ -1,6 +1,6 @@
 # 티에로 스튜디오 웹사이트
 
-Cloudflare Pages에서 돌아가는 정적 사이트예요. 이 저장소가 바뀌면 사이트가 자동으로 다시 배포돼요.
+Cloudflare Workers에서 돌아가는 정적 사이트예요. 이 저장소가 바뀌면 사이트가 자동으로 다시 배포돼요.
 
 ```
 index.html          ← 스튜디오 홈 (자동 생성: 직접 고치지 않기)
@@ -8,7 +8,7 @@ src/page.html       ← 스튜디오 홈 아티팩트 원본 그대로
 img/ video/         ← 스튜디오 홈 이미지·영상
 uv/ tbs/ …          ← (예정) IP별 폴더, 구조는 위와 같음
 _tierro/admin.js    ← 작업자 모드 (아티팩트의 주인 확인·저장을 대신함)
-functions/api/      ← 작업자 패널 저장 기능 (Cloudflare Functions)
+server/api/ + worker/      ← 작업자 패널 저장 기능 (Cloudflare Worker)
 tools/              ← 아티팩트 → 사이트 반영 도구
 _headers            ← 캐시 설정
 ```

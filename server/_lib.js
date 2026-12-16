@@ -1,4 +1,4 @@
-// 작업자 패널 서버 공통 도구 (Cloudflare Pages Functions)
+// 작업자 패널 서버 공통 도구 (Cloudflare Worker)
 // 필요한 비밀 값(Cloudflare 프로젝트 설정 → Variables and Secrets):
 //   ADMIN_PASSWORD  작업자 비밀번호
 //   GITHUB_TOKEN    tierro-web 저장소 Contents 읽기/쓰기 토큰
@@ -76,5 +76,5 @@ export function replaceState(html, stateText) {
 export function pageFile(page) {
   const seg = String(page || '/').replace(/^\/+|\/+$/g, '').replace(/\/index(\.html)?$/, '').replace(/^index(\.html)?$/, '');
   if (seg && !/^[a-z0-9-]+$/.test(seg)) return null;
-  return { seg, path: (seg ? seg + '/' : '') + 'index.html' };
+  return { seg, path: 'public/' + (seg ? seg + '/' : '') + 'index.html' };
 }
