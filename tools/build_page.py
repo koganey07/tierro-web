@@ -63,6 +63,16 @@ def main():
     for old, new in cfg.get('links', {}).items():
         body = body.replace(old, new)
 
+    # 사이트 안의 링크(/로 시작)는 같은 탭에서 열기. 바깥 링크는 그대로 새 탭
+    def same_tab(m):
+        tag = m.group(0)
+        if not re.search(r'\bhref="/(?!/)', tag):
+            return tag
+        tag = re.sub(r'\s+target="_blank"', '', tag)
+        tag = re.sub(r'\s+rel="noopener(?: noreferrer)?"', '', tag)
+        return tag.replace(' (새 탭)', '').replace(' (new tab)', '')
+    body = re.sub(r'<a\b[^>]*>', same_tab, body)
+
     # 공개 설정 합치기 (항목별 3-way): 사이트에서 바꾼 항목은 사이트 값, 나머지는 아티팩트 값
     note = 'ARTIFACT_STATE'
     out_path = os.path.join(folder, 'index.html')

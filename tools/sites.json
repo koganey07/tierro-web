@@ -124,6 +124,38 @@
         "video/ep04.mp4": "249c233f6dafaef2e5a7e3525f39ce5ac1e7fb930204e5907c26647f5e77a40d",
         "video/ep05.mp4": "7a38dedc460d10b5f01a03edf24aa941ea61f96a4c1fe3da6deb6356387990e8"
       }
+    },
+    "tbs": {
+      "name": "탈피의 경계",
+      "artifact": "90f1c610-b491-4633-986f-dd1386249e08",
+      "synced_version": "1796356712-f5e7",
+      "count": [
+        "/go/tbs/",
+        "탈피의 경계"
+      ],
+      "og_title": "탈피의 경계 · 티에로 스튜디오",
+      "description": "인간과 기계 인간의 신체 요소 거래가 합법인 사회, 이식 외과 의사가 '뇌'를 마주하며 삶이 바뀌는 SF 스릴러.",
+      "og_image": "/img/tbs-cover.jpg",
+      "icon": "/img/twin-y.png",
+      "own_media": {
+        "video/ep01.mp4": "fc05a3bc5c93a53bb4308bb740a59a9a39986b1d782fddc6e2f9a6651277fbf8",
+        "video/ep02.mp4": "d3cc265ae8aba45d2fe4725d158e16ba8d27ff8fdab6b6d57b05799d07c835a1",
+        "video/ep03.mp4": "4d0a2d59e553566d0f83518af33720b0acb1408e3c92f835297b8012c1e392e7",
+        "video/ep04.mp4": "8e4f9512e1fd52b45f87150f5e022d0c872566b1758313a23f2add4b08b58e28",
+        "video/ep05.mp4": "0b24e0428f7d50b0757cf1dbec05bb323acb7f91dd4c2763b07337390092327d",
+        "video/trailer01.mp4": "ec6bee7a1c45864a17bd94581e5c93b2b96887c935e92eadacc0d631fc73af3f",
+        "video/trailer02.mp4": "5f85acfa489ce9e043fbc281b9df40fc194f080c7812d698b9f0c6e3f2277314",
+        "video/trailer03.mp4": "97cfc8577305db1adf8b346bd528e02a2801453376661e8062e713da0bae065e"
+      },
+      "manual_prefixes": [
+        "toon/ep01/sheets/",
+        "toon/ep02/sheets/",
+        "toon/ep03/sheets/",
+        "toon/ep04/sheets/",
+        "toon/ep05/sheets/",
+        "toon/ep06/sheets/",
+        "toon/ep07/sheets/"
+      ]
     }
   },
   "links": {
@@ -138,6 +170,7 @@
     "https://koganey07.github.io/go/bc/": "/bc/"
   },
   "_help": {
-    "own_media": "사이트에 직접 올린(압축한) 파일. 값은 그 파일에 해당하는 아티팩트 쪽 sha256. 아티팩트 쪽 sha가 이 값과 같으면 바뀌지 않은 것으로 봄"
+    "own_media": "사이트에 직접 올린(압축한) 파일. 값은 그 파일에 해당하는 아티팩트 쪽 sha256. 아티팩트 쪽 sha가 이 값과 같으면 바뀌지 않은 것으로 봄",
+    "manual_prefixes": "아티팩트에서 꺼내지 않고 사람이 직접 넣는 파일들(웹툰 원고 등). 바뀌면 manual 목록으로 알려 줌"
   }
 }

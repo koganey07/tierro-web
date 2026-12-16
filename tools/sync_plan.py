@@ -40,7 +40,8 @@ def main():
     files = listing['files'] if isinstance(listing, dict) else listing
     cfg = json.load(open(os.path.join(ROOT, 'tools', 'sites.json'), encoding='utf-8'))
     own = cfg['pages'].get(page, {}).get('own_media', {})
-    out = {'fetch': [], 'too_big': [], 'removed': [], 'same': 0}
+    manual = tuple(cfg['pages'].get(page, {}).get('manual_prefixes', []))
+    out = {'fetch': [], 'too_big': [], 'manual': [], 'removed': [], 'same': 0}
     seen = set()
     for f in files:
         p = f['path']
@@ -50,6 +51,8 @@ def main():
         seen.add(os.path.normpath(local))
         if os.path.exists(local) and f.get('sha256') and (own.get(p) == f['sha256'] or sha(local) == f['sha256']):
             out['same'] += 1
+        elif manual and p.startswith(manual):
+            out['manual'].append(p)
         elif f.get('size', 0) > LIMIT:
             out['too_big'].append({'path': p, 'size': f['size']})
         else:

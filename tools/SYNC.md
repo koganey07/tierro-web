@@ -15,7 +15,8 @@
       `python3 tools/place_fetched.py <페이지> <list_files.json> <받은 파일 폴더>`가 sha256으로 찾아
       제자리에 놓음 (`index.html` → `public/<페이지>/src/page.html`, 그 밖의 `p` → `public/<페이지>/p`).
       아티팩트의 `src/page.html`은 오래된 템플릿일 수 있으니 쓰지 않음(게시본 index.html이 기준).
-   3. `too_big`은 꺼낼 수 없으므로 사용자에게 원본을 받아 줄인 뒤 넣고, `own_media`에 아티팩트 쪽 sha256을 기록.
+   3. `manual`은 사람이 직접 넣는 파일(웹툰 원고 등): 바뀌었으면 사용자에게 알리기만 함.
+      `too_big`은 꺼낼 수 없으므로 사용자에게 원본을 받아 줄인 뒤 넣고, `own_media`에 아티팩트 쪽 sha256을 기록.
    4. `removed`는 지우기 전에 사용자에게 확인.
 3. `python3 tools/build_page.py <페이지>`
    - 공개 설정은 항목별로 합침: `tools/base/<페이지>.json`(지난 반영 때 설정)과 비교해 사이트 작업자 패널에서
