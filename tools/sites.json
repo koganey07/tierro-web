@@ -55,6 +55,75 @@
       "description": "인간의 꿈이 사라져 멸망 위기에 처한 드론 메이지 세계.",
       "og_image": "/img/dh-cover.jpg",
       "icon": "/img/twin-y.png"
+    },
+    "hell": {
+      "name": "저승 세계, 헬맵지옥",
+      "artifact": "1ab30f1b-5aaf-4736-ae23-7c6a9a67c8af",
+      "synced_version": "1792379651-ad57",
+      "count": [
+        "/go/hell/",
+        "저승 세계, 헬맵지옥"
+      ],
+      "og_title": "저승 세계, 헬맵지옥 · 티에로 스튜디오",
+      "description": "형벌 도구를 개발하는 지옥, 헬맵지옥 계신랄부 연구원들의 매운맛 연구기.",
+      "og_image": "/img/hm-cover.jpg",
+      "icon": "/img/twin-y.png",
+      "own_media": {
+        "video/op.mp4": "b7f8dd0b704f2479188ed4c360697235bd22bfb54c89d6f9e5336ccf0da26533"
+      }
+    },
+    "sipo": {
+      "name": "시포의 여행",
+      "artifact": "33c7adac-502f-4abd-b2c6-3ef37a84ebb6",
+      "synced_version": "1792382802-5b6f",
+      "count": [
+        "/go/sipo/",
+        "시포의 여행"
+      ],
+      "og_title": "시포의 여행 · 티에로 스튜디오",
+      "description": "상상력을 잃어 노래의 빛이 꺼진 우주에서, 어린 양 시포가 노래로 행성들의 문제를 풀어 가는 이야기.",
+      "og_image": "/img/sipo-cover.jpg",
+      "icon": "/img/twin-y.png",
+      "own_media": {
+        "video/mv.mp4": "cf307315b9459ae8fba3abf708ea29d80b039cd9cdf25128fc62a4794d1c4755"
+      }
+    },
+    "omel": {
+      "name": "0멜른의 부자 되기",
+      "artifact": "c1de979c-0af7-416a-945f-291df221bcfa",
+      "synced_version": "1792392951-2339",
+      "count": [
+        "/go/omel/",
+        "0멜른의 부자 되기"
+      ],
+      "og_title": "0멜른의 부자 되기 · 티에로 스튜디오",
+      "description": "0을 모으면 부자가 될 수 있다고 믿는 가난한 방랑 음악가 0멜른의 여행.",
+      "og_image": "/img/omel-cover2.jpg",
+      "icon": "/img/twin-y.png",
+      "own_media": {
+        "video/sb.mp4": "d1818c3c2d0e9388a63421a57ff5c35081e156fc3e8661a5db49c46b1aabad7f",
+        "video/theme.mp4": "79d89be35683b64f9b974ef3217b35593e3f4cfab482f475867442b368e6e511"
+      }
+    },
+    "bc": {
+      "name": "봉이&찬이",
+      "artifact": "10039894-ff9c-4a73-9191-c0781d7f13be",
+      "synced_version": "1794985030-37e6",
+      "count": [
+        "/go/bc/",
+        "봉이&찬이"
+      ],
+      "og_title": "봉이&찬이 · 티에로 스튜디오",
+      "description": "깃발 광인 봉이와 조련사 찬이의 세상 모든 장소 접수기.",
+      "og_image": "/img/bc-cover.jpg",
+      "icon": "/img/twin-y.png",
+      "own_media": {
+        "video/ep01.mp4": "c073cc865fa9ff83dc165ed8cfe18b7e14423ce8d25d575da9b04f7160ae6dce",
+        "video/ep02.mp4": "fa125dc187a3d1a691aee748f2b91c9a4d7de2a8449413f748307149ffe66c0b",
+        "video/ep03.mp4": "7b0e89e40bcc5436bc5be6c6ab31c00041299f16d5e7c8ef6203709fbb54a857",
+        "video/ep04.mp4": "249c233f6dafaef2e5a7e3525f39ce5ac1e7fb930204e5907c26647f5e77a40d",
+        "video/ep05.mp4": "7a38dedc460d10b5f01a03edf24aa941ea61f96a4c1fe3da6deb6356387990e8"
+      }
     }
   },
   "links": {
@@ -62,7 +131,11 @@
     "https://koganey07.github.io/me/": "/me/",
     "https://koganey07.github.io/go/star/": "/star/",
     "https://koganey07.github.io/go/mom/": "/mom/",
-    "https://koganey07.github.io/go/dh/": "/dh/"
+    "https://koganey07.github.io/go/dh/": "/dh/",
+    "https://koganey07.github.io/go/hell/": "/hell/",
+    "https://koganey07.github.io/go/sipo/": "/sipo/",
+    "https://koganey07.github.io/go/omel/": "/omel/",
+    "https://koganey07.github.io/go/bc/": "/bc/"
   },
   "_help": {
     "own_media": "사이트에 직접 올린(압축한) 파일. 값은 그 파일에 해당하는 아티팩트 쪽 sha256. 아티팩트 쪽 sha가 이 값과 같으면 바뀌지 않은 것으로 봄"

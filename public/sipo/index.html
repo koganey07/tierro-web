@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="상상력을 잃어 노래의 빛이 꺼진 우주에서, 어린 양 시포가 노래로 행성들의 문제를 풀어 가는 이야기.">
+<meta property="og:description" content="상상력을 잃어 노래의 빛이 꺼진 우주에서, 어린 양 시포가 노래로 행성들의 문제를 풀어 가는 이야기.">
+<meta property="og:title" content="시포의 여행 · 티에로 스튜디오">
+<meta property="og:image" content="/img/sipo-cover.jpg">
+<link rel="icon" href="/img/twin-y.png">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<script src="/_tierro/admin.js"></script>
+<script src="/_tierro/count.js"></script>
+<title>시포의 여행</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&family=Fredoka:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: 고요해진 밤하늘 위로 노란 목도리 한 줄기. 포스터형 히어로(오선지가 흐르는 우주) → 탭 → 그 자리에서 열리는 패널 */
+:root{
+  color-scheme:dark;
+  --bg:#0B0E30;        /* 고요해진 우주 */
+  --panel:#141A4A;
+  --panel2:#1D2462;
+  --ink:#F4F1FF;
+  --dim:#9DA2D8;
+  --acc:#FFC22E;       /* 노란 목도리 */
+  --rose:#FF6F91;      /* 어린 왕자의 장미 */
+  --line:rgba(244,241,255,.10);
+  --line2:rgba(244,241,255,.22);
+  --rule:linear-gradient(90deg,#FFC22E,#FF8A5B,#FF6F91,#9F7BFF,#5AC8FA);
+  --hero-bg:radial-gradient(ellipse 70% 60% at 72% 42%,#27307A 0%,#0B0E30 68%);
+  --nav-bg:rgba(11,14,48,.88);
+  --clu:rgba(157,162,216,.05);--edge:rgba(244,241,255,.32);
+  --glow:rgba(255,194,46,.16);--shadow:rgba(0,0,0,.55);--hover:rgba(255,194,46,.05);
+  --page-bg:#FBF7EC;--page-ink:#2A2550;--page-dim:#8C86AE;--page-acc:#B4781A;--page-btn:#F2EBDA;--page-line:#DDD3BC;
+  --f-d:"Jua","Gowun Dodum",sans-serif;
+  --f-b:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-r:"Gowun Batang","Noto Serif KR",serif;
+  --f-l:"Fredoka","Gowun Dodum",sans-serif;
+  --maxw:1080px;--title-cqi:15cqi;--title-max:5.4rem;--h2:clamp(1.8rem,4.4vw,2.5rem);
+  --hero-pos:62% 40%;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--ink);font-family:var(--f-b);font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.7}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+
+/* HERO */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--hero-bg)}
+.studio-link{position:absolute;z-index:5;top:calc(env(safe-area-inset-top,0px) + 22px);left:max(22px,calc(env(safe-area-inset-left,0px) + 16px));display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 11px;font-family:var(--f-l);font-size:.76rem;letter-spacing:.12em;color:var(--ink);text-decoration:none;background:color-mix(in srgb,var(--bg) 62%,transparent);border:1px solid var(--line2);border-radius:999px;backdrop-filter:blur(4px);transition:border-color .2s,color .2s}
+.studio-link:hover{border-color:var(--acc);color:var(--acc)}
+.studio-link b{font-weight:400;font-family:var(--f-b);letter-spacing:.02em}
+@media (max-width:480px){.studio-link{top:calc(env(safe-area-inset-top,0px) + 16px);font-size:.68rem;padding:5px 12px 5px 9px}}
+.place figure.fit{position:relative;isolation:isolate}
+.place figure.fit::before{content:"";position:absolute;inset:-24px;z-index:-1;background:var(--bgimg) center/cover;filter:blur(18px) brightness(.55)}
+.place figure.fit img{object-fit:contain}
+.place:hover figure.fit img{transform:none}
+.hero-fx{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero-grid{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px;min-height:min(88vh,820px)}
+.hero-art{position:relative;align-self:stretch;margin-right:-20px;min-height:360px}
+.hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--hero-pos,center);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 24%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 8%,#000 82%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 24%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 8%,#000 82%,transparent 100%);mask-composite:intersect;
+  animation:drift 10s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.06)}}
+.hero-body{padding-block:clamp(56px,10vh,96px);container-type:inline-size;min-width:0}
+.kicker{margin:0 0 18px;font-family:var(--f-l);font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--dim)}
+.title{margin:0;font-family:var(--f-d);font-weight:400;line-height:1.02;color:var(--ink)}
+.title-ko{display:block;white-space:nowrap;font-size:clamp(2rem,var(--title-cqi,14cqi),var(--title-max,5rem))}
+.title-en{display:block;margin-top:12px;font-family:var(--f-l);font-size:clamp(.7rem,1.6vw,.84rem);letter-spacing:.42em;color:var(--dim)}
+.rule{display:block;width:120px;height:3px;margin:24px 0 20px;background:var(--rule)}
+.genre-line{margin:0 0 14px;font-family:var(--f-l);font-size:.78rem;letter-spacing:.12em;color:var(--acc)}
+.logline{max-width:33em;margin:0;font-size:clamp(.95rem,2vw,1.06rem);line-height:1.9;color:var(--ink);text-wrap:pretty}
+.logline em{font-style:normal;color:var(--acc)}
+@media (max-width:760px){
+  .hero-grid{grid-template-columns:1fr;min-height:0;gap:0}
+  .hero-art{order:-1;height:min(108vw,560px);margin-inline:-16px}
+  .hero-art img{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 8%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 8%,#000 70%,transparent 100%)}
+  .hero-body{padding-block:0 64px;margin-top:-56px;position:relative}
+}
+.stills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.stills img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;filter:saturate(.7) brightness(.82);transition:filter .5s}
+.stills img:hover{filter:none}
+@media (max-width:560px){.stills{grid-template-columns:1fr 1fr}.stills img:last-child{display:none}}
+
+/* TABS */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--nav-bg);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:clamp(36px,6vh,64px)}
+.tabs{display:flex;align-items:stretch;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab-group{display:flex;gap:4px}
+.tab{flex:none;background:none;border:0;cursor:pointer;padding:16px 14px 14px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;position:relative;color:var(--dim);transition:color .2s}
+.tab small{font-family:var(--f-l);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase}
+.tab span{font-size:1rem;letter-spacing:.01em;display:inline-flex;align-items:center;gap:6px}
+.tab:hover,.tab[aria-selected="true"],.home-btn[aria-current="page"]{color:var(--ink)}
+.tab[aria-selected="true"]::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:3px;background:var(--rule)}
+.tab-sep{flex:none;width:1px;margin:14px 4px;background:var(--line2)}
+body.at-home main.wrap{min-height:0}
+
+/* PANELS */
+.panel{padding-block:clamp(40px,7vh,72px) clamp(64px,10vh,110px);scroll-margin-top:80px}
+.panel-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:28px}
+.panel-head h2,.sec-h{margin:0;font-family:var(--f-d);font-weight:400;font-size:var(--h2,clamp(1.7rem,4vw,2.3rem));line-height:1.2;color:var(--ink);text-wrap:balance}
+.panel-head p,.sec-note{margin:0;color:var(--dim);font-size:.88rem;max-width:42em}
+.label{margin:0;font-family:var(--f-l);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.sub-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:44px}
+.sub-nav a{font-size:.82rem;text-decoration:none;color:var(--dim);border:1px solid var(--line2);padding:6px 14px;border-radius:999px;transition:color .2s,border-color .2s}
+.sub-nav a:hover{color:var(--ink);border-color:var(--acc)}
+.sec{scroll-margin-top:90px;padding-bottom:60px;margin-bottom:60px;border-bottom:1px solid var(--line)}
+.sec:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.sec-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;margin:0 0 26px}
+.world{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px}
+.world-text{max-width:40em;min-width:0}
+.world-text p{margin:0 0 1.1em;font-size:.98rem;line-height:1.95}
+.world-text strong{font-weight:inherit;color:var(--acc)}
+@media (max-width:720px){.world{grid-template-columns:1fr}}
+
+/* 흐름 띠 (단계) */
+.flow{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:6px;counter-reset:f}
+.flow li{position:relative;background:var(--panel);border-top:3px solid var(--fc,var(--acc));padding:14px 14px 16px;min-width:0}
+.flow b{display:block;font-family:var(--f-d);font-weight:400;font-size:1.08rem;color:var(--ink);line-height:1.3}
+.flow small{display:block;margin-bottom:4px;font-family:var(--f-l);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--fc,var(--acc))}
+.flow p{margin:6px 0 0;font-size:.8rem;line-height:1.65;color:var(--dim)}
+.flow-note{margin:10px 0 0;font-size:.8rem;color:var(--dim)}
+@media (max-width:760px){.flow{grid-template-columns:1fr 1fr}.flow li:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* 관계도 */
+.rel-wrap{overflow-x:auto}
+.rel{display:block;width:100%;min-width:660px;height:auto}
+.rel .clu{fill:var(--clu);stroke:var(--line2);stroke-dasharray:3 4}
+.rel .clu-t{font:500 11px var(--f-l);letter-spacing:.12em;fill:var(--dim)}
+.rel .edge{stroke:var(--edge);stroke-width:1.4;fill:none}
+.rel .edge.strong{stroke:var(--acc);stroke-width:2}
+.rel .arw{fill:var(--edge)}
+.rel .arw-s{fill:var(--acc)}
+.rel .el-bg{fill:var(--bg);stroke:var(--line2)}
+.rel .el{font:400 11.5px var(--f-b);fill:var(--ink)}
+.rel .nm{font:400 15px var(--f-d);fill:var(--ink)}
+.rel .sub{font:400 10.5px var(--f-b);fill:var(--dim)}
+.rel .ring{fill:var(--panel2);stroke:var(--acc);stroke-width:2.5}
+.rel .ghost{fill:var(--dim);opacity:.55}
+
+/* 등장인물 */
+.cast-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin-bottom:22px}
+.cast-tab{background:var(--panel);border:1px solid var(--line);cursor:pointer;text-align:left;padding:16px 16px 14px;display:grid;gap:3px;position:relative;transition:border-color .2s,background .2s}
+.cast-tab:hover{border-color:var(--line2)}
+.cast-tab[aria-expanded="true"]{border-color:var(--acc);background:var(--panel2)}
+.cast-tab b{font-family:var(--f-d);font-weight:400;font-size:1.12rem;color:var(--ink)}
+.cast-tab small{font-family:var(--f-l);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.cast-tab .cnt{position:absolute;top:14px;right:14px;font-family:var(--f-l);font-size:.7rem;color:var(--dim)}
+.cast-hint{border:1px dashed var(--line2);padding:26px;text-align:center;color:var(--dim);font-size:.88rem}
+.chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:18px;animation:rise .4s ease-out}
+@keyframes rise{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
+.char{display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr);gap:22px;align-items:center;padding:18px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--cc,var(--acc))}
+.char-fig{position:relative;aspect-ratio:var(--fig-ar,5/8);background:radial-gradient(ellipse 70% 55% at 50% 52%,var(--glow),transparent 72%)}
+.char-fig img{position:absolute;left:4%;top:4%;width:92%;height:94%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 14px var(--shadow))}
+.char-fig.unknown{display:grid;place-items:center}
+.char-fig.unknown svg{width:52%;height:auto;opacity:.5}
+.char-body{min-width:0}
+.char .role{display:block;font-family:var(--f-l);font-size:.66rem;letter-spacing:.12em;color:var(--cc,var(--acc))}
+.char h4{margin:4px 0 0;font-family:var(--f-d);font-weight:400;font-size:1.65rem;line-height:1.2;color:var(--ink)}
+.char h4 small{font-family:var(--f-b);font-size:.86rem;color:var(--dim);margin-left:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{font-size:.72rem;padding:2px 9px;background:var(--panel2);color:var(--ink)}
+.char p{margin:12px 0 0;font-size:.88rem;line-height:1.8}
+.char .msg{margin-top:12px;padding-left:12px;border-left:2px solid var(--cc,var(--acc));font-size:.86rem;line-height:1.7}
+.char .msg b{display:block;font-weight:700;color:var(--ink)}
+.quotes{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.quotes q{quotes:none;font-size:.8rem;padding:4px 11px;border-radius:12px 12px 12px 2px;background:var(--panel2);color:var(--ink)}
+.sealed{display:inline-block;margin-top:14px;font-family:var(--f-l);font-size:.72rem;letter-spacing:.14em;color:var(--dim);border:1px dashed var(--line2);padding:6px 12px}
+@media (max-width:480px){.char{grid-template-columns:104px minmax(0,1fr);gap:14px;padding:14px}.char h4{font-size:1.3rem}}
+
+/* 장소 */
+.places{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}
+.place{display:grid;gap:10px;align-content:start}
+.place figure{margin:0;aspect-ratio:16/10;overflow:hidden;background:var(--panel);max-width:100%}
+.place img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.place:hover img{transform:scale(1.04)}
+.place h3{margin:0;font-family:var(--f-d);font-weight:400;font-size:1.2rem;color:var(--ink)}
+.place h3 small{display:block;font-family:var(--f-l);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.place p{margin:0;font-size:.86rem;line-height:1.75;color:var(--dim)}
+.src-note{margin:22px 0 0;font-size:.78rem;color:var(--dim)}
+
+/* 회차 목록 */
+.eps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ep{border-bottom:1px solid var(--line)}
+.ep-btn{width:100%;background:none;border:0;cursor:pointer;text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding:16px 4px;transition:background .2s}
+.ep-btn:hover{background:var(--hover)}
+.ep-btn[disabled]{cursor:default;opacity:.45}
+.ep-btn[disabled]:hover{background:none}
+.ep-no{font-family:var(--f-l);font-size:.78rem;color:var(--acc);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.ep-t{font-family:var(--f-d);font-weight:400;font-size:1.1rem;color:var(--ink);min-width:0}
+.ep-d{display:block;margin-top:2px;font-family:var(--f-b);font-size:.8rem;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ep-tag{font-family:var(--f-l);font-size:.66rem;letter-spacing:.12em;color:var(--dim);white-space:nowrap}
+.ep-empty{list-style:none;padding:40px 16px;text-align:center;color:var(--dim);border:1px dashed var(--line2);font-size:.9rem;grid-column:1/-1}
+.ep-empty b{display:block;margin-bottom:4px;font-family:var(--f-d);font-weight:400;font-size:1.15rem;color:var(--ink)}
+.pv{display:inline-block;font-family:var(--f-b);font-size:.68rem;color:var(--acc);border:1px solid var(--acc);padding:1px 7px;margin-left:8px;vertical-align:middle;letter-spacing:0}
+.btn{background:var(--panel2);border:1px solid var(--line2);padding:7px 14px;font-size:.8rem;cursor:pointer;color:var(--ink);transition:border-color .2s}
+.btn:hover{border-color:var(--acc)}
+.btn[disabled]{opacity:.35;cursor:default}
+
+/* 공개 관리 */
+.pub-admin{border:1px solid var(--line2);background:var(--panel);padding:18px 18px 14px;margin-bottom:28px}
+.pub-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:12px}
+.pub-head b{font-family:var(--f-d);font-weight:400;font-size:1.1rem}
+.pub-head span{font-size:.78rem;color:var(--dim)}
+.pub-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:4px 18px}
+.pub-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);cursor:pointer;position:relative}
+.pub-t{font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pub-row input{position:absolute;opacity:0;width:1px;height:1px}
+.sw-ui{width:34px;height:18px;border-radius:999px;background:var(--panel2);border:1px solid var(--line2);position:relative;transition:background .2s}
+.sw-ui::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--dim);transition:transform .2s,background .2s}
+.pub-row input:checked+.sw-ui{border-color:var(--acc)}
+.pub-row input:checked+.sw-ui::after{transform:translateX(16px);background:var(--acc)}
+.pub-row input:focus-visible+.sw-ui{outline:2px solid var(--acc);outline-offset:2px}
+.pub-st{font-size:.74rem;color:var(--dim);min-width:3.2em;text-align:right}
+.pub-empty{margin:0;font-size:.84rem;color:var(--dim)}
+.pub-foot{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:10px 14px;margin-top:12px}
+.pub-msg{font-size:.78rem;color:var(--dim)}
+.pub-save:not(:disabled){border-color:var(--acc);color:var(--acc)}
+
+/* e-book 리더 */
+#novel-reader{max-width:44rem;margin:0 auto}
+.book-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.bk-title{flex:1;min-width:0;text-align:center;font-family:var(--f-d);font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-title small{font-family:var(--f-l);font-size:.7rem;color:var(--acc);margin-right:10px}
+.bk-font{display:flex;gap:4px;flex:none}
+.page{position:relative;height:clamp(440px,68vh,760px);background:var(--page-bg);color:var(--page-ink);border:1px solid var(--line);box-shadow:0 30px 60px -30px var(--shadow);padding:clamp(28px,5vw,48px) clamp(22px,5vw,52px);outline:none}
+.page-inner{height:100%;overflow:hidden;font-family:var(--f-r);line-height:1.95;word-break:keep-all;overflow-wrap:anywhere}
+.page-inner p{margin:0}
+.page-inner .dl+.dl,.page-inner .nr+.nr{margin-top:.3em}
+.page-inner .dl+.nr,.page-inner .nr+.dl{margin-top:1.35em}
+.page-inner .epi+*{margin-top:1.8em}
+.page-inner .cn{margin:1.6em 0 .6em!important;text-align:center;font-family:var(--f-b);font-size:.86em;letter-spacing:.08em;color:var(--page-acc)}
+.page-inner .cn:first-child{margin-top:0!important}
+.page-inner .sc{height:2.6em;display:grid;place-items:center}
+.page-inner .sc i{width:4px;height:4px;border-radius:50%;background:var(--page-dim);box-shadow:-14px 0 0 var(--page-dim),14px 0 0 var(--page-dim)}
+.measure{position:absolute;left:-9999px;top:0;height:auto!important;visibility:hidden;overflow:visible}
+.page-inner .nr{text-indent:0}
+.page-inner .nr.p{text-indent:1em}
+.page-inner .dl{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:.5em}
+.page-inner .dl .who{font-family:var(--f-b);font-weight:700;color:var(--page-acc)}
+.page-inner .dl.cont .who{visibility:hidden}
+.page-inner .epi{margin:0 auto;text-align:center;font-size:1.06em;line-height:1.85;max-width:21em;white-space:pre-line}
+.page-inner .epi::after{content:"";display:block;width:40px;height:2px;margin:24px auto 0;background:var(--rule)}
+.end{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.end-ep{margin:0!important;font-family:var(--f-l);font-size:.72em;letter-spacing:.24em;color:var(--page-acc)}
+.end-t{margin:0 0 22px!important;font-family:var(--f-d);font-size:1.6em;line-height:1.3}
+.end-links{display:grid;gap:8px;width:min(100%,22rem)}
+.end .btn{font-family:var(--f-b);font-size:.8rem;text-decoration:none;text-align:center;background:var(--page-btn);color:var(--page-ink);border-color:var(--page-line)}
+.end-c{margin-top:22px!important;font-family:var(--f-b);font-size:.68em;color:var(--page-dim)}
+.end-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.end .next-ep{border-color:var(--page-acc);color:var(--page-acc)}
+.zone{position:absolute;top:0;bottom:0;width:22%;background:none;border:0;cursor:pointer;padding:0}
+.zone:disabled{cursor:default}
+.zprev{left:0}.znext{right:0}
+.book-foot{display:flex;align-items:center;gap:14px;margin-top:14px}
+.bk-prog{flex:1;display:flex;align-items:center;gap:12px;min-width:0}
+.bk-bar{flex:1;height:3px;background:var(--line)}
+.bk-bar i{display:block;height:100%;width:0;background:var(--rule);transition:width .25s}
+#bk-count{font-family:var(--f-l);font-size:.74rem;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+#bk-next.again{border-color:var(--acc);color:var(--acc)}
+@media (max-width:480px){.bk-title{display:none}.page{height:clamp(420px,66vh,640px)}}
+
+/* 애니메이션 */
+.films{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px}
+.film{display:grid;gap:10px}
+.film-screen{position:relative;aspect-ratio:16/9;max-width:100%;background:var(--panel);overflow:hidden;border:1px solid var(--line)}
+.film-screen video{width:100%;height:100%;display:block;background:#000}
+.film h3{margin:0;font-family:var(--f-d);font-weight:400;font-size:1.1rem;display:flex;align-items:baseline;gap:8px}
+.film h3 small{font-family:var(--f-l);font-size:.7rem;color:var(--acc)}
+.film h3 .len{margin-left:auto;font-family:var(--f-l);font-size:.72rem;color:var(--dim);font-variant-numeric:tabular-nums}
+
+footer{border-top:1px solid var(--line);padding-block:30px 46px;font-family:var(--f-l);font-size:.68rem;letter-spacing:.1em;color:var(--dim);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+.title-ko{letter-spacing:-.01em}
+.title-ko .sc{color:var(--acc)}
+.owner-ep{font-family:var(--f-l)}
+.cast-tab .cnt{display:none}
+
+</style>
+</head>
+<body>
+<section class="hero">
+  <canvas class="hero-fx" aria-hidden="true"></canvas>
+  <a class="studio-link" href="/" target="_blank" rel="noopener" aria-label="티에로 스튜디오 사이트로 이동 (새 탭)">←<b>티에로 스튜디오</b>TIERRO STUDIO</a>
+  <div class="hero-grid">
+    <div class="hero-body">
+      <p class="kicker">Original IP</p>
+      <h1 class="title"><span class="title-ko">시포의 여행</span><span class="title-en">A TRIP TO SHIPPO</span></h1>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="genre-line">판타지 · 드라마 · 뮤지컬 · 모험 · 힐링</p>
+      <p class="logline">어린 왕자가 흥얼거리던 노래에 상자 속 어린 양 시포가 깨어난다.<br>상상력을 잃어 노래의 빛이 꺼진 우주에서<br>시포는 <em>노래와 상상력</em>으로 행성 주인들의 문제를 풀어 가고,<br>고요해진 우주에 다시 음악이 흐르기 시작한다.</p>
+      
+    </div>
+    <div class="hero-art"><img src="img/hero.jpg" alt="무지개 오선지를 타고 우주를 나는 노란 목도리의 어린 양 시포"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="stills" aria-hidden="true"><img src="img/still1.jpg" alt="" loading="lazy"><img src="img/still2.jpg" alt="" loading="lazy"><img src="img/still3.jpg" alt="" loading="lazy"></div>
+</div>
+
+<nav class="nav" aria-label="카테고리">
+  <div class="wrap tabs">
+    <button class="tab home-btn" id="go-home" type="button" aria-label="홈 화면으로" aria-current="page"><small>Home</small><span><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-6h3v6h5V9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>홈</span></button>
+    <span class="tab-sep" aria-hidden="true"></span>
+    <div class="tab-group" role="tablist" aria-label="카테고리">
+    <button class="tab" role="tab" id="t-characters" data-tab="characters" aria-selected="false"><small>About</small><span>작품 소개</span></button>
+    <button class="tab" role="tab" id="t-novel" data-tab="novel" aria-selected="false"><small>Episodes</small><span>에피소드(글)</span></button>
+    <button class="tab" role="tab" id="t-animation" data-tab="animation" aria-selected="false"><small>Animation</small><span>애니메이션</span></button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="panel" id="characters" role="tabpanel" aria-labelledby="t-characters" hidden>
+    <div class="sub-nav" role="group" aria-label="작품 소개 하위 메뉴"><a href="#world-sec">세계관</a><a href="#flow-sec">이야기 구조</a><a href="#rel-sec">관계도</a><a href="#cast-sec">등장인물</a><a href="#place-sec">장소</a></div>
+
+    <div class="sec world" id="world-sec">
+      <div><p class="label">World</p><h2 class="sec-h">세계관</h2></div>
+      <div class="world-text">
+        <p>우주에는 <strong>‘상상의 노래’</strong>가 흩어져 있는 수많은 행성이 있고, 행성마다 자기만의 음악과 이야기를 품고 있다. 그런데 행성 주인들이 상상력을 잃어 가자 어느 순간 노래의 빛이 사라지고, 우주는 고요해졌다.</p>
+        <p>어린 왕자가 자기 별로 돌아오고 시간이 흐른 뒤에도 우주와 다른 행성들은 그대로였다. 오직 어린 왕자의 별만이 활력과 생명력, 그리고 노래가 흐르는 곳이 되었다.</p>
+      </div>
+    </div>
+    <div class="sec" id="flow-sec">
+      <div class="sec-row"><div><p class="label">Story Structure</p><h2 class="sec-h">이야기 구조</h2></div><p class="sec-note">에피소드마다 새 행성을 찾아가고, 이야기는 행성 주인의 감정을 따라 다섯 단계로 흐릅니다.</p></div>
+      <ol class="flow" style="--n:5"><li style="--fc:#9DA2D8"><small>만남</small><b>이기적 상태</b><p>행성 주인이 시포를 제 방식대로 맞이한다.</p></li><li style="--fc:#FF6F91"><small>갈등</small><b>대립 상태</b><p>주인은 통제하려 하고, 시포는 신경 쓰지 않는다.</p></li><li style="--fc:#FF8A5B"><small>대결</small><b>고집부리는 상태</b><p>음악 대결. 주인의 솔로 뒤에 시포가 상상력으로 변주한다.</p></li><li style="--fc:#FFC22E"><small>변화</small><b>화해 · 이타적 상태</b><p>둘이 함께 연주하고, 그 별의 음악이 되살아난다.</p></li><li style="--fc:#5AC8FA"><small>이별</small><b>아쉬움 · 고마움</b><p>시포는 별빛 오선지 다리를 건너 다음 행성으로 떠난다.</p></li></ol>
+    </div>
+    <div class="sec" id="rel-sec">
+      <div class="sec-row"><div><p class="label">Relations</p><h2 class="sec-h">관계도</h2></div><p class="sec-note">시포는 어린 왕자의 발자취를 따라 열 개의 행성을 차례로 찾아갑니다.</p></div>
+      <div class="rel-wrap"><svg class="rel" id="rel" role="img" aria-label="시포의 여행 관계도"></svg></div>
+    </div>
+    <div class="sec" id="cast-sec">
+      <div class="sec-row"><div><p class="label">Characters</p><h2 class="sec-h">등장인물</h2></div><p class="sec-note">영역을 누르면 인물이 펼쳐집니다.</p></div>
+      <div class="cast-tabs" id="cast-tabs" role="group" aria-label="인물 영역"></div>
+      <div id="char-list"></div>
+    </div>
+    <div class="sec" id="place-sec">
+      <div class="sec-row"><div><p class="label">Places</p><h2 class="sec-h">장소</h2></div><p class="sec-note">시포가 지나가는 우주의 장소들.</p></div>
+      <div class="places"><article class="place"><figure><img src="img/place/star.jpg" alt="어린 왕자의 별" loading="lazy"></figure><h3><small>The Little Prince's Planet</small>어린 왕자의 별</h3><p>우주에서 유일하게 활력과 생명력, 그리고 노래가 흐르는 곳. 어린 왕자가 흥얼거리던 노래에 상자 속 시포가 깨어난, 여행의 출발점이다.</p></article><article class="place"><figure><img src="img/place/space.jpg" alt="고요해진 우주" loading="lazy"></figure><h3><small>The Silent Universe</small>고요해진 우주</h3><p>‘상상의 노래’가 흩어져 있던 수많은 행성. 행성 주인들이 상상력을 잃어 가자 노래의 빛이 사라지고 우주는 고요해졌다.</p></article><article class="place"><figure><img src="img/place/imagine.jpg" alt="상상력의 세계" loading="lazy"></figure><h3><small>World of Imagination</small>상상력의 세계</h3><p>음악 대결 도중 시포가 들어가는 세계. 박자를 먹는 존재들이 엇박자와 펑크 리듬 같은 새로운 리듬의 씨앗을 퍼뜨린다.</p></article><article class="place"><figure><img src="img/place/bridge.jpg" alt="별빛 오선지 다리" loading="lazy"></figure><h3><small>Starlight Staff Bridge</small>별빛 오선지 다리</h3><p>한 행성의 음악이 되살아나면 별빛이 음표로 된 오선지 다리를 놓는다. 시포는 이 다리를 건너 다음 행성으로 향한다.</p></article></div>
+    </div>
+  </section>
+
+  <section class="panel" id="novel" role="tabpanel" aria-labelledby="t-novel" hidden>
+    <div class="panel-head"><h2>에피소드</h2><p>공개된 회차를 누르면 이 자리에서 바로 읽을 수 있습니다. 읽던 위치는 기억해 둡니다.</p></div>
+    <div id="novel-admin"></div>
+    <ul class="eps" id="novel-list"></ul>
+    <div id="novel-reader" hidden></div>
+  </section>
+
+  <section class="panel" id="animation" role="tabpanel" aria-labelledby="t-animation" hidden>
+    <div class="panel-head"><h2>애니메이션</h2><p>에피소드마다 새 행성을 찾아가는 뮤지컬 애니메이션. 새 회차가 나오는 대로 추가됩니다.</p></div>
+    <div class="films" id="film-list"></div>
+  </section>
+</main>
+
+<footer class="wrap"><span>© 시포의 여행 · Tierro Kim</span><a href="/" target="_blank" rel="noopener">TIERRO STUDIO ↗</a></footer>
+
+<script id="pub-state" type="application/json">{"novel": {}}</script>
+<script>
+/* ───────── 데이터: 회차·캐릭터·영상은 여기만 고치면 됩니다 ───────── */
+const SITE = {"key": "shippo"};
+/* 에피소드(글): {n, t:제목, d:한 줄 소개, src} — 새 회차는 항상 비공개로 추가 */
+const NOVEL_EPS = [];
+/* 애니메이션: {ep, src, poster, len} */
+const FILMS = [{"tag": "PILOT", "t": "어린 왕자의 여행 (파일럿 MV)", "src": "video/mv.mp4", "poster": "video/mv.jpg", "len": "2:58", "ar": "1/1"}];
+const CAST = [
+ {
+  "id": "main",
+  "group": "주인공",
+  "en": "Main Character",
+  "list": [
+   {
+    "name": "시포",
+    "sub": "Shippo",
+    "role": "주인공 · 상자 속 어린 양",
+    "img": "img/char/shippo.webp",
+    "chips": [
+     "노래를 사랑함",
+     "호기심",
+     "모험심",
+     "노란 목도리"
+    ],
+    "desc": "어린 왕자의 부탁으로 조종사가 그려 준 상자 속 어린 양이 실물이 된 존재. 어린 왕자가 흥얼거리던 노래를 듣고 깨어났고, 어린 왕자의 여행기를 들으며 자신도 그 발자취를 따라 모험을 떠나는 꿈을 품는다. 어린 왕자가 선물해 준 노란 목도리가 보물이다."
+   }
+  ]
+ },
+ {
+  "id": "owners",
+  "group": "행성 주인들",
+  "en": "Planet Owners",
+  "list": [
+   {
+    "name": "리듬의 별",
+    "role": "",
+    "img": "img/char/king.webp",
+    "color": "#FF8A5B",
+    "chips": [
+     "권위적",
+     "통제형"
+    ],
+    "msg": [
+     "리듬은 통제 아닌 흐름이다.",
+     "자유롭게 연주할 때 다채로운 음악이 탄생한다."
+    ]
+   },
+   {
+    "name": "불협화음의 별",
+    "role": "",
+    "img": "img/char/vain.webp",
+    "color": "#FF6F91",
+    "chips": [
+     "주목받고 싶은 허영쟁이"
+    ],
+    "msg": [
+     "소리는 겹칠 때 더 빛난다.",
+     "‘혼자’가 아닌 ‘함께’하면 멋진 음악이 만들어진다."
+    ]
+   },
+   {
+    "name": "반복의 별",
+    "role": "",
+    "img": "img/char/lamp.webp",
+    "color": "#FFC22E",
+    "chips": [
+     "수동적",
+     "매너리즘"
+    ],
+    "msg": [
+     "변화는 두려움이 아닌 기회다.",
+     "틀을 깰 때 새로운 소리가 난다."
+    ]
+   },
+   {
+    "name": "이탈의 별",
+    "role": "",
+    "img": "img/char/drunk.webp",
+    "color": "#9F7BFF",
+    "chips": [
+     "말만 많은 미루기형"
+    ],
+    "msg": [
+     "실천해야 변화한다.",
+     "움직여야 비로소 정확한 음을 찾는다."
+    ]
+   },
+   {
+    "name": "욕심의 별",
+    "role": "",
+    "img": "img/char/biz.webp",
+    "color": "#F2D16B",
+    "chips": [
+     "과욕",
+     "과잉"
+    ],
+    "msg": [
+     "과유불급. 많다고 좋은 게 아니다.",
+     "덜어낼 줄 아는 게 진짜 음악가다."
+    ]
+   },
+   {
+    "name": "이론의 별",
+    "role": "",
+    "img": "img/char/geo.webp",
+    "color": "#5AC8FA",
+    "chips": [
+     "머리만 쓰는 기록쟁이"
+    ],
+    "msg": [
+     "이론과 현실은 차이가 있다.",
+     "실제로 연주하지 않으면 음악은 탄생하지 않는다."
+    ]
+   },
+   {
+    "name": "수수께끼의 별",
+    "role": "",
+    "img": "img/char/snake.webp",
+    "color": "#C59BFF",
+    "chips": [
+     "신비주의",
+     "독창성"
+    ],
+    "msg": [
+     "차이는 다양함을 만든다.",
+     "자신만의 리듬이 새로운 장르가 된다."
+    ]
+   },
+   {
+    "name": "야생의 별",
+    "role": "",
+    "img": "img/char/fox.webp",
+    "color": "#FF9E3D",
+    "chips": [
+     "거친 감정",
+     "미완"
+    ],
+    "msg": [
+     "날것도 다듬으면 보석이 된다.",
+     "다듬기, 변주, 편곡 등 어떻게 다듬는가에 따라 음악은 달라진다."
+    ]
+   },
+   {
+    "name": "분류의 별",
+    "role": "",
+    "img": "img/char/rail.webp",
+    "color": "#7FD6A8",
+    "chips": [
+     "흑백논리"
+    ],
+    "msg": [
+     "세상은 둘만으로 설명되지 않는다.",
+     "합집합과 교집합, 차집합 개념을 통해 여러 가능성이 만들어질 수 있다."
+    ]
+   },
+   {
+    "name": "효율의 별",
+    "role": "",
+    "img": "img/char/pills.webp",
+    "color": "#8FB2FF",
+    "chips": [
+     "단순화 추구"
+    ],
+    "msg": [
+     "효율은 때론 나쁜 결과를 낳는다.",
+     "복잡한 음을 쌓아 웅장한 음악을 만든다."
+    ]
+   }
+  ]
+ }
+];
+const REL = {"w": 1010, "h": 470, "directed": true, "nodes": [{"id": "prince", "x": 80, "y": 235, "r": 38, "name": "어린 왕자", "face": "img/face/prince.jpg"}, {"id": "shippo", "x": 390, "y": 235, "r": 44, "name": "시포", "face": "img/face/shippo.jpg"}, {"id": "king", "x": 540, "y": 140, "r": 32, "side": "top", "name": "리듬의 별", "face": "img/face/king.jpg"}, {"id": "vain", "x": 644, "y": 140, "r": 32, "side": "top", "name": "불협화음의 별", "face": "img/face/vain.jpg"}, {"id": "lamp", "x": 748, "y": 140, "r": 32, "side": "top", "name": "반복의 별", "face": "img/face/lamp.jpg"}, {"id": "drunk", "x": 852, "y": 140, "r": 32, "side": "top", "name": "이탈의 별", "face": "img/face/drunk.jpg"}, {"id": "biz", "x": 956, "y": 140, "r": 32, "side": "top", "name": "욕심의 별", "face": "img/face/biz.jpg"}, {"id": "geo", "x": 540, "y": 350, "r": 32, "side": null, "name": "이론의 별", "face": "img/face/geo.jpg"}, {"id": "snake", "x": 644, "y": 350, "r": 32, "side": null, "name": "수수께끼의 별", "face": "img/face/snake.jpg"}, {"id": "fox", "x": 748, "y": 350, "r": 32, "side": null, "name": "야생의 별", "face": "img/face/fox.jpg"}, {"id": "rail", "x": 852, "y": 350, "r": 32, "side": null, "name": "분류의 별", "face": "img/face/rail.jpg"}, {"id": "pills", "x": 956, "y": 350, "r": 32, "side": null, "name": "효율의 별", "face": "img/face/pills.jpg"}], "edges": [["shippo", "king", null, 0, 0.5, 0, 0, 1], ["shippo", "vain", null, 0, 0.5, 0, 0, 1], ["shippo", "lamp", null, 0, 0.5, 0, 0, 1], ["shippo", "drunk", null, 0, 0.5, 0, 0, 1], ["shippo", "biz", null, 0, 0.5, 0, 0, 1], ["shippo", "geo", null, 0, 0.5, 0, 0, 1], ["shippo", "snake", null, 0, 0.5, 0, 0, 1], ["shippo", "fox", null, 0, 0.5, 0, 0, 1], ["shippo", "rail", null, 0, 0.5, 0, 0, 1], ["shippo", "pills", null, 0, 0.5, 0, 0, 1], ["prince", "shippo", "시포의 주인이자 친구", 1, 0.5, -46], ["shippo", "prince", "친구", 1, 0.5, -46]], "clusters": [{"t": "어린 왕자의 별", "x": 20, "y": 30, "w": 450, "h": 410}, {"t": "행성들 · 에피소드마다 한 행성", "x": 484, "y": 30, "w": 512, "h": 410}]};
+const pad = n => String(n).padStart(2,"0");
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LS = k => SITE.key+"-"+k;
+const lsGet = k => { try{ return localStorage.getItem(LS(k)) }catch(e){ return null } };
+const lsSet = (k,v) => { try{ localStorage.setItem(LS(k),v) }catch(e){} };
+
+/* 공개 상태 (공개 관리 패널에서 저장) */
+const PUB = {};
+try{ const j=JSON.parse(document.getElementById("pub-state").textContent); Object.assign(PUB, j.novel||{}); }catch(e){}
+let OWNER = false;
+const ownerHooks = [];
+let RETURN = null;
+try{ const r=JSON.parse(lsGet("return")||"null"); localStorage.removeItem(LS("return")); if(r&&Date.now()-r.at<600000) RETURN=r; }catch(e){}
+const epOf = n => NOVEL_EPS.find(e=>e.n===n);
+
+/* ── 탭 ── */
+const tabs=[...document.querySelectorAll(".tab[role=tab]")], homeBtn=$("#go-home");
+function openTab(id, scroll){
+  tabs.forEach(t=>t.setAttribute("aria-selected", String(t.dataset.tab===id)));
+  document.querySelectorAll(".panel").forEach(p=>p.hidden=p.id!==id);
+  homeBtn.removeAttribute("aria-current"); document.body.classList.remove("at-home");
+  try{ history.replaceState(null,"","#"+id) }catch(e){}
+  if(scroll) $(".nav").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function goHome(scroll){
+  tabs.forEach(t=>t.setAttribute("aria-selected","false"));
+  document.querySelectorAll(".panel").forEach(p=>p.hidden=true);
+  homeBtn.setAttribute("aria-current","page"); document.body.classList.add("at-home");
+  try{ history.replaceState(null,"",location.pathname+location.search) }catch(e){}
+  if(scroll) window.scrollTo({top:0,behavior:"smooth"});
+}
+homeBtn.addEventListener("click",()=>goHome(true));
+document.body.classList.add("at-home");
+tabs.forEach(t=>t.addEventListener("click",()=>openTab(t.dataset.tab,true)));
+{ const h=RETURN&&RETURN.tab?RETURN.tab:location.hash.slice(1); if(tabs.some(t=>t.dataset.tab===h)) openTab(h,!!RETURN); }
+
+/* ── 등장인물 ── */
+(function(){
+  const unknown=`<svg viewBox="0 0 60 120" aria-hidden="true"><circle cx="30" cy="18" r="11" fill="currentColor"/><path d="M14 36h32l4 40h-8l-2 40h-8l-2-34-2 34h-8l-2-40h-8z" fill="currentColor"/></svg>`;
+  const ct=$("#cast-tabs"), box=$("#char-list");
+  if(!ct) return;
+  ct.innerHTML=CAST.map(g=>`<button class="cast-tab" aria-expanded="false" data-g="${g.id}"><small>${esc(g.en)}</small><b>${esc(g.group)}</b><span class="cnt">${g.list.length}</span></button>`).join("");
+  const hint=`<div class="cast-hint">위 영역 가운데 하나를 누르면 인물 소개가 열립니다.</div>`;
+  const card=c=>`<article class="char" style="${c.color?`--cc:${c.color}`:""}">
+    <div class="char-fig${c.img?"":" unknown"}" style="color:var(--dim)${c.ar?`;--fig-ar:${c.ar}`:""}">${c.img?`<img src="${esc(c.img)}" alt="${esc(c.name)}" loading="lazy">`:unknown}</div>
+    <div class="char-body">
+      <span class="role">${esc(c.role)}</span>
+      <h4>${esc(c.name)}${c.sub?`<small>${esc(c.sub)}</small>`:""}</h4>
+      ${c.sealed?`<span class="sealed">공개 예정</span>${c.desc?`<p>${esc(c.desc)}</p>`:""}`:`
+      ${c.chips&&c.chips.length?`<div class="chips">${c.chips.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
+      ${c.desc?`<p>${esc(c.desc)}</p>`:""}
+      ${c.msg?`<p class="msg"><b>${esc(c.msg[0])}</b>${esc(c.msg[1])}</p>`:""}
+      ${c.quotes?`<div class="quotes">${c.quotes.map(q=>`<q>${esc(q)}</q>`).join("")}</div>`:""}`}
+    </div></article>`;
+  function show(id){
+    ct.querySelectorAll(".cast-tab").forEach(x=>x.setAttribute("aria-expanded",String(x.dataset.g===id)));
+    const g=CAST.find(x=>x.id===id); box.innerHTML=g?`<div class="chars">${g.list.map(card).join("")}</div>`:hint;
+  }
+  ct.addEventListener("click",ev=>{ const b=ev.target.closest(".cast-tab"); if(!b) return; show(b.getAttribute("aria-expanded")==="true"?null:b.dataset.g); });
+  show(CAST[0].id);
+})();
+
+/* ── 관계도 ── */
+(function(){
+  const svgEl=$("#rel"); if(!svgEl||!REL) return;
+  const N={}; REL.nodes.forEach(n=>N[n.id]=n);
+  svgEl.setAttribute("viewBox",`0 0 ${REL.w} ${REL.h}`);
+  let s=`<defs>${REL.nodes.map(n=>`<clipPath id="cp-${n.id}"><circle cx="${n.x}" cy="${n.y}" r="${(n.r||30)-2}"/></clipPath>`).join("")}</defs>`;
+  s+=(REL.clusters||[]).map(c=>`<rect class="clu" x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="6"/><text class="clu-t" x="${c.left?c.x+14:c.x+c.w-14}" y="${c.y+22}" text-anchor="${c.left?"start":"end"}">${esc(c.t)}</text>`).join("");
+  /* 선: 방향 관계도(REL.directed)는 곡선 + 화살표, 서로 주고받는 관계는 bend로 양쪽에 나눠 그림 */
+  const geo=e=>{ const [a,b,,,t,bend,both]=e, A=N[a], B=N[b], ra=(A.r||30)+5, rb=(B.r||30)+(REL.directed?7:0);
+    const dx=B.x-A.x, dy=B.y-A.y, L=Math.hypot(dx,dy)||1, nx=-dy/L, ny=dx/L, bd=bend||0;
+    const cx=(A.x+B.x)/2+nx*bd*2, cy=(A.y+B.y)/2+ny*bd*2;
+    const u=(px,py,qx,qy,r)=>{ const d=Math.hypot(qx-px,qy-py)||1; return [px+(qx-px)/d*r, py+(qy-py)/d*r]; };
+    const [x1,y1]=REL.directed?u(A.x,A.y,cx,cy,ra):[A.x,A.y], [x2,y2]=REL.directed?u(B.x,B.y,cx,cy,rb):[B.x,B.y];
+    const tt=t==null?.5:t, q=(p0,p1,p2)=>(1-tt)*(1-tt)*p0+2*(1-tt)*tt*p1+tt*tt*p2;
+    return {d:`M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}`, lx:q(A.x,cx,B.x), ly:q(A.y,cy,B.y), both}; };
+  if(REL.directed) s=s.replace("</defs>",`<marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arw" d="M0 0L10 5L0 10z"/></marker><marker id="arw-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arw-s" d="M0 0L10 5L0 10z"/></marker></defs>`);
+  s+=REL.edges.map(e=>{ const g=geo(e), st=e[3], m=st?"arw-s":"arw";
+    return `<path class="edge${st?" strong":""}" d="${g.d}"${REL.directed&&!e[7]?` marker-end="url(#${m})"${g.both?` marker-start="url(#${m})"`:""}`:""}/>`; }).join("");
+  s+=REL.nodes.map(n=>{const r=n.r||30;
+    const face=n.face?`<image href="${n.face}" x="${n.x-r}" y="${n.y-r}" width="${r*2}" height="${r*2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-${n.id})"/>`
+      :`<g class="ghost"><circle cx="${n.x}" cy="${n.y-r*.32}" r="${r*.3}"/><path d="M${n.x-r*.55} ${n.y+r*.62}q0-${r*.6} ${r*.55}-${r*.6}t${r*.55} ${r*.6}z"/></g>`;
+    return `<circle class="ring" cx="${n.x}" cy="${n.y}" r="${r}"/>${face}
+      ${(()=>{ /* 이름 위치: 기본 아래, side = top | left | right */
+        const sd=n.side, a=sd==="left"?"end":sd==="right"?"start":"middle";
+        const x=sd==="left"?n.x-r-10:sd==="right"?n.x+r+10:n.x;
+        const y=sd==="top"?n.y-r-(n.sub?26:10):(sd==="left"||sd==="right")?n.y-2:n.y+r+19;
+        return `<text class="nm" x="${x}" y="${y}" text-anchor="${a}"${r<28?' style="font-size:13px"':""}>${esc(n.name)}</text>
+      ${n.sub?`<text class="sub" x="${x}" y="${y+15}" text-anchor="${a}">${esc(n.sub)}</text>`:""}`; })()}`;}).join("");
+  s+=REL.edges.filter(e=>e[2]).map(e=>{const ls=e[2].split("\n"), g=geo(e), mx=g.lx, my=g.ly, w=Math.max(...ls.map(l=>[...l].length))*11.6+18, h=ls.length*16+6;
+    return `<rect class="el-bg" x="${mx-w/2}" y="${my-h/2}" width="${w}" height="${h}" rx="11"/>`+ls.map((l,i)=>`<text class="el" x="${mx}" y="${my-h/2+15+i*16}" text-anchor="middle">${esc(l)}</text>`).join("")}).join("");
+  svgEl.innerHTML=s;
+})();
+
+/* ── 공개 관리 (운영자 전용) ── */
+const ADMIN=(function(){
+  const DRAFT={...PUB}; let kit=null;
+  const changed=()=>NOVEL_EPS.some(e=>(DRAFT[e.n]===true)!==(PUB[e.n]===true));
+  const refresh=()=>{ if(!kit) return; const c=changed(); kit.save.disabled=!c; kit.msg.textContent=c?"저장하면 모든 방문자에게 바로 반영돼요.":""; };
+  async function save(){
+    kit.save.disabled=true; kit.msg.textContent="저장 중…";
+    const state={novel:{}}; NOVEL_EPS.forEach(e=>state.novel[e.n]=DRAFT[e.n]===true);
+    try{
+      const art=await claude.use("artifact"); if(!art) throw {code:"not_granted"};
+      const src=await (await fetch("src/page.html",{cache:"no-store"})).text();
+      const re=/<script id="pub-state" type="application\/json">[\s\S]*?<\/script>/;
+      if(!re.test(src)) throw {code:"invalid_content"};
+      const body=src.replace(re,`<script id="pub-state" type="application/json">${JSON.stringify(state)}<\/script>`);
+      const html='<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>'+body+'</body></html>';
+      kit.msg.textContent="저장했어요. 페이지를 새로 불러옵니다…";
+      lsSet("return",JSON.stringify({tab:"novel",at:Date.now()}));
+      await art.publish(html);
+    }catch(e){
+      const c=e&&e.code;
+      kit.msg.textContent = c==="conflict" ? "다른 곳에서 먼저 수정되어 최신 내용으로 다시 불러옵니다."
+        : (c==="not_writer"||c==="not_granted"||c==="capability_disabled"||c==="consent_required") ? "이 화면에서는 저장할 수 없어요. Claude 채팅에서 공개할 회차를 알려 주세요."
+        : c==="rate_limited" ? "잠시 후 다시 저장해 주세요." : "저장하지 못했어요. 잠시 후 다시 시도해 주세요.";
+      if(c!=="conflict") refresh();
+    }
+  }
+  function mount(slot){
+    slot.innerHTML=`<section class="pub-admin" aria-label="에피소드 공개 관리">
+      <div class="pub-head"><b>공개 관리 · 에피소드(글)</b><span>운영자에게만 보이는 영역이에요. 비공개 회차도 목록에서 눌러 미리 볼 수 있어요.</span></div>
+      ${NOVEL_EPS.length?`<ul class="pub-list"></ul>`:`<p class="pub-empty">아직 등록된 회차가 없어요. 회차 txt를 채팅으로 보내 주시면 비공개로 추가됩니다.</p>`}
+      <div class="pub-foot"><span class="pub-msg" role="status"></span><button class="btn pub-save" id="pub-save" disabled>공개 설정 저장</button></div></section>`;
+    kit={msg:slot.querySelector(".pub-msg"),save:slot.querySelector(".pub-save")};
+    const list=slot.querySelector(".pub-list");
+    if(list){
+      list.innerHTML=NOVEL_EPS.map(e=>{const on=DRAFT[e.n]===true;
+        return `<li><label class="pub-row"><span class="ep-no">EP.${pad(e.n)}</span><span class="pub-t">${esc(e.t)}</span><input type="checkbox" id="pub-novel-${e.n}" data-n="${e.n}" ${on?"checked":""}><span class="sw-ui" aria-hidden="true"></span><span class="pub-st">${on?"공개":"비공개"}</span></label></li>`}).join("");
+      list.addEventListener("change",ev=>{ const c=ev.target.closest("input[data-n]"); if(!c) return; DRAFT[c.dataset.n]=c.checked; c.parentElement.querySelector(".pub-st").textContent=c.checked?"공개":"비공개"; refresh(); });
+    }
+    kit.save.addEventListener("click",save); refresh();
+  }
+  return {mount};
+})();
+
+/* ── 에피소드(글): e-book 리더 ── */
+(function(){
+  const list=$("#novel-list"), reader=$("#novel-reader");
+  const isOpen=n=>PUB[n]===true, canRead=n=>!!epOf(n)&&(isOpen(n)||OWNER);
+  function renderList(){
+    if(!NOVEL_EPS.length){ list.innerHTML=`<li class="ep-empty"><b>첫 회차를 준비하고 있어요</b>원고가 올라오는 대로 이곳에서 바로 읽을 수 있습니다.</li>`; return; }
+    list.innerHTML=NOVEL_EPS.map(e=>{const n=e.n,open=isOpen(n),prev=!open&&OWNER;
+      const tag=open?"읽기 →":prev?`<span class="pv">비공개 · 미리보기</span>`:"공개 예정";
+      return `<li class="ep"><button class="ep-btn" data-n="${n}" ${open||prev?"":"disabled"}><span class="ep-no">EP.${pad(n)}</span><span class="ep-t">${esc(e.t)}${e.d?`<span class="ep-d">${esc(e.d)}</span>`:""}</span><span class="ep-tag">${tag}</span></button></li>`}).join("");
+  }
+  renderList();
+  ownerHooks.push(()=>{ renderList(); ADMIN.mount($("#novel-admin")); });
+
+  reader.innerHTML=`
+    <div class="book-top"><button class="btn" id="bk-back">← 목록</button><div class="bk-title" id="bk-title"></div>
+      <div class="bk-font" role="group" aria-label="글자 크기"><button class="btn" id="bk-fminus" aria-label="글자 작게">가−</button><button class="btn" id="bk-fplus" aria-label="글자 크게">가+</button></div></div>
+    <div class="page" id="bk-page" tabindex="0" aria-live="polite"><div class="page-inner" id="bk-inner"></div>
+      <button class="zone zprev" id="bk-zprev" aria-label="이전 페이지"></button><button class="zone znext" id="bk-znext" aria-label="다음 페이지"></button></div>
+    <div class="book-foot"><button class="btn" id="bk-prev">‹ 이전</button><div class="bk-prog"><div class="bk-bar"><i id="bk-bar"></i></div><span id="bk-count"></span></div><button class="btn" id="bk-next">다음 ›</button></div>
+    <div class="page-inner measure" id="bk-measure" aria-hidden="true"></div>`;
+  const SIZES=[.94,1.04,1.14,1.26];
+  let fs=1; { const v=+lsGet("font"); if(lsGet("font")!=null&&v>=0&&v<SIZES.length) fs=v; }
+  let data=null, ep=0, items=[], pages=[], cur=0;
+  const inner=$("#bk-inner"), meas=$("#bk-measure");
+  function buildItems(d){
+    const it=[];
+    if(d.epigraph) it.push({h:`<p class="epi">${esc(d.epigraph)}</p>`});
+    d.blocks.forEach(b=>it.push(
+      b.t==="s"?{h:`<div class="sc" aria-hidden="true"><i></i></div>`,sc:1}
+      :b.t==="c"?{h:`<p class="cn">${esc(b.text)}</p>`}
+      :b.t==="d"?{h:`<p class="dl"><span class="who">${esc(b.who)}:</span><span class="say">${esc(b.text)}</span></p>`,raw:b.text,who:b.who}
+      :{h:`<p class="nr${b.p?" p":""}">${esc(b.text)}</p>`,raw:b.text,para:!!b.p}));
+    const nx=epOf(d.ep+1);
+    it.push({brk:1,h:`<div class="end">
+      <p class="end-ep">Episode ${d.ep}.</p><p class="end-t">${esc(d.title||epOf(d.ep).t)}</p>
+      <div class="end-links"><button class="btn" data-go="anim">AI Animation · 애니메이션으로 보기</button></div>
+      ${d.copyright?`<p class="end-c">${esc(d.copyright)}</p>`:""}
+      <div class="end-nav"><button class="btn" data-go="first">↺ 처음으로</button>${nx&&canRead(nx.n)?`<button class="btn next-ep" data-go="next">다음 화 · EP.${pad(nx.n)} →</button>`:""}</div></div>`});
+    return it;
+  }
+  function paginate(){
+    const H=inner.clientHeight; meas.style.width=inner.clientWidth+"px"; meas.style.fontSize=SIZES[fs]+"rem";
+    const out=[]; let page=[], start=0;
+    const fits=()=>meas.scrollHeight<=H+1;
+    const flush=()=>{ if(page.length) out.push({h:page.join(""),start}); page=[]; meas.innerHTML=""; };
+    items.forEach((it,idx)=>{
+      if(it.brk) flush();
+      if(it.sc&&!page.length) return;
+      if(!page.length) start=idx;
+      meas.insertAdjacentHTML("beforeend",it.h);
+      if(fits()){ page.push(it.h); return; }
+      meas.lastElementChild.remove();
+      if(page.length){ flush(); start=idx; if(it.sc) return; meas.insertAdjacentHTML("beforeend",it.h); if(fits()){ page.push(it.h); return; } meas.lastElementChild.remove(); }
+      const sents=(it.raw||"").split(/(?<=[.!?…~。"”'’)])\s+/); let buf="", first=true;
+      const mk=t=>it.who?`<p class="dl${first?"":" cont"}"><span class="who">${esc(it.who)}:</span><span class="say">${esc(t)}</span></p>`:`<p class="nr${first&&it.para?" p":""}">${esc(t)}</p>`;
+      sents.forEach(s=>{ const trial=buf?buf+" "+s:s; meas.innerHTML=page.join("")+mk(trial);
+        if(fits()||!buf){ buf=trial; return; }
+        page.push(mk(buf)); flush(); start=idx; first=false; buf=s; });
+      meas.innerHTML=page.join("")+mk(buf); page.push(mk(buf));
+    });
+    flush(); pages=out;
+  }
+  function render(){
+    if(!pages.length) return;
+    cur=Math.max(0,Math.min(cur,pages.length-1)); inner.innerHTML=pages[cur].h;
+    $("#bk-count").textContent=`${cur+1} / ${pages.length}`; $("#bk-bar").style.width=((cur+1)/pages.length*100)+"%";
+    $("#bk-prev").disabled=$("#bk-zprev").disabled=cur===0;
+    const last=cur===pages.length-1; $("#bk-znext").disabled=last;
+    $("#bk-next").textContent=last?"↺ 처음으로":"다음 ›"; $("#bk-next").classList.toggle("again",last);
+    lsSet("pos-ep"+pad(ep),pages[cur].start);
+  }
+  function relayout(){ if(!data) return; const a=pages[cur]?pages[cur].start:0; inner.style.fontSize=SIZES[fs]+"rem"; paginate(); cur=0; for(let i=0;i<pages.length;i++){ if(pages[i].start<=a) cur=i; else break; } render(); }
+  const go=d=>{ const n=cur+d; if(n<0||n>=pages.length) return; cur=n; render(); };
+  async function openEp(n){
+    const e=epOf(n); if(!e) return; ep=n; list.hidden=true; reader.hidden=false;
+    $("#bk-title").innerHTML=`<small>EP.${pad(n)}</small>${esc(e.t)}${isOpen(n)?"":`<span class="pv">미리보기</span>`}`;
+    inner.innerHTML=`<p class="nr">불러오는 중…</p>`; $("#novel").scrollIntoView({block:"start"});
+    try{ data=await (await fetch(e.src)).json(); }catch(err){ inner.innerHTML=`<p class="nr">본문을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.</p>`; return; }
+    try{ if(document.fonts&&document.fonts.ready) await document.fonts.ready }catch(err){}
+    items=buildItems(data); inner.style.fontSize=SIZES[fs]+"rem"; paginate();
+    const saved=+(lsGet("pos-ep"+pad(n))||0); cur=0; for(let i=0;i<pages.length;i++){ if(pages[i].start<=saved) cur=i; else break; }
+    render(); $("#bk-page").focus({preventScroll:true});
+  }
+  window.openEp=openEp;
+  list.addEventListener("click",ev=>{ const b=ev.target.closest(".ep-btn"); if(b&&!b.disabled) openEp(+b.dataset.n); });
+  $("#bk-back").onclick=()=>{ reader.hidden=true; list.hidden=false; data=null; renderList(); list.scrollIntoView({block:"start"}); };
+  $("#bk-prev").onclick=$("#bk-zprev").onclick=()=>go(-1);
+  $("#bk-next").onclick=()=>{ if(cur===pages.length-1){ cur=0; render(); } else go(1); };
+  $("#bk-znext").onclick=()=>go(1);
+  $("#bk-fminus").onclick=()=>{ if(fs>0){ fs--; lsSet("font",fs); relayout(); } };
+  $("#bk-fplus").onclick=()=>{ if(fs<SIZES.length-1){ fs++; lsSet("font",fs); relayout(); } };
+  inner.addEventListener("click",ev=>{
+    const b=ev.target.closest("[data-go]"); if(!b) return;
+    if(b.dataset.go==="anim"){ openTab("animation",false); const f=document.getElementById("film-ep"+pad(ep)); (f||$("#animation")).scrollIntoView({block:f?"center":"start"}); }
+    if(b.dataset.go==="next") openEp(epOf(ep+1).n);
+    if(b.dataset.go==="first"){ cur=0; render(); }
+  });
+  document.addEventListener("keydown",ev=>{ if(reader.hidden||$("#novel").hidden||!data) return; if(/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+    if(ev.key==="ArrowRight"){ go(1); ev.preventDefault(); } if(ev.key==="ArrowLeft"){ go(-1); ev.preventDefault(); } });
+  let tx=null,ty=null;
+  $("#bk-page").addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+  $("#bk-page").addEventListener("touchend",e=>{ if(tx==null) return; const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty; if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)) go(dx<0?1:-1); tx=null; },{passive:true});
+  try{ document.fonts&&document.fonts.addEventListener("loadingdone",()=>{ if(!reader.hidden&&data) relayout() }) }catch(e){}
+  let rt; window.addEventListener("resize",()=>{ clearTimeout(rt); rt=setTimeout(()=>{ if(!reader.hidden) relayout(); },200); });
+})();
+
+/* ── 애니메이션 ── */
+(function(){
+  const box=$("#film-list");
+  if(!FILMS.length){ box.innerHTML=`<p class="ep-empty"><b>애니메이션을 준비하고 있어요</b>회차 영상이 완성되는 대로 이곳에 올라옵니다.</p>`; return; }
+  box.innerHTML=FILMS.map(f=>{const e=epOf(f.ep)||{t:f.t||""};
+    return `<article class="film" id="${f.ep?`film-ep${pad(f.ep)}`:`film-${esc(f.tag||"x").toLowerCase()}`}"><div class="film-screen"${f.ar?` style="aspect-ratio:${f.ar}"`:""}><video controls preload="metadata" playsinline poster="${esc(f.poster)}" src="${esc(f.src)}"></video></div><h3><small>${f.ep?`EP.${pad(f.ep)}`:esc(f.tag||"")}</small>${esc(f.t||e.t)}${f.len?`<span class="len">${f.len}</span>`:""}</h3></article>`}).join("");
+  const vids=[...box.querySelectorAll("video")]; vids.forEach(v=>v.addEventListener("play",()=>vids.forEach(o=>{ if(o!==v) o.pause() })));
+})();
+
+/* ── 운영자 확인 ── */
+(async()=>{ try{ const u=await claude.use("user"); if(u&&await u.isOwner()){ OWNER=true; ownerHooks.forEach(f=>{ try{ f() }catch(e){} }); } }catch(e){} })();
+
+
+/* ── 히어로: 우주를 흐르는 오선지와 떠다니는 음표 ── */
+(function(){
+  const cv=document.querySelector(".hero-fx"); if(!cv||!cv.getContext) return;
+  const ctx=cv.getContext("2d"), hero=cv.parentElement;
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W=0,H=0,t=0,run=false,raf=0,mx=-1,my=-1;
+  const glyphs=["♪","♫","♩","♬"], cols=["#FFC22E","#FF8A5B","#FF6F91","#9F7BFF","#5AC8FA"];
+  let notes=[], stars=[];
+  function size(){ const d=Math.min(2,devicePixelRatio||1); W=cv.clientWidth; H=cv.clientHeight; cv.width=W*d; cv.height=H*d; ctx.setTransform(d,0,0,d,0,0);
+    stars=Array.from({length:Math.round(W*H/9000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.3,p:Math.random()*6}));
+    notes=Array.from({length:Math.max(8,Math.round(W/90))},(_,i)=>({u:Math.random(),line:i%5,g:glyphs[i%4],c:cols[i%5],s:14+Math.random()*12,sp:.012+Math.random()*.02,off:Math.random()*6})); }
+  const staffY=(x,k)=>H*.78+(k-2)*9+Math.sin(x/W*6+t*.8)*22+Math.sin(x/W*13-t*1.3)*6;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    stars.forEach(s=>{ ctx.globalAlpha=.35+.5*Math.abs(Math.sin(t*.9+s.p)); ctx.fillStyle="#F4F1FF"; ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,7); ctx.fill(); });
+    ctx.globalAlpha=1;
+    for(let k=0;k<5;k++){ ctx.beginPath(); const g=ctx.createLinearGradient(0,0,W,0); g.addColorStop(0,"rgba(255,194,46,0)"); g.addColorStop(.2,"rgba(255,194,46,.55)"); g.addColorStop(.8,"rgba(255,111,145,.45)"); g.addColorStop(1,"rgba(90,200,250,0)");
+      ctx.strokeStyle=g; ctx.lineWidth=1.1; for(let x=0;x<=W;x+=4){ const y=staffY(x,k); x?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.stroke(); }
+    ctx.textAlign="center"; ctx.textBaseline="middle";
+    notes.forEach(n=>{ n.u+=n.sp*.016*(still?0:1); if(n.u>1.05) n.u=-.05;
+      let x=n.u*W, y=staffY(x,n.line)-6+Math.sin(t*2+n.off)*3;
+      if(mx>=0){ const d=Math.hypot(x-mx,y-my); if(d<160){ const f=(160-d)/160; y-=f*40; } }
+      ctx.font=`${n.s}px Jua, sans-serif`; ctx.fillStyle=n.c; ctx.globalAlpha=.9; ctx.fillText(n.g,x,y); });
+    ctx.globalAlpha=1;
+  }
+  function loop(){ t+=.016; draw(); raf=run?requestAnimationFrame(loop):0; }
+  function setRun(on){ on=on&&!still&&!document.hidden; if(on&&!run){ run=true; raf=requestAnimationFrame(loop); } else if(!on){ run=false; cancelAnimationFrame(raf); } }
+  size(); t=1; draw();
+  addEventListener("resize",()=>{ size(); draw(); });
+  hero.addEventListener("pointermove",e=>{ const r=cv.getBoundingClientRect(); mx=e.clientX-r.left; my=e.clientY-r.top; },{passive:true});
+  hero.addEventListener("pointerleave",()=>{ mx=my=-1; });
+  let vis=true; if("IntersectionObserver" in window) new IntersectionObserver(es=>{ vis=es[0].isIntersecting; setRun(vis); }).observe(hero);
+  document.addEventListener("visibilitychange",()=>setRun(vis)); setRun(true);
+})();
+
+</script>
+<script>TIERRO.count("/go/sipo/", "시포의 여행");</script>
+</body>
+</html>
