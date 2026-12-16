@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="인간의 꿈이 사라져 멸망 위기에 처한 드론 메이지 세계.">
+<meta property="og:description" content="인간의 꿈이 사라져 멸망 위기에 처한 드론 메이지 세계.">
+<meta property="og:title" content="꿈 수확자들 · 티에로 스튜디오">
+<meta property="og:image" content="/img/dh-cover.jpg">
+<link rel="icon" href="/img/twin-y.png">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<script src="/_tierro/admin.js"></script>
+<script src="/_tierro/count.js"></script>
+<title>꿈 수확자들</title>
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;800&family=Gowun+Dodum&family=Cinzel:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: 잠든 인간 세계 위의 밤하늘. 꿈 에너지 입자가 위로 빨려 올라가는 히어로에 네 드론 메이지가 꿈 방울 속에 떠 있고 → 캐릭터 소개(선택 줄 + 설정 카드) → 엑스트라 갤러리 */
+:root{
+  color-scheme: dark;
+  --night:#0C1119;      /* 바탕: 꿈이 꺼진 밤 */
+  --night-2:#131B26;    /* 패널 */
+  --night-3:#1B2633;    /* 떠 있는 면 */
+  --moon:#E7ECF2;       /* 본문 */
+  --haze:#8C97A6;       /* 보조 텍스트 */
+  --dream:#62E3EE;      /* 강조: 꿈 에너지의 청록 */
+  --rune:#E3B48C;       /* 마법진 선의 살구빛 */
+  --line:rgba(231,236,242,.10);
+  --line-2:rgba(231,236,242,.22);
+  --f-display:"Hahmlet","Nanum Myeongjo",serif;
+  --f-en:"Cinzel","Times New Roman",serif;
+  --f-body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --maxw:1100px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--night)}
+body{color:var(--moon);font-family:var(--f-body);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--dream);outline-offset:3px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:20px}
+.en{font-family:var(--f-en);letter-spacing:.12em}
+
+/* ── HERO ── */
+.hero{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(48px,8vw,88px) clamp(40px,6vw,64px);background:radial-gradient(ellipse 70% 60% at 50% 110%,#1C3346 0%,transparent 70%),radial-gradient(ellipse 50% 40% at 50% -10%,#1A2030 0%,transparent 70%),var(--night)}
+#motes{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero-head{text-align:center}
+.key-art{margin:0 auto clamp(28px,4vw,40px);width:min(100%,460px);aspect-ratio:1;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px var(--line-2),0 30px 80px -30px #000,0 0 70px -20px rgba(98,227,238,.45);transform:rotate(-1.5deg);animation:keyfloat 6s ease-in-out infinite}
+.key-art img{display:block;width:100%;height:100%;object-fit:cover}
+@keyframes keyfloat{0%,100%{transform:rotate(-1.5deg) translateY(0)}50%{transform:rotate(-.5deg) translateY(-8px)}}
+.kicker{margin:0 0 14px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;color:var(--haze)}
+.title{margin:0;font-family:var(--f-display);font-weight:800;font-size:clamp(2.6rem,9vw,5.4rem);line-height:1.05;letter-spacing:-.01em;text-wrap:balance;text-shadow:0 0 40px rgba(98,227,238,.25)}
+.title .wt{font-size:.36em;font-weight:600;color:var(--haze);vertical-align:.5em;margin-left:.2em}
+.title-en{display:block;margin-top:12px;font-family:var(--f-en);font-weight:500;font-size:clamp(.8rem,2vw,1rem);letter-spacing:.5em;color:var(--dream)}
+.genre{margin:18px 0 0;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;color:var(--rune)}
+.logline{max-width:36em;margin:14px auto 0;font-size:clamp(.95rem,2vw,1.06rem);color:var(--moon)}
+
+.bubbles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2.4vw,28px);margin-top:clamp(32px,5vw,52px);max-width:880px;margin-inline:auto}
+@media (max-width:560px){.bubbles{grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px}}
+.bubble{position:relative;background:none;border:0;padding:0;cursor:pointer;display:grid;justify-items:center;gap:10px;animation:float 5s ease-in-out infinite;animation-delay:calc(var(--i)*-1.25s)}
+.bubble .orb{position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px var(--line-2),0 0 34px -6px var(--c),inset 0 0 0 1px rgba(255,255,255,.08);transition:box-shadow .3s,transform .3s}
+.bubble .orb img{width:100%;height:100%;object-fit:cover;transform:scale(1.18);display:block}
+.bubble .orb::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.28),transparent 34%);pointer-events:none}
+.bubble b{font-family:var(--f-display);font-weight:600;font-size:clamp(.9rem,2vw,1.05rem)}
+.bubble small{display:block;margin-top:-8px;font-family:var(--f-en);font-size:.62rem;letter-spacing:.2em;color:var(--haze)}
+.bubble:hover .orb{transform:scale(1.04);box-shadow:0 0 0 2px var(--c),0 0 48px -4px var(--c)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* ── 섹션 ── */
+.sec{padding-block:clamp(56px,8vw,96px) 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin-bottom:28px}
+.sec-head h2{margin:0;font-family:var(--f-display);font-weight:800;font-size:clamp(1.8rem,4.6vw,2.6rem);line-height:1.15}
+.sec-head h2 .en{display:block;margin-top:6px;font-size:.7rem;font-weight:500;letter-spacing:.34em;color:var(--dream)}
+.sec-head p{margin:0;max-width:34em;color:var(--haze);font-size:.92rem}
+
+.world{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:40px}
+@media (max-width:720px){.world{grid-template-columns:1fr}}
+.note{background:var(--night-2);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.note h3{margin:0 0 6px;font-family:var(--f-display);font-weight:600;font-size:1.05rem;color:var(--dream)}
+.note p{margin:0;font-size:.92rem}
+.note .gloss{margin-top:10px;font-size:.8rem;color:var(--haze)}
+
+/* 캐릭터 선택 */
+.picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+@media (max-width:620px){.picker{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pick{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--night-2);border:1px solid var(--line);border-radius:999px;cursor:pointer;text-align:left;transition:border-color .2s,background .2s}
+.pick img{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none;transform:scale(1)}
+.pick span{min-width:0;display:grid;line-height:1.3}
+.pick b{font-family:var(--f-display);font-weight:600;font-size:.98rem}
+.pick small{font-family:var(--f-en);font-size:.6rem;letter-spacing:.16em;color:var(--haze)}
+.pick:hover{border-color:var(--line-2)}
+.pick[aria-selected="true"]{border-color:var(--c);background:var(--night-3);box-shadow:0 0 22px -8px var(--c)}
+
+.char{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,44px);align-items:start;background:var(--night-2);border:1px solid var(--line);border-radius:24px;padding:clamp(16px,3vw,28px);position:relative;overflow:hidden}
+.char::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 20% 30%,color-mix(in srgb,var(--c) 16%,transparent),transparent 70%);pointer-events:none}
+.char>*{position:relative;min-width:0}
+@media (max-width:760px){.char{grid-template-columns:1fr}}
+.char .portrait{border-radius:18px;overflow:hidden;aspect-ratio:1;max-width:100%}
+.char .portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.char-name{margin:0;font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,5vw,2.8rem);line-height:1.1}
+.char-name .en{display:block;margin-top:6px;font-size:.36em;font-weight:500;letter-spacing:.3em;color:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.chips li{font-size:.76rem;padding:3px 11px;border-radius:999px;background:var(--night-3);border:1px solid var(--line)}
+.chips li.role{border-color:var(--c);color:var(--c)}
+.facts{margin:22px 0 0;display:grid;gap:14px}
+.facts div{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;padding-top:14px;border-top:1px solid var(--line)}
+.facts dt{font-size:.8rem;color:var(--haze);line-height:1.4}
+.facts dt small{display:block;font-family:var(--f-en);font-size:.58rem;letter-spacing:.16em;color:color-mix(in srgb,var(--c) 70%,var(--haze))}
+.facts dd{margin:0;font-size:.93rem}
+@media (max-width:420px){.facts div{grid-template-columns:1fr;gap:2px}}
+
+/* 엑스트라 */
+.extras{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+@media (max-width:820px){.extras{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:620px){.extras{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:480px){.extras{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ex{background:var(--night-2);border:1px solid var(--line);border-radius:16px;padding:0;overflow:hidden;cursor:zoom-in;display:grid;transition:transform .3s,border-color .3s}
+.ex img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block;transition:transform .5s}
+.ex span{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.16em;color:var(--haze);padding:8px 10px;text-align:left}
+.ex:hover{border-color:var(--line-2);transform:translateY(-3px)}
+.ex:hover img{transform:scale(1.05)}
+
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(6,9,14,.88);backdrop-filter:blur(6px);display:grid;place-items:center;padding:24px 16px}
+.lightbox img{max-width:min(92vw,720px);max-height:82vh;border-radius:18px;box-shadow:0 30px 80px -20px #000}
+.lightbox p{margin:12px 0 0;text-align:center;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.16em;color:var(--haze)}
+.lb-btn{position:absolute;background:rgba(231,236,242,.08);border:1px solid var(--line-2);border-radius:999px;width:44px;height:44px;cursor:pointer;font-size:1.1rem;display:grid;place-items:center}
+.lb-close{top:calc(16px + env(safe-area-inset-top,0px));right:16px}
+.lb-prev{left:16px;top:50%}
+.lb-next{right:16px;top:50%}
+
+footer{margin-top:clamp(64px,10vw,110px);border-top:1px solid var(--line)}
+footer .wrap{padding-block:26px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.14em;color:var(--haze)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <canvas id="motes" aria-hidden="true"></canvas>
+  <div class="wrap hero-head">
+    <figure class="key-art"><img src="img/main.jpg" alt="날개와 프로펠러를 단 채 마녀 모자를 쓴 드론, 아래에 빛나는 수정 구슬을 매달고 있다" width="773" height="773"></figure>
+    <p class="kicker">Original IP · Animation</p>
+    <h1 class="title">꿈 수확자들<span class="wt">(가제)</span><span class="title-en">DREAM HARVESTERS</span></h1>
+    <p class="genre">모험 · 판타지 · 애니메이션 &nbsp;/&nbsp; Adventure · Fantasy · Animation</p>
+    <p class="logline">인간의 꿈이 사라져 멸망 위기에 처한 드론 메이지 세계. 인간과 자신들을 구하기 위해 위험천만한 고대 마법을 찾아 나선 드론 메이지들의 여정.</p>
+  </div>
+  <div class="wrap">
+    <div class="bubbles" aria-label="주인공 네 명">
+      <button class="bubble" style="--i:0;--c:#62E3EE" data-go="arelia"><span class="orb"><img src="img/arelia.jpg" alt="" width="880" height="880"></span><b>아렐리아</b><small>ARELIA</small></button>
+      <button class="bubble" style="--i:1;--c:#FF6B7A" data-go="sirius"><span class="orb"><img src="img/sirius.jpg" alt="" width="880" height="880"></span><b>시리우스</b><small>SIRIUS</small></button>
+      <button class="bubble" style="--i:2;--c:#F5C84B" data-go="lumina"><span class="orb"><img src="img/lumina.jpg" alt="" width="880" height="880"></span><b>루미나</b><small>LUMINA</small></button>
+      <button class="bubble" style="--i:3;--c:#D9A45A" data-go="nitro"><span class="orb"><img src="img/nitro.jpg" alt="" width="880" height="880"></span><b>나이트로</b><small>NITRO</small></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="sec" id="characters">
+    <div class="sec-head">
+      <h2>캐릭터 소개<span class="en">Characters</span></h2>
+      <p>인간의 꿈에서 에너지를 얻어 살아가는 드론 메이지들. 꿈이 사라지는 위기 앞에서 네 명이 한 팀이 됩니다.</p>
+    </div>
+
+    <div class="world">
+      <div class="note">
+        <h3>드론 메이지 세계</h3>
+        <p>드론 메이지들은 잠든 인간의 꿈에서 에너지를 수확해 자신들의 세계를 유지합니다. 인간들이 얕은 잠과 스트레스로 꿈을 꾸지 못하게 되면서, 메이지 세계의 에너지는 바닥나기 시작했습니다.</p>
+      </div>
+      <div class="note">
+        <h3>메이지 <span class="en" style="font-size:.7em">MAGE</span></h3>
+        <p>[고어] 마법사, 학자. 드론의 몸에 마법을 다루는 이들입니다. 꿈을 거래하는 상인, 질서를 지키는 법 집행자, 고대 기록을 연구하는 학자까지 다양한 메이지가 살아갑니다.</p>
+        <p class="gloss">드론 · 마녀 — 이 작품의 두 가지 소재</p>
+      </div>
+    </div>
+
+    <div class="picker" role="tablist" aria-label="캐릭터 선택">
+      <button class="pick" role="tab" id="p-arelia" aria-controls="arelia" aria-selected="true" style="--c:#62E3EE" data-char="arelia"><img src="img/arelia.jpg" alt=""><span><b>아렐리아</b><small>ARELIA</small></span></button>
+      <button class="pick" role="tab" id="p-sirius" aria-controls="sirius" aria-selected="false" style="--c:#FF6B7A" data-char="sirius"><img src="img/sirius.jpg" alt=""><span><b>시리우스</b><small>SIRIUS</small></span></button>
+      <button class="pick" role="tab" id="p-lumina" aria-controls="lumina" aria-selected="false" style="--c:#F5C84B" data-char="lumina"><img src="img/lumina.jpg" alt=""><span><b>루미나</b><small>LUMINA</small></span></button>
+      <button class="pick" role="tab" id="p-nitro" aria-controls="nitro" aria-selected="false" style="--c:#D9A45A" data-char="nitro"><img src="img/nitro.jpg" alt=""><span><b>나이트로</b><small>NITRO</small></span></button>
+    </div>
+
+    <article class="char" id="arelia" role="tabpanel" aria-labelledby="p-arelia" style="--c:#62E3EE">
+      <div class="portrait"><img src="img/arelia.jpg" alt="검은 마녀 모자를 쓰고 청록빛 눈을 가진 드론 메이지 아렐리아" width="880" height="880"></div>
+      <div>
+        <h3 class="char-name">아렐리아<span class="en">ARELIA</span></h3>
+        <ul class="chips"><li class="role">팀의 리더 · Leader</li><li>여성형 드론 메이지</li><li>인간 나이 28세</li></ul>
+        <dl class="facts">
+          <div><dt>외모<small>LOOK</small></dt><dd>날개 같은 프로펠러가 등에서 끊임없이 회전하며, 무광 검은색 외피에 빛나는 청록색 눈을 가졌다. 두 손은 인간처럼 생겼으나 팔 전체가 기계적인 다관절 구조로 되어 있다.</dd></div>
+          <div><dt>배경 서사<small>BACKSTORY</small></dt><dd>드론 메이지들 중 뛰어난 에너지 수확자로 이름난 인물. 꿈 수확의 정점에 서 있던 만큼, 인간의 꿈이 줄어 자원을 얻지 못하는 상황에서 가장 먼저 위기감을 느낀다.</dd></div>
+          <div><dt>독특한 습관<small>HABIT</small></dt><dd>어떤 계산이든 항상 소리 내어 중얼거리며 한다.</dd></div>
+          <div><dt>역할<small>ROLE</small></dt><dd>팀의 리더. 인간과 드론 메이지 세계 모두를 구하려는 인물.</dd></div>
+          <div><dt>동기<small>MOTIVE</small></dt><dd>드론 메이지 세계를 구하는 것을 넘어, 인간과의 균형을 회복하려는 이상을 가지고 있다.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="char" id="sirius" role="tabpanel" aria-labelledby="p-sirius" style="--c:#FF6B7A" hidden>
+      <div class="portrait"><img src="img/sirius.jpg" alt="은회색 모자와 붉은 조준선 스캐너 눈을 가진 드론 메이지 시리우스" width="880" height="880"></div>
+      <div>
+        <h3 class="char-name">시리우스<span class="en">SIRIUS</span></h3>
+        <ul class="chips"><li class="role">분석가 · Analyst</li><li>남성형 드론 메이지</li><li>인간 나이 34세</li></ul>
+        <dl class="facts">
+          <div><dt>외모<small>LOOK</small></dt><dd>은빛 외피에 레이더 안테나를 닮은 머리 장식을 했다. 왼쪽 눈에 붉은빛 스캐너가 달려 있고, 날렵한 몸체가 특징이다.</dd></div>
+          <div><dt>배경 서사<small>BACKSTORY</small></dt><dd>메이지 세계의 강력한 법 집행자였으나, 인간의 꿈 문제로 시스템이 불안정해지며 일을 잃고 아렐리아의 팀에 합류했다.</dd></div>
+          <div><dt>독특한 습관<small>HABIT</small></dt><dd>모든 상황을 데이터로 기록하고, 주변인들에게도 데이터를 공유하려 한다.</dd></div>
+          <div><dt>역할<small>ROLE</small></dt><dd>분석가이자 팀의 냉철한 논리 담당.</dd></div>
+          <div><dt>동기<small>MOTIVE</small></dt><dd>드론 메이지 세계의 질서를 유지하고, 자신이 다시 체계를 지킬 수 있는 자리에 서고자 한다.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="char" id="lumina" role="tabpanel" aria-labelledby="p-lumina" style="--c:#F5C84B" hidden>
+      <div class="portrait"><img src="img/lumina.jpg" alt="금빛 모자와 망토, 노랗게 빛나는 눈을 가진 드론 메이지 루미나" width="880" height="880"></div>
+      <div>
+        <h3 class="char-name">루미나<span class="en">LUMINA</span></h3>
+        <ul class="chips"><li class="role">중재자 · Mediator</li><li>여성형 드론 메이지</li><li>인간 나이 19세</li></ul>
+        <dl class="facts">
+          <div><dt>외모<small>LOOK</small></dt><dd>작고 둥근 몸체에 연한 금빛 외피와 밝은 노란빛 눈을 가졌다. 주변에 빛을 발산하는 장치가 있어 어두운 곳에서도 빛난다.</dd></div>
+          <div><dt>배경 서사<small>BACKSTORY</small></dt><dd>꿈을 다루는 메이지들이 사는 하위 계층에서 올라온 드론 메이지. 꿈 거래로 생존해 온 상인 출신이다.</dd></div>
+          <div><dt>독특한 습관<small>HABIT</small></dt><dd>대화 중 틈틈이 흥얼거리며 노래를 부른다.</dd></div>
+          <div><dt>역할<small>ROLE</small></dt><dd>팀의 중재자. 인간과 메이지 사이의 관계를 이해하는 감각적인 인물.</dd></div>
+          <div><dt>동기<small>MOTIVE</small></dt><dd>단순한 생존이 아니라, 인간의 꿈이 가진 더 깊은 비밀을 알고자 한다.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="char" id="nitro" role="tabpanel" aria-labelledby="p-nitro" style="--c:#D9A45A" hidden>
+      <div class="portrait"><img src="img/nitro.jpg" alt="콧수염과 빛나는 고글 눈, 노란 코트를 입은 드론 메이지 나이트로" width="880" height="880"></div>
+      <div>
+        <h3 class="char-name">나이트로<span class="en">NITRO</span></h3>
+        <ul class="chips"><li class="role">학자 · Scholar</li><li>중성형 드론 메이지</li><li>인간 나이 45세</li></ul>
+        <dl class="facts">
+          <div><dt>외모<small>LOOK</small></dt><dd>거대하고 튼튼한 몸체에 강철색 외피, 팔에는 다양한 도구가 내장되어 있다. 표정은 없으나 깊고 낮은 목소리로 의사소통한다.</dd></div>
+          <div><dt>배경 서사<small>BACKSTORY</small></dt><dd>과거 인간들이 만든 최초의 드론 메이지 중 하나로, 인간들과의 초기 상호작용을 기억하는 몇 안 되는 존재. 인간과 드론 메이지 세계의 공존을 연구하는 학자다.</dd></div>
+          <div><dt>독특한 습관<small>HABIT</small></dt><dd>오래된 인간의 기록들을 항상 암송하며, 고대 정보를 모으는 데 집착한다.</dd></div>
+          <div><dt>역할<small>ROLE</small></dt><dd>과거의 지식을 전달하며 팀에 역사적 통찰을 제공하고, 고대 마법을 해석한다.</dd></div>
+          <div><dt>동기<small>MOTIVE</small></dt><dd>한때 연구로 인정받았지만 지나치게 보수적인 태도로 시대착오적이라 여겨진다. 이번 일을 통해 자신의 신념이 옳았음을 증명하고, 드론 마녀 사회의 신뢰를 회복하려는 개인적인 야망을 품고 있다.</dd></div>
+        </dl>
+      </div>
+    </article>
+  </section>
+
+  <section class="sec" id="extras">
+    <div class="sec-head">
+      <h2>엑스트라<span class="en">Extras</span></h2>
+      <p>드론 메이지 세계에 사는 다른 메이지들입니다. 누르면 크게 볼 수 있어요.</p>
+    </div>
+    <div class="extras" id="exgrid"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>꿈 수확자들 (가제) · DREAM HARVESTERS</span><span>© TIERRO STUDIO</span></div>
+</footer>
+
+<div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label="엑스트라 크게 보기">
+  <button class="lb-btn lb-close" id="lb-close" aria-label="닫기">✕</button>
+  <button class="lb-btn lb-prev" id="lb-prev" aria-label="이전">‹</button>
+  <figure style="margin:0"><img id="lb-img" alt=""><p id="lb-cap"></p></figure>
+  <button class="lb-btn lb-next" id="lb-next" aria-label="다음">›</button>
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 캐릭터 선택
+  var picks = document.querySelectorAll('.pick');
+  function choose(id, scroll){
+    picks.forEach(function(p){
+      var on = p.dataset.char === id;
+      p.setAttribute('aria-selected', on ? 'true' : 'false');
+      document.getElementById(p.dataset.char).hidden = !on;
+    });
+    if (scroll) document.getElementById('characters').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+  }
+  picks.forEach(function(p){ p.addEventListener('click', function(){ choose(p.dataset.char); }); });
+  document.querySelectorAll('.bubble').forEach(function(b){ b.addEventListener('click', function(){ choose(b.dataset.go, true); }); });
+
+  // 엑스트라
+  var grid = document.getElementById('exgrid'), list = [];
+  for (var i = 1; i <= 24; i++) {
+    var n = (i < 10 ? '0' : '') + i, src = 'img/extra' + n + '.jpg';
+    list.push(src);
+    var b = document.createElement('button');
+    b.className = 'ex'; b.type = 'button'; b.dataset.idx = i - 1;
+    b.setAttribute('aria-label', '엑스트라 ' + n + ' 크게 보기');
+    b.innerHTML = '<img src="' + src + '" alt="엑스트라 드론 메이지 ' + n + '" loading="lazy" width="880" height="880"><span>EXTRA ' + n + '</span>';
+    grid.appendChild(b);
+  }
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap'), cur = 0, last = null;
+  function open(k){ cur = (k + list.length) % list.length; lbImg.src = list[cur]; lbImg.alt = '엑스트라 ' + (cur + 1); lbCap.textContent = 'EXTRA ' + (cur < 9 ? '0' : '') + (cur + 1) + ' / ' + list.length; lb.hidden = false; }
+  function close(){ lb.hidden = true; if (last) last.focus(); }
+  grid.addEventListener('click', function(e){ var b = e.target.closest('.ex'); if (!b) return; last = b; open(+b.dataset.idx); document.getElementById('lb-close').focus(); });
+  document.getElementById('lb-close').onclick = close;
+  document.getElementById('lb-prev').onclick = function(){ open(cur - 1); };
+  document.getElementById('lb-next').onclick = function(){ open(cur + 1); };
+  lb.addEventListener('click', function(e){ if (e.target === lb) close(); });
+  document.addEventListener('keydown', function(e){
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') open(cur - 1);
+    if (e.key === 'ArrowRight') open(cur + 1);
+  });
+
+  // 꿈 에너지 입자: 아래(잠든 세계)에서 위로 빨려 올라간다
+  var cv = document.getElementById('motes'); if (!cv || reduce) return;
+  var ctx = cv.getContext('2d'), W, H, dpr = Math.min(window.devicePixelRatio || 1, 2), ps = [];
+  var cols = ['98,227,238','227,180,140','245,200,75','255,107,122'];
+  function size(){ var r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+  function make(init){ return { x: Math.random() * W, y: init ? Math.random() * H : H + 10, r: .6 + Math.random() * 1.8, v: .15 + Math.random() * .45, w: Math.random() * 6.28, c: cols[(Math.random() * cols.length) | 0], a: .25 + Math.random() * .55 }; }
+  size(); for (var j = 0; j < 70; j++) ps.push(make(true));
+  window.addEventListener('resize', size);
+  (function tick(){
+    ctx.clearRect(0,0,W,H);
+    for (var k = 0; k < ps.length; k++) {
+      var p = ps[k]; p.y -= p.v; p.w += .02; p.x += Math.sin(p.w) * .3;
+      if (p.y < -10) ps[k] = make(false);
+      var fade = Math.min(1, p.y / (H * .4));
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283);
+      ctx.fillStyle = 'rgba(' + p.c + ',' + (p.a * fade) + ')';
+      ctx.shadowBlur = 8; ctx.shadowColor = 'rgba(' + p.c + ',.8)';
+      ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  })();
+})();
+</script>
+<script>TIERRO.count("/go/dh/", "꿈 수확자들");</script>
+</body>
+</html>

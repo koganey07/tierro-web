@@ -42,13 +42,27 @@
       "description": "마음의 상처를 입은 엄마를 요양시키려고 산 집은 요물들의 아지트였다.",
       "og_image": "/img/mom-cover.jpg",
       "icon": "/img/twin-y.png"
+    },
+    "dh": {
+      "name": "꿈 수확자들",
+      "artifact": "73d29b17-44bb-4bd5-9878-0ed1a5097776",
+      "synced_version": "1791802348-5705",
+      "count": [
+        "/go/dh/",
+        "꿈 수확자들"
+      ],
+      "og_title": "꿈 수확자들 · 티에로 스튜디오",
+      "description": "인간의 꿈이 사라져 멸망 위기에 처한 드론 메이지 세계.",
+      "og_image": "/img/dh-cover.jpg",
+      "icon": "/img/twin-y.png"
     }
   },
   "links": {
     "https://claude.ai/artifact/JBKL8Bm89jenwTFvrTBTZo": "/",
     "https://koganey07.github.io/me/": "/me/",
     "https://koganey07.github.io/go/star/": "/star/",
-    "https://koganey07.github.io/go/mom/": "/mom/"
+    "https://koganey07.github.io/go/mom/": "/mom/",
+    "https://koganey07.github.io/go/dh/": "/dh/"
   },
   "_help": {
     "own_media": "사이트에 직접 올린(압축한) 파일. 값은 그 파일에 해당하는 아티팩트 쪽 sha256. 아티팩트 쪽 sha가 이 값과 같으면 바뀌지 않은 것으로 봄"
