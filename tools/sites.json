@@ -5,8 +5,17 @@
       "description": "티에로 스튜디오 Tierro Studio. 쌍둥이 피에로가 만드는 이야기와 애니메이션.",
       "og_title": "티에로 스튜디오 · TIERRO STUDIO",
       "og_image": "/img/twin-y.png",
-      "icon": "/img/twin-y.png"
+      "icon": "/img/twin-y.png",
+      "own_media": {
+        "video/milktea_lover.mp4": "2059122bae980c661ec0dd4253a621cf69316b7b239c29ec8e33fca318a5432d",
+        "video/zipper_kid.mp4": "7dc27627b03fd3b7d3e3e0d90c1523237f5d626655c689900fb76a0460e3bcc4"
+      },
+      "synced_version": "1797267353-79d4",
+      "name": "스튜디오 홈"
     }
   },
-  "links": {}
+  "links": {},
+  "_help": {
+    "own_media": "사이트에 직접 올린(압축한) 파일. 값은 그 파일에 해당하는 아티팩트 쪽 sha256. 아티팩트 쪽 sha가 이 값과 같으면 바뀌지 않은 것으로 봄"
+  }
 }
