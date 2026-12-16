@@ -1,0 +1,753 @@
+<title>티에로 스튜디오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=IBM+Plex+Sans+KR:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: 쌍둥이 피에로의 무대. 카키 반쪽과 블루 반쪽이 할리퀸 다이아몬드 솔기에서 만나는 무대 히어로(타임코드가 흐르는 애니메이션 컷) → 쌍둥이 소개 → 작품 피드 */
+:root{
+  --paper:#F4F6F9;      /* 브릿지 화이트, 살짝 푸른 쿨 화이트 */
+  --surface:#FFFFFF;
+  --ink:#101218;        /* 브릿지 블랙 */
+  --mute:#5F6573;
+  --line:rgba(16,18,24,.12);
+  --y:#56664F;          /* Y: 쿨 카키 */
+  --y-deep:#3C4A37;
+  --y-soft:#D6DED2;
+  --b:#2F5BC2;          /* B: 쿨 블루 */
+  --b-deep:#1C3B8A;
+  --b-soft:#D3DDF4;
+  --on-stage:#FFFFFF;
+  --f-display:"Bagel Fat One","Black Han Sans",sans-serif;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --maxw:1080px;
+  --diamond:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='72'%3E%3Cpath d='M22 0L44 36L22 72L0 36Z'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0E1016;--surface:#161922;--ink:#EEF1F6;--mute:#9298A6;--line:rgba(238,241,246,.11);
+  --y:#56664F;--y-deep:#3C4A37;--y-soft:#2A3328;--b:#2F5BC2;--b-deep:#1C3B8A;--b-soft:#1B2747;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0E1016;--surface:#161922;--ink:#EEF1F6;--mute:#9298A6;--line:rgba(238,241,246,.11);
+  --y:#56664F;--y-deep:#3C4A37;--y-soft:#2A3328;--b:#2F5BC2;--b-deep:#1C3B8A;--b-soft:#1B2747;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-weight:400;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--b);outline-offset:4px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:20px}
+.mono{font-family:var(--f-mono);letter-spacing:.14em;text-transform:uppercase}
+
+/* ── 상단바 ── */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:1.3rem;letter-spacing:.02em}
+.mark .dots{display:flex;gap:3px}
+.mark .dots i{width:11px;height:11px;transform:rotate(45deg);border-radius:2px}
+.mark .dots i:first-child{background:var(--y)}
+.mark .dots i:last-child{background:var(--b)}
+.nav{display:flex;gap:4px;font-size:.84rem}
+.nav a{padding:6px 12px;border-radius:999px;color:var(--mute);transition:color .2s,background .2s}
+.nav a:hover{color:var(--ink);background:var(--line)}
+
+.ownlinks{display:flex;justify-content:flex-end;gap:6px;font-size:.78rem;white-space:nowrap}
+.ownlinks[hidden]{display:none}
+@media (max-width:560px){.ownlinks{font-size:.7rem;gap:4px}.ownlinks a{padding:5px 9px!important}.ownlinks .lg{display:none}}
+.ownlinks a{padding:6px 12px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:500}
+.ownlinks a.ghost{background:transparent;color:var(--mute);border:1px solid var(--line)}
+.badges{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.mk{display:inline-block;margin-left:4px;font-family:var(--f-display);font-weight:400;font-size:1.15rem;letter-spacing:.03em;line-height:1;transform:rotate(-5deg);animation:mkfloat 2.4s ease-in-out infinite}
+.mk.new{color:#DDB54E;text-shadow:0 2px 0 #6B521A,0 4px 10px rgba(16,18,24,.35)}
+.mk.update{color:#D98AA2;text-shadow:0 2px 0 #6E3346,0 4px 10px rgba(16,18,24,.35)}
+@keyframes mkfloat{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(-5deg) translateY(-3px)}}
+.tab .dot{width:7px;height:7px;border-radius:50%;background:#E8566B;margin-left:-2px}
+.op .mkdue{font-size:.72rem;color:var(--mute)}
+/* ── 무대 ── */
+.stage{position:relative;isolation:isolate;overflow:hidden;height:clamp(460px,64vw,660px);color:var(--on-stage)}
+.half{position:absolute;inset:0}
+.half::after{content:"";position:absolute;inset:0;-webkit-mask:var(--diamond) 0 0/44px 72px;mask:var(--diamond) 0 0/44px 72px;opacity:.22}
+.half.y{background:var(--y)}
+.half.y::after{background:var(--y-deep)}
+.half.b{background:var(--b);clip-path:polygon(50% 0,52.2% 6%,50% 12%,52.2% 18%,50% 24%,52.2% 30%,50% 36%,52.2% 42%,50% 48%,52.2% 54%,50% 60%,52.2% 66%,50% 72%,52.2% 78%,50% 84%,52.2% 90%,50% 96%,51.2% 100%,100% 100%,100% 0)}
+.half.b::after{background:var(--b-deep)}
+.spot{position:absolute;inset:0;background:radial-gradient(ellipse 46% 60% at 50% 100%,rgba(255,255,255,.22),transparent 70%),radial-gradient(ellipse 80% 50% at 50% 0%,rgba(16,18,24,.35),transparent 70%);pointer-events:none}
+
+.floaters{position:absolute;inset:0;pointer-events:none}
+.floaters i{position:absolute;bottom:-20px;width:var(--s);height:var(--s);background:var(--on-stage);opacity:0;animation:drift var(--d) linear var(--w) infinite}
+.floaters i.dia{-webkit-mask:var(--diamond) center/contain no-repeat;mask:var(--diamond) center/contain no-repeat}
+.floaters i.bell{border-radius:50%}
+.floaters i.star{clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+@keyframes drift{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.75}80%{opacity:.5}100%{transform:translateY(-640px) rotate(200deg);opacity:0}}
+
+.title-block{position:absolute;left:0;right:0;top:clamp(26px,5vw,52px);display:flex;flex-direction:column;align-items:center;text-align:center;z-index:3;padding-inline:16px}
+.wordmark{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(3.6rem,15vw,9.5rem);line-height:.9;letter-spacing:.02em;display:inline-flex;text-shadow:0 6px 0 rgba(16,18,24,.28)}
+.wordmark span{display:inline-block;transform-origin:50% 90%;animation:pop .7s cubic-bezier(.3,1.6,.5,1) both,bounce 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*90ms + 150ms),calc(var(--i)*.13s + 1.2s)}
+.wordmark .o{align-self:flex-end;margin-bottom:.02em;width:.58em;height:.72em;margin-left:.04em;border:.16em solid currentColor;border-radius:999px;filter:drop-shadow(0 6px 0 rgba(16,18,24,.28))}
+@keyframes bounce{0%,72%,100%{transform:none}10%{transform:scale(1.08,.9)}28%{transform:translateY(-20px) rotate(-6deg) scale(.95,1.07)}44%{transform:translateY(0) scale(1.1,.88)}54%{transform:translateY(-6px) rotate(3deg)}64%{transform:scale(1.02,.98)}}
+.wordmark span:nth-child(odd){color:#fff}
+.wordmark span:nth-child(even){color:color-mix(in srgb,#fff 82%,var(--b-soft))}
+@keyframes pop{0%{transform:translateY(40px) scale(.6) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}
+.formula{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:14px;font-family:var(--f-mono);font-size:clamp(.66rem,1.8vw,.8rem);letter-spacing:.16em}
+.formula b{font-weight:500;padding:4px 10px;border:1px solid rgba(255,255,255,.6);border-radius:999px;background:rgba(16,18,24,.18)}
+.formula b.y{background:var(--y-deep)}
+.formula b.b{background:var(--b-deep)}
+.formula b.t{background:#fff;color:#101218;border-color:#fff}
+
+.twins{position:absolute;left:0;right:0;bottom:clamp(14px,3vw,28px);display:flex;justify-content:center;align-items:flex-end;gap:clamp(0px,1vw,10px);z-index:2}
+.twin{position:relative;background:none;border:0;padding:0;cursor:default;width:clamp(150px,27vw,280px);-webkit-tap-highlight-color:transparent}
+.twin.b{width:clamp(134px,24vw,250px)}
+.twin img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 0 rgba(16,18,24,.18));transform-origin:50% 100%;animation:bob 2.4s ease-in-out infinite}
+.twin.b img{animation-delay:-1.2s}
+.twin::after{content:"";position:absolute;left:12%;right:12%;bottom:-6px;height:14px;border-radius:50%;background:rgba(16,18,24,.28);filter:blur(3px);z-index:-1;animation:shadow 2.4s ease-in-out infinite}
+.twin.b::after{animation-delay:-1.2s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
+@keyframes shadow{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.82);opacity:.6}}
+.twin.hop img{animation:hop .7s cubic-bezier(.3,1.4,.5,1)}
+@keyframes hop{0%{transform:translateY(0) scale(1,1)}20%{transform:translateY(4px) scale(1.06,.92)}55%{transform:translateY(-46px) scale(.96,1.05) rotate(4deg)}100%{transform:translateY(0) scale(1)}}
+.tag{position:absolute;top:30%;font-family:var(--f-display);font-size:clamp(1rem,2.4vw,1.4rem);width:2.1em;height:2.1em;display:grid;place-items:center;border-radius:50%;background:#fff;box-shadow:0 4px 0 rgba(16,18,24,.25)}
+.twin.y .tag{left:-6%;color:var(--y)}
+.twin.b .tag{right:-6%;color:var(--b)}
+.burst{position:absolute;width:12px;height:12px;pointer-events:none;z-index:5;background:#fff;-webkit-mask:var(--diamond) center/contain no-repeat;mask:var(--diamond) center/contain no-repeat;animation:burst .9s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(180deg) scale(.3);opacity:0}}
+
+.tc{position:absolute;z-index:3;left:16px;bottom:12px;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.14em;opacity:.85;font-variant-numeric:tabular-nums}
+.tc::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#E8566B;margin-right:8px;vertical-align:1px;animation:rec 1s steps(2) infinite}
+@keyframes rec{50%{opacity:.2}}
+.hint{position:absolute;z-index:3;right:16px;bottom:12px;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.14em;opacity:.8}
+@media (max-width:560px){.hint{display:none}.tc{left:50%;transform:translateX(-50%);white-space:nowrap;bottom:8px}.twins{bottom:34px}}
+
+/* ── 탭 ── */
+.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 55px);z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.tabs-in{display:flex;gap:6px;padding-block:10px}
+.tab{background:none;border:1px solid var(--line);cursor:pointer;padding:9px 18px;border-radius:999px;font-size:.92rem;font-weight:500;color:var(--mute);display:inline-flex;align-items:center;gap:8px;transition:color .2s,background .2s,border-color .2s}
+.tab::before{content:"";width:9px;height:9px;transform:rotate(45deg);border-radius:2px;background:currentColor;opacity:.35}
+.tab:hover{color:var(--ink);border-color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.tab[aria-selected="true"]::before{opacity:1;background:linear-gradient(135deg,var(--y) 50%,var(--b) 50%)}
+
+.tab .en{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;opacity:.7}
+.sec-head h2 .en{display:block;margin-top:6px;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+
+/* ── 섹션 공통 ── */
+section.block{padding-block:clamp(32px,5vw,48px) clamp(56px,8vw,96px)}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 24px;margin-bottom:28px}
+.sec-head .mono{margin:0 0 6px;font-size:.68rem;color:var(--mute)}
+.sec-head h2{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.1;text-wrap:balance}
+.sec-head p{margin:0;max-width:30em;color:var(--mute);font-size:.92rem}
+
+/* ── 쌍둥이 소개 ── */
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:720px){.pair{grid-template-columns:1fr}}
+.card{position:relative;overflow:hidden;border-radius:22px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:16px;align-items:end;min-height:300px}
+.card.y{background:var(--y-soft)}
+.card.b{background:var(--b-soft)}
+.card::before{content:"";position:absolute;inset:0;-webkit-mask:var(--diamond) 0 0/22px 36px;mask:var(--diamond) 0 0/22px 36px;opacity:.07;background:var(--ink)}
+.card>*{position:relative}
+.card .badge{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;font-family:var(--f-display);font-size:1.5rem;color:#fff}
+.card.y .badge{background:var(--y)}
+.card.b .badge{background:var(--b)}
+.card h3{margin:14px 0 4px;font-family:var(--f-display);font-weight:400;font-size:1.7rem;line-height:1.2}
+.card p{margin:0;font-size:.9rem;line-height:1.75}
+.card ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:4px;font-size:.82rem;color:var(--mute)}
+.card ul li::before{content:"◆ ";font-size:.6rem;vertical-align:2px}
+.card.y ul li::before{color:var(--y)}
+.card.b ul li::before{color:var(--b)}
+.card img{width:100%;max-width:220px;justify-self:center;height:auto;transform:rotate(-3deg);transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+.card.b img{transform:rotate(3deg)}
+.card:hover img{transform:rotate(0) translateY(-8px)}
+@media (max-width:420px){.card{grid-template-columns:1fr}.card img{max-width:170px}}
+
+.palette{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+@media (max-width:560px){.palette{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sw{border-radius:16px;padding:14px 14px 12px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line)}
+.sw b{font-weight:600;font-size:.86rem}
+.sw span{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.sw.y{background:#56664F;color:#fff}
+.sw.b{background:#2F5BC2;color:#fff}
+.sw.k{background:#101218;color:#F4F6F9}
+.sw.w{background:#F4F6F9;color:#101218}
+
+/* ── 작품 피드 ── */
+.feed{overflow-anchor:none;list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.feed>li{border-bottom:1px solid var(--line)}
+.work{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:28px;align-items:start;padding-block:30px;position:relative}
+.no{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;color:var(--mute);font-variant-numeric:tabular-nums;padding-top:4px}
+.cover{position:relative;aspect-ratio:4/5;max-width:100%;overflow:hidden;border-radius:14px;background:#070C11}
+.cover.whole{aspect-ratio:2/3}
+.cover.wide{aspect-ratio:auto;background:#F2F2F0}
+.cover.wide img{position:static;display:block;height:auto;object-fit:contain}
+.slot .cover.wide{border:0;display:block;background:transparent}
+.slot .cover.wide::before{content:none}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.body{min-width:0;display:grid;gap:12px;padding-top:2px}
+.genre{margin:0;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;color:var(--b)}
+.work h3{margin:0;font-weight:600;font-size:clamp(1.6rem,3.8vw,2.3rem);line-height:1.2;letter-spacing:-.02em;transition:color .3s}
+.work h3 small{display:block;margin-top:6px;font-family:var(--f-mono);font-weight:400;font-size:.66rem;letter-spacing:.38em;color:var(--mute)}
+.logline{margin:0;max-width:34em;font-size:.95rem;line-height:1.85;font-weight:300}
+.formats{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0;padding:0;list-style:none}
+.formats li{font-size:.74rem;padding:3px 11px;border-radius:999px;border:1px solid var(--line)}
+.status{display:inline-block;width:max-content;font-family:var(--f-mono);font-size:.64rem;letter-spacing:.18em;padding:4px 10px;border-radius:999px;background:var(--b);color:#fff}
+.go{display:inline-flex;align-items:center;gap:10px;margin-top:6px;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;width:max-content}
+.go i{display:block;width:28px;height:2px;background:currentColor;transition:width .35s}
+a.work:hover .cover img{transform:scale(1.05)}
+a.work:hover h3,a.work:hover .go{color:var(--b)}
+a.work:hover .go i{width:48px}
+.slot .cover,.blog .cover{background:var(--surface);border:1px dashed var(--line);display:grid;place-items:center;align-content:center;gap:10px}
+.blog .cover{border-style:solid}
+.work .wt{font-style:normal;font-weight:400;font-size:.55em;color:var(--mute);vertical-align:.2em}
+.slot .cover::before,.blog .cover::before{content:"";position:absolute;inset:0;-webkit-mask:var(--diamond) 0 0/22px 36px;mask:var(--diamond) 0 0/22px 36px;background:var(--ink);opacity:.05}
+.slot .cover .soon,.blog .cover .soon{position:relative;display:flex;gap:6px}
+.slot .cover .soon i,.blog .cover .soon i{width:16px;height:16px;transform:rotate(45deg);border-radius:3px;animation:blink 1.6s ease-in-out infinite}
+.slot .cover .soon i:first-child,.blog .cover .soon i:first-child{background:var(--y)}
+.slot .cover .soon i:last-child,.blog .cover .soon i:last-child{background:var(--b);animation-delay:.8s}
+@keyframes blink{50%{transform:rotate(45deg) scale(.6);opacity:.5}}
+.slot .cover span,.blog .cover span{position:relative;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.3em;color:var(--mute)}
+.slot h3,.slot .logline{color:var(--mute)}
+.slot .status{background:transparent;color:var(--mute);border:1px solid var(--line)}
+@media (max-width:760px){
+  .work{grid-template-columns:minmax(0,1fr);gap:16px;padding-block:26px}
+  .no{padding-top:0}
+  .cover{aspect-ratio:16/11}
+  .cover.whole{aspect-ratio:2/3;width:min(100%,360px)}
+}
+
+/* ── 단편 애니메이션 ── */
+.shorts-head{margin-top:clamp(56px,8vw,88px)}
+.shorts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media (max-width:720px){.shorts{grid-template-columns:1fr}}
+.short{margin:0;display:grid;gap:14px;min-width:0}
+.short video{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#000;border-radius:14px}
+.short figcaption{display:grid;gap:8px;position:relative}
+.short h3{margin:0;font-weight:600;font-size:clamp(1.3rem,3vw,1.7rem);line-height:1.2;letter-spacing:-.02em}
+.short h3 small{display:block;margin-top:4px;font-family:var(--f-mono);font-weight:400;font-size:.64rem;letter-spacing:.34em;color:var(--mute)}
+.short .status{background:var(--b);color:#fff}
+.short[data-st="upcoming"] .status{background:var(--y);color:#fff;border:0}
+.short[data-st="soon"] .status{background:transparent;color:var(--mute);border:1px solid var(--line)}
+.short .vwrap{position:relative}
+body:not(.owner) .short:not([data-st="live"]) video{pointer-events:none;filter:grayscale(.6) brightness(.75)}
+.short .veil{display:none;position:absolute;inset:0;place-items:center;border-radius:14px;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.3em;color:#fff;background:rgba(16,18,24,.35)}
+.short:not([data-st="live"]) .veil{display:grid}
+body.owner .short .veil{pointer-events:none;background:rgba(16,18,24,.2)}
+.short .dur{position:absolute;top:0;right:0;font-family:var(--f-mono);font-size:.72rem;color:var(--mute);font-variant-numeric:tabular-nums}
+
+/* ── 작업자 패널: 상태 · 오픈/클로즈 ── */
+.op{display:none}
+.sr{display:contents}
+body.owner .op{display:flex}
+.op{flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;margin-top:14px;border:1px dashed var(--line);border-radius:12px;background:var(--surface);font-size:.8rem}
+.op b{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.16em;color:var(--mute);font-weight:500;margin-right:4px}
+.op select{font:inherit;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.op .tog{font:inherit;cursor:pointer;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.op .tog[aria-pressed="true"]{background:var(--y);border-color:var(--y);color:#fff}
+.op .tog[aria-pressed="false"]{background:transparent;color:var(--mute)}
+li.closed>.work,figure.closed>video,figure.closed>figcaption{opacity:.35}
+li.closed .op,figure.closed .op{opacity:1}
+li:not([data-st="live"]) a.work{cursor:default}
+body.owner li a.work{cursor:pointer}
+li:not([data-st="live"]) a.work .go{display:none}
+li[data-st="soon"] .status,.slot .status{background:transparent;color:var(--mute);border:1px solid var(--line)}
+li[data-st="upcoming"] .status{background:var(--y);color:#fff;border:0}
+li[data-st="live"] .status{background:var(--b);color:#fff;border:0}
+.savebar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 18px;border-radius:999px;background:#101218;color:#F4F6F9;box-shadow:0 18px 40px -16px rgba(0,0,0,.5);font-size:.84rem;max-width:calc(100vw - 32px)}
+.savebar button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:8px 16px;background:#F4F6F9;color:#101218;font-weight:600}
+.savebar button.ghost{background:transparent;color:#F4F6F9;border:1px solid rgba(244,246,249,.3);font-weight:400}
+.savebar button[disabled]{opacity:.5;cursor:default}
+
+footer{background:#101218;color:#F4F6F9;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-block:28px}
+footer .mark{color:#F4F6F9}
+footer small{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.14em;opacity:.7}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.floaters{display:none}}
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#home" data-view="home"><span class="dots" aria-hidden="true"><i></i><i></i></span>TIERRO</a>
+    <div class="ownlinks" id="ownlinks" hidden><a href="https://tierro.goatcounter.com/" target="_blank" rel="noopener"><span class="lg">방문 </span>기록 · Stats ↗</a><a class="ghost" href="https://koganey07.github.io/me/" target="_blank" rel="noopener"><span class="lg">내 방문 </span>제외 · Exclude<span class="lg"> me</span> ↗</a></div>
+  </div>
+</header>
+
+<section class="stage" id="home" role="tabpanel" aria-labelledby="t-home" aria-label="티에로 스튜디오 Tierro Studio">
+  <div class="half y"></div>
+  <div class="half b"></div>
+  <div class="spot"></div>
+  <div class="floaters" aria-hidden="true" id="floaters"></div>
+
+  <div class="title-block">
+    <h1 class="wordmark" aria-label="TIERRO"><span style="--i:0">T</span><span style="--i:1">I</span><span style="--i:2">E</span><span style="--i:3">R</span><span style="--i:4">R</span><span class="o" style="--i:5" aria-hidden="true"></span></h1>
+  </div>
+
+  <div class="twins">
+    <button class="twin y" type="button" aria-label="피에로 Y"><img src="img/twin-y.png" alt="방울 달린 광대 모자를 쓴 피에로 Y" width="625" height="760"></button>
+    <button class="twin b" type="button" aria-label="피에로 B"><img src="img/twin-b.png" alt="다이아몬드 체크 실크해트를 쓴 피에로 B" width="556" height="760"></button>
+  </div>
+
+</section>
+
+<nav class="tabs" aria-label="메뉴">
+  <div class="wrap tabs-in" role="tablist">
+    <button class="tab" role="tab" id="t-home" aria-selected="true" aria-controls="home" data-view="home">홈 <span class="en">Home</span></button>
+    <button class="tab" role="tab" id="t-works" aria-selected="false" aria-controls="works" data-view="works">작품 <span class="en">Works</span></button>
+    <button class="tab" role="tab" id="t-shorts" aria-selected="false" aria-controls="shorts" data-view="shorts">단편 <span class="en">Shorts</span></button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="block" id="works" role="tabpanel" aria-labelledby="t-works" hidden>
+    <div class="sec-head">
+      <h2>티에로 작품들 <span class="en">Tierro Works</span></h2>
+      <p>작품을 누르면 그 작품의 사이트로 이동합니다.<br>Select a work to visit its site.</p>
+    </div>
+
+    <ol class="feed">
+      <li data-id="uv" data-st="upcoming">
+        <a class="work" href="https://koganey07.github.io/go/uv/" target="_blank" rel="noopener">
+          <div class="cover"><img src="img/uv-concept.jpg" alt="음파 속에서 산산이 깨지는 유리 성대" width="1200" height="1649" loading="lazy"></div>
+          <div class="body">
+            <span class="status">공개 예정 · Coming Soon</span>
+            <p class="genre">디스토피아 · 스릴러 · SF 판타지</p>
+            <h3>불쾌한 골짜기<small>UNCANNY VALLEY</small></h3>
+            <p class="logline">인간의 목소리가 자산으로 거래되는 세상. 목소리를 팔아 생계를 꾸리려던 소년은 사고에 휘말리고 범인을 추적한다. 그러나 사고 뒤에는 거대한 내막이 숨겨져 있었다.</p>
+            <ul class="formats" aria-label="볼 수 있는 형식">
+              <li>캐릭터 소개 Characters</li><li>에피소드(글) Episodes</li><li>웹툰 Webtoon</li><li>애니메이션 Animation</li><li>아마존 Amazon</li>
+            </ul>
+            <span class="go">작품 사이트로 · Visit <i aria-hidden="true"></i></span>
+          </div>
+        </a>
+      </li>
+
+      <li data-id="tbs" data-st="upcoming">
+        <a class="work" href="https://koganey07.github.io/go/tbs/" target="_blank" rel="noopener">
+          <div class="cover whole"><img src="img/tbs-cover.jpg" alt="금속 캡슐 안에서 손을 맞잡은 인간의 뼈대와 기계 골격" width="1024" height="1536" loading="lazy"></div>
+          <div class="body">
+            <span class="status">공개 예정 · Coming Soon</span>
+            <p class="genre">SF 스릴러 · 드라마 · 철학</p>
+            <h3>탈피의 경계<small>THE BOUNDARY OF SHEDDING</small></h3>
+            <p class="logline">인간이 되길 원하는 기계 인간과 기계 인간이 되길 원하는 인간이 공존하는 세계. 인간과 기계 인간의 신체 요소 거래가 합법적인 사회에서 서로의 신체 요소를 이식해주는 일을 하는 한 외과 의사는 어느 누구도 접근하지 않았던 '뇌'라는 요소를 접하게 되면서 삶이 바뀌게 된다.</p>
+            <ul class="formats" aria-label="볼 수 있는 형식">
+              <li>캐릭터 소개 Characters</li><li>에피소드(글) Episodes</li><li>애니메이션 Animation</li><li>아마존 Amazon</li>
+            </ul>
+            <span class="go">작품 사이트로 · Visit <i aria-hidden="true"></i></span>
+          </div>
+        </a>
+      </li>
+
+      <li data-id="mom" data-st="upcoming">
+        <a class="work" href="https://koganey07.github.io/go/mom/" target="_blank" rel="noopener">
+          <div class="cover wide"><img src="img/mom-cover.jpg" alt="안경 쓴 아이와 엄마, 갓 쓴 노인과 여우, 털북숭이 괴물 같은 기이한 친구들" width="1156" height="650" loading="lazy"></div>
+          <div class="body">
+            <span class="status">공개 예정 · Coming Soon</span>
+            <p class="genre">힐링 · 코믹 · 미스터리</p>
+            <h3>엄마의 기이한 친구들 <em class="wt">(가제)</em><small>WORKING TITLE</small></h3>
+            <p class="logline">마음의 상처를 입은 엄마를 요양시키려고 산 집은 요물들의 아지트였다. '나'는 요물들을 내쫓는 대신 동거 계약을 맺는다. 조건은 하나, 엄마가 하고 싶은 것을 할 수 있게 돕고 지켜 줄 것.</p>
+            <ul class="formats" aria-label="볼 수 있는 형식">
+              <li>캐릭터 소개 Characters</li><li>에피소드(글) Episodes</li>
+            </ul>
+            <span class="go">작품 사이트로 · Visit <i aria-hidden="true"></i></span>
+          </div>
+        </a>
+      </li>
+
+      <li data-id="bc" data-st="upcoming">
+        <a class="work" href="https://koganey07.github.io/go/bc/" target="_blank" rel="noopener">
+          <div class="cover wide"><img src="img/bc-cover.jpg" alt="선글라스를 쓴 노란 봉이와 청록색 찬이. 봉이는 초록 배낭을 메고 있다" width="1408" height="736" loading="lazy"></div>
+          <div class="body">
+            <span class="status">공개 예정 · Coming Soon</span>
+            <p class="genre">코미디 · 숏폼 3D 애니메이션 · 상황 개그</p>
+            <h3>봉이&amp;찬이<small>BONG-I &amp; CHAN-I</small></h3>
+            <p class="logline">깃발을 꽂아야만 직성이 풀리는 깃발 광인 봉이와, 무표정한 한마디로 브레이크를 거는 조련사 찬이. 세상의 모든 장소를 접수하려는 둘의 기상천외한 도전기.</p>
+            <ul class="formats" aria-label="볼 수 있는 형식">
+              <li>작품 소개 About</li><li>만화 TOON</li><li>애니메이션 Animation</li>
+            </ul>
+            <span class="go">작품 사이트로 · Visit <i aria-hidden="true"></i></span>
+          </div>
+        </a>
+      </li>
+
+      <li data-id="dh" data-st="upcoming">
+        <a class="work" href="https://koganey07.github.io/go/dh/" target="_blank" rel="noopener">
+          <div class="cover"><img src="img/dh-cover.jpg" alt="마녀 모자를 쓰고 날개와 프로펠러를 단 드론" width="773" height="773" loading="lazy" style="object-position:center"></div>
+          <div class="body">
+            <span class="status">공개 예정 · Coming Soon</span>
+            <p class="genre">모험 · 판타지 · 애니메이션</p>
+            <h3>꿈 수확자들 <em class="wt">(가제)</em><small>DREAM HARVESTERS</small></h3>
+            <p class="logline">인간의 꿈이 사라져 멸망 위기에 처한 드론 메이지 세계. 인간과 자신들을 구하기 위해 위험천만한 고대 마법을 찾아 나선 드론 메이지들의 여정.</p>
+            <ul class="formats" aria-label="볼 수 있는 형식">
+              <li>캐릭터 소개 Characters</li>
+            </ul>
+            <span class="go">작품 사이트로 · Visit <i aria-hidden="true"></i></span>
+          </div>
+        </a>
+      </li>
+
+      <li data-id="sipo" data-st="upcoming">
+        <a class="work" href="https://koganey07.github.io/go/sipo/" target="_blank" rel="noopener">
+          <div class="cover wide"><img src="img/sipo-cover.jpg" alt="노란 스카프를 두르고 행성과 분홍 구름 사이를 뛰어가는 아기 양" width="1400" height="800" loading="lazy"></div>
+          <div class="body">
+            <span class="status">공개 예정 · Coming Soon</span>
+            <p class="genre">판타지 · 드라마 · 뮤지컬 · 모험 · 힐링</p>
+            <h3>시포의 여행<small>A TRIP TO SHIPPO</small></h3>
+            <p class="logline">어린 왕자가 흥얼거리던 노래에 상자 속 어린 양 시포가 깨어난다. 상상력을 잃어 노래의 빛이 꺼진 우주에서 시포는 노래와 상상력으로 행성 주인들의 문제를 풀어 가고, 고요해진 우주에 다시 음악이 흐르기 시작한다.</p>
+            <ul class="formats" aria-label="볼 수 있는 형식">
+              <li>작품 소개 About</li><li>에피소드(글) Episodes</li><li>애니메이션 Animation</li>
+            </ul>
+            <span class="go">작품 사이트로 · Visit <i aria-hidden="true"></i></span>
+          </div>
+        </a>
+      </li>
+      <li data-id="omel" data-st="upcoming">
+        <a class="work" href="https://koganey07.github.io/go/omel/" target="_blank" rel="noopener">
+          <div class="cover wide"><img src="img/omel-cover2.jpg" alt="빨간 베레모와 망토 차림으로 피리를 부는 커다란 0과, 그 뒤를 따라 달리는 작은 은색 0들" width="1400" height="933" loading="lazy"></div>
+          <div class="body">
+            <span class="status">공개 예정 · Coming Soon</span>
+            <p class="genre">판타지 · 모험 · 블랙 코미디</p>
+            <h3>0멜른의 부자 되기</h3>
+            <p class="logline">언제나 머리로만 부자가 될 궁리를 하던 가난한 방랑 음악가 0멜른. “0을 모으면 부자가 될 수 있다”는 믿음으로 마법 피리를 불며 0을 모으는 여행을 떠난다. 그러나 0은 어떤 숫자와도 붙지 않으면 아무 가치가 없었다.</p>
+            <ul class="formats" aria-label="볼 수 있는 형식">
+              <li>작품 소개 About</li><li>에피소드(글) Episodes</li><li>애니메이션 Animation</li>
+            </ul>
+            <span class="go">작품 사이트로 · Visit <i aria-hidden="true"></i></span>
+          </div>
+        </a>
+      </li>
+      <li data-id="hell" data-st="upcoming">
+        <a class="work" href="https://koganey07.github.io/go/hell/" target="_blank" rel="noopener">
+          <div class="cover wide"><img src="img/hm-cover.jpg" alt="용암 평원 위로 솟아오른 연기 고추 괴물" width="1400" height="764" loading="lazy"></div>
+          <div class="body">
+            <span class="status">공개 예정 · Coming Soon</span>
+            <p class="genre">드라마 · 블랙 코미디 · 동양 판타지</p>
+            <h3>저승 세계, 헬맵지옥</h3>
+            <p class="logline">이승의 죄를 심판하는 지옥이 있다면, 형벌 도구를 개발하는 지옥도 있다. 헬맵지옥 계신랄부 연구원들은 죄인을 혼쭐낼 극강의 매운맛을 만들지만, 너무 맛있게 만드는 탓에 오늘도 연구와 실험으로 바쁘다.</p>
+            <ul class="formats" aria-label="볼 수 있는 형식">
+              <li>작품 소개 About</li><li>에피소드(글) Episodes</li><li>애니메이션 Animation</li>
+            </ul>
+            <span class="go">작품 사이트로 · Visit <i aria-hidden="true"></i></span>
+          </div>
+        </a>
+      </li>
+
+      <li data-id="match" data-st="soon">
+        <div class="work slot" aria-disabled="true">
+          <div class="cover wide"><img src="img/match-cover.jpg" alt="머리에 성냥개비를 꽂고 코트를 입은 채 불붙은 성냥을 든 소녀, 발치에 성냥갑" width="1024" height="1024" loading="lazy"></div>
+          <div class="body">
+            <span class="status">준비 중 · In Preparation</span>
+            <h3>위험한 성냥팔이 소녀</h3>
+            <p class="logline">작품 사이트가 열리면 이 자리에 소개와 링크가 연결됩니다.<br>Details and a link will appear here once the site opens.</p>
+          </div>
+        </div>
+      </li>
+      <li data-id="yh" data-st="soon">
+        <div class="work slot" aria-disabled="true">
+          <div class="cover"><div class="soon" aria-hidden="true"><i></i><i></i></div><span>IN PREPARATION</span></div>
+          <div class="body">
+            <span class="status">준비 중 · In Preparation</span>
+            <h3>연혁팀입니다</h3>
+            <p class="logline">작품 사이트가 열리면 이 자리에 소개와 링크가 연결됩니다.<br>Details and a link will appear here once the site opens.</p>
+          </div>
+        </div>
+      </li>
+      <li data-id="bf" data-st="soon">
+        <div class="work slot" aria-disabled="true">
+          <div class="cover"><div class="soon" aria-hidden="true"><i></i><i></i></div><span>IN PREPARATION</span></div>
+          <div class="body">
+            <span class="status">준비 중 · In Preparation</span>
+            <h3>배리어프리</h3>
+            <p class="logline">작품 사이트가 열리면 이 자리에 소개와 링크가 연결됩니다.<br>Details and a link will appear here once the site opens.</p>
+          </div>
+        </div>
+      </li>
+      <li data-id="rit" data-st="soon">
+        <div class="work slot" aria-disabled="true">
+          <div class="cover"><div class="soon" aria-hidden="true"><i></i><i></i></div><span>IN PREPARATION</span></div>
+          <div class="body">
+            <span class="status">준비 중 · In Preparation</span>
+            <h3>RIT팀-래피드</h3>
+            <p class="logline">작품 사이트가 열리면 이 자리에 소개와 링크가 연결됩니다.<br>Details and a link will appear here once the site opens.</p>
+          </div>
+        </div>
+      </li>
+      <li data-id="star" data-st="upcoming">
+        <a class="work" href="https://koganey07.github.io/go/star/" target="_blank" rel="noopener">
+          <div class="cover wide"><img src="img/star-cover.jpg" alt="밤하늘 아래 나란히 선 양자리, 게자리, 사자자리, 물고기자리, 사수자리, 전갈자리, 황소자리 캐릭터" width="1400" height="800" loading="lazy"></div>
+          <div class="body">
+            <span class="status">공개 예정 · Coming Soon</span>
+            <p class="genre">별자리 · 캐릭터 · 코미디</p>
+            <h3>황도 12궁 이러쿵저러쿵 <em class="wt">(가제)</em><small>WORKING TITLE</small></h3>
+            <p class="logline">황도를 따라 사는 열두 별자리. 수호신과 수호성을 등에 업고도, 오늘도 서로 디스는 기본.</p>
+            <ul class="formats" aria-label="볼 수 있는 형식">
+              <li>캐릭터 소개 Characters</li><li>에피소드(글) Episodes</li>
+            </ul>
+            <span class="go">작품 사이트로 · Visit <i aria-hidden="true"></i></span>
+          </div>
+        </a>
+      </li>
+    </ol>
+
+  </section>
+
+  <section class="block" id="shorts" role="tabpanel" aria-labelledby="t-shorts" hidden>
+    <div class="sec-head">
+      <h2>단편 <span class="en">Shorts</span></h2>
+      <p>한 편으로 완결되는 짧은 애니메이션입니다. 이 자리에서 바로 재생할 수 있어요.<br>Watch each short right here.</p>
+    </div>
+    <div class="shorts">
+      <figure class="short" data-sid="zipper">
+        <div class="vwrap"><video controls playsinline preload="none" poster="img/zipper-poster.jpg" width="948" height="598"><source src="video/zipper_kid.mp4" type="video/mp4"></video><span class="veil" aria-hidden="true">COMING SOON</span></div>
+        <figcaption><span class="status sst"></span><h3>지퍼 아이<small>ZIPPER KID</small></h3><span class="dur">3:52</span></figcaption>
+      </figure>
+      <figure class="short" data-sid="milktea">
+        <div class="vwrap"><video controls playsinline preload="none" poster="img/milktea-poster.jpg" width="1280" height="720"><source src="video/milktea_lover.mp4" type="video/mp4"></video><span class="veil" aria-hidden="true">COMING SOON</span></div>
+        <figcaption><span class="status sst"></span><h3>밀크티 러버<small>MILKTEA LOVER</small></h3><span class="dur">0:04</span></figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mark"><span class="dots" aria-hidden="true"><i></i><i></i></span>TIERRO STUDIO</span>
+    <small>© 2026 TIERRO STUDIO</small>
+  </div>
+</footer>
+
+<div class="savebar" id="savebar" hidden role="status"><span id="savemsg">바뀐 설정이 있어요</span><button class="ghost" type="button" id="undo">되돌리기</button><button type="button" id="save">저장 · Save</button></div>
+
+<script id="ip-watch" type="application/json">{"bc":{"on":["anim.1","anim.2","anim.3","anim.4","anim.5","comic.1","comic.2","comic.3","comic.4","comic.5","comic.6","comic.7","comic.8"],"marks":{},"files":["comic/c01.webp","comic/c02.webp","comic/c03.webp","comic/c04.webp","comic/c05.webp","comic/c06.webp","comic/c07.webp","comic/c08.webp","comic/t01.webp","comic/t02.webp","comic/t03.webp","comic/t04.webp","comic/t05.webp","comic/t06.webp","comic/t07.webp","comic/t08.webp","img/char/bongi-pose.webp","img/char/bongi.webp","img/char/bongi3d.webp","img/char/chani.webp","img/char/chani3d.webp","img/face/bongi.webp","img/face/bongi3d.webp","img/face/chani.webp","img/face/chani3d.webp","img/poster/ep01.jpg","img/poster/ep02.jpg","img/poster/ep03.jpg","img/poster/ep04.jpg","img/poster/ep05.jpg","img/seq/r1.jpg","img/seq/r2.jpg","img/seq/r3.jpg","img/seq/s1.jpg","img/seq/s2.jpg","img/seq/s3.jpg","video/ep01.mp4","video/ep02.mp4","video/ep03.mp4","video/ep04.mp4","video/ep05.mp4"]},"dh":{"on":[],"marks":{},"files":["img/arelia.jpg","img/extra01.jpg","img/extra02.jpg","img/extra03.jpg","img/extra04.jpg","img/extra05.jpg","img/extra06.jpg","img/extra07.jpg","img/extra08.jpg","img/extra09.jpg","img/extra10.jpg","img/extra11.jpg","img/extra12.jpg","img/extra13.jpg","img/extra14.jpg","img/extra15.jpg","img/extra16.jpg","img/extra17.jpg","img/extra18.jpg","img/extra19.jpg","img/extra20.jpg","img/extra21.jpg","img/extra22.jpg","img/extra23.jpg","img/extra24.jpg","img/lumina.jpg","img/main.jpg","img/nitro.jpg","img/sirius.jpg"]},"hell":{"on":[],"marks":{},"files":["img/char/hochi.webp","img/char/honggan.webp","img/char/jjiyo.webp","img/char/myojji.webp","img/char/neng.webp","img/char/samyang.webp","img/char/suhaeng.webp","img/char/ttaran.webp","img/face/hochi.jpg","img/face/honggan.jpg","img/face/jjiyo.jpg","img/face/myojji.jpg","img/face/neng.jpg","img/face/samyang.jpg","img/face/suhaeng.jpg","img/face/ttaran.jpg","img/hero.jpg","img/place/field.jpg","img/place/gate.jpg","img/place/lab.jpg","img/place/pit.jpg","img/place/studio.jpg","img/still1.jpg","img/still2.jpg","img/still3.jpg","video/op.jpg","video/op.mp4"]},"mom":{"on":["audio.0","audio.1","audio.2","audio.3","novel.0","novel.1","novel.2","novel.3"],"marks":{},"files":["audio/ep00.mp3","audio/ep01.mp3","audio/ep02.mp3","audio/ep03.mp3","ep/ep00.json","ep/ep00.sync.json","ep/ep01.json","ep/ep01.sync.json","ep/ep02.json","ep/ep02.sync.json","ep/ep03.json","ep/ep03.sync.json","ep/ep04.json","ep/ep05.json","ep/ep06.json","ep/ep07.json","ep/ep08.json","ep/ep09.json","ep/ep10.json","img/char-n/eodukshini.webp","img/char-n/gaeyeosi.webp","img/char-n/geogugwi.webp","img/char-n/gogwan.webp","img/char-n/ilchon.webp","img/char-n/jangsanbeom.webp","img/char-n/jeoseung.webp","img/char-n/jigwi.webp","img/char-n/me.webp","img/char-n/mom.webp","img/char/eodukshini.webp","img/char/gaeyeosi.webp","img/char/geogugwi.webp","img/char/gogwan.webp","img/char/ilchon.webp","img/char/jangsanbeom.webp","img/char/jeoseung.webp","img/char/jigwi.webp","img/char/me.webp","img/char/mom.webp","img/face/eodukshini.jpg","img/face/gaeyeosi.jpg","img/face/geogugwi.jpg","img/face/gogwan.jpg","img/face/ilchon.jpg","img/face/jangsanbeom.jpg","img/face/jeoseung.jpg","img/face/jigwi.jpg","img/face/me.jpg","img/face/mom.jpg","img/hero.jpg","img/place/all.jpg","img/place/atelier.jpg","img/place/back.jpg","img/place/floor2.jpg","img/place/house.jpg","img/place/jangdok.jpg","img/place/kitchen.jpg","img/place/living.jpg"]},"omel":{"on":[],"marks":{},"files":["img/char/omelrn.webp","img/char/zeros.webp","img/face/flute.jpg","img/face/folk.jpg","img/face/omelrn.jpg","img/face/zeros.jpg","img/hero.jpg","img/place/barn.jpg","img/place/charity.jpg","img/place/forest.jpg","img/place/fountain.jpg","img/place/home.jpg","img/place/village.jpg","img/still1.jpg","img/still2.jpg","img/still3.jpg","novel/pilot-en.json","novel/pilot-ko.json","video/sb.jpg","video/sb.mp4","video/theme.jpg","video/theme.mp4"]},"sipo":{"on":[],"marks":{},"files":["img/char/biz.webp","img/char/drunk.webp","img/char/fox.webp","img/char/geo.webp","img/char/king.webp","img/char/lamp.webp","img/char/pills.webp","img/char/rail.webp","img/char/shippo.webp","img/char/snake.webp","img/char/vain.webp","img/face/biz.jpg","img/face/drunk.jpg","img/face/fox.jpg","img/face/geo.jpg","img/face/king.jpg","img/face/lamp.jpg","img/face/pills.jpg","img/face/prince.jpg","img/face/rail.jpg","img/face/shippo.jpg","img/face/snake.jpg","img/face/vain.jpg","img/hero.jpg","img/place/bridge.jpg","img/place/imagine.jpg","img/place/rhythm.jpg","img/place/space.jpg","img/place/star.jpg","img/still1.jpg","img/still2.jpg","img/still3.jpg","video/mv.jpg","video/mv.mp4"]},"star":{"on":["eps.1","eps.2"],"marks":{},"files":["ep/ep01.json","ep/ep02.json","ep/ep03.json","ep/ep04.json","ep/ep05.json","ep/ep06.json","ep/ep07.json","ep/ep08.json","ep/ep09.json","ep/ep10.json","ep/ep11.json","img/aries.webp","img/cancer.webp","img/capricorn.webp","img/leo.webp","img/libra.webp","img/pisces.webp","img/sagittarius.webp","img/scorpio.webp","img/taurus.webp"]},"tbs":{"on":["en.1","en.2","en.3","film.e1","film.e2","film.e3","film.e4","film.e5","film.t1","film.t2","film.t3","ko.1","ko.2","ko.3","toon.1","toon_en.1"],"marks":{},"files":["img/amazon-cover.jpg","img/char/doctor-face.jpg","img/char/doctor.webp","img/char/middleman-face.jpg","img/char/middleman.webp","img/char/professor-face.jpg","img/char/professor.webp","img/char/young-face.jpg","img/char/young.webp","img/hero-wide.jpg","novel/en/ep01.json","novel/en/ep02.json","novel/en/ep03.json","novel/en/ep04.json","novel/en/ep05.json","novel/en/ep06.json","novel/en/ep07.json","novel/en/ep08.json","novel/en/ep09.json","novel/en/ep10.json","novel/en/ep11.json","novel/en/ep12.json","novel/en/ep13.json","novel/ko/ep01.json","novel/ko/ep02.json","novel/ko/ep03.json","novel/ko/ep04.json","novel/ko/ep05.json","novel/ko/ep06.json","novel/ko/ep07.json","novel/ko/ep08.json","novel/ko/ep09.json","novel/ko/ep10.json","novel/ko/ep11.json","novel/ko/ep12.json","novel/ko/ep13.json","toon/ep01/en.html","toon/ep01/index.html","toon/ep01/sheets/s01.jpg","toon/ep01/sheets/s02.jpg","toon/ep01/sheets/s03.jpg","toon/ep01/sheets/s04.jpg","toon/ep01/sheets/s05.jpg","toon/ep01/sheets/s06.jpg","toon/ep01/sheets/s07.jpg","toon/ep01/sheets/s08.jpg","toon/ep01/sheets/s09.jpg","toon/ep01/sheets/s10.jpg","toon/ep01/sheets/s11.jpg","toon/ep01/sheets/s12.jpg","toon/ep01/sheets/s13.jpg","toon/ep01/sheets/s14.jpg","toon/ep01/sheets/s15.jpg","toon/ep01/sheets/s16.jpg","toon/ep01/sheets/s17.jpg","toon/ep01/sheets/s18.jpg","toon/ep01/thumb.jpg","toon/ep02/en.html","toon/ep02/index.html","toon/ep02/sheets/en01.jpg","toon/ep02/sheets/s01.jpg","toon/ep02/sheets/s02.jpg","toon/ep02/sheets/s03.jpg","toon/ep02/sheets/s04.jpg","toon/ep02/sheets/s05.jpg","toon/ep02/sheets/s06.jpg","toon/ep02/sheets/s07.jpg","toon/ep02/sheets/s08.jpg","toon/ep02/sheets/s09.jpg","toon/ep02/sheets/s10.jpg","toon/ep02/sheets/s11.jpg","toon/ep02/sheets/s12.jpg","toon/ep02/sheets/s13.jpg","toon/ep02/sheets/s14.jpg","toon/ep02/sheets/s15.jpg","toon/ep02/sheets/s16.jpg","toon/ep02/sheets/s17.jpg","toon/ep02/sheets/s18.jpg","toon/ep02/sheets/s19.jpg","toon/ep02/sheets/s20.jpg","toon/ep02/sheets/s21.jpg","toon/ep02/thumb.jpg","toon/ep03/en.html","toon/ep03/index.html","toon/ep03/sheets/s01.jpg","toon/ep03/sheets/s02.jpg","toon/ep03/sheets/s03.jpg","toon/ep03/sheets/s04.jpg","toon/ep03/sheets/s05.jpg","toon/ep03/sheets/s06.jpg","toon/ep03/sheets/s07.jpg","toon/ep03/sheets/s08.jpg","toon/ep03/sheets/s09.jpg","toon/ep03/sheets/s10.jpg","toon/ep03/sheets/s11.jpg","toon/ep03/sheets/s12.jpg","toon/ep03/sheets/s13.jpg","toon/ep03/sheets/s14.jpg","toon/ep03/sheets/s15.jpg","toon/ep03/sheets/s16.jpg","toon/ep03/sheets/s17.jpg","toon/ep03/sheets/s18.jpg","toon/ep03/sheets/s19.jpg","toon/ep03/sheets/s20.jpg","toon/ep03/sheets/s21.jpg","toon/ep03/sheets/s22.jpg","toon/ep03/thumb.jpg","toon/ep04/en.html","toon/ep04/index.html","toon/ep04/sheets/s01.jpg","toon/ep04/sheets/s02.jpg","toon/ep04/sheets/s03.jpg","toon/ep04/sheets/s04.jpg","toon/ep04/sheets/s05.jpg","toon/ep04/sheets/s06.jpg","toon/ep04/sheets/s07.jpg","toon/ep04/sheets/s08.jpg","toon/ep04/sheets/s09.jpg","toon/ep04/sheets/s10.jpg","toon/ep04/sheets/s11.jpg","toon/ep04/sheets/s12.jpg","toon/ep04/sheets/s13.jpg","toon/ep04/sheets/s14.jpg","toon/ep04/sheets/s15.jpg","toon/ep04/sheets/s16.jpg","toon/ep04/sheets/s17.jpg","toon/ep04/sheets/s18.jpg","toon/ep04/sheets/s19.jpg","toon/ep04/sheets/s20.jpg","toon/ep04/sheets/s21.jpg","toon/ep04/sheets/s22.jpg","toon/ep04/thumb.jpg","toon/ep05/en.html","toon/ep05/index.html","toon/ep05/sheets/s01.jpg","toon/ep05/sheets/s02.jpg","toon/ep05/sheets/s03.jpg","toon/ep05/sheets/s04.jpg","toon/ep05/sheets/s05.jpg","toon/ep05/sheets/s06.jpg","toon/ep05/sheets/s07.jpg","toon/ep05/sheets/s08.jpg","toon/ep05/sheets/s09.jpg","toon/ep05/sheets/s10.jpg","toon/ep05/sheets/s11.jpg","toon/ep05/sheets/s12.jpg","toon/ep05/sheets/s13.jpg","toon/ep05/sheets/s14.jpg","toon/ep05/sheets/s15.jpg","toon/ep05/sheets/s16.jpg","toon/ep05/sheets/s17.jpg","toon/ep05/sheets/s18.jpg","toon/ep05/sheets/s19.jpg","toon/ep05/sheets/s20.jpg","toon/ep05/sheets/s21.jpg","toon/ep05/thumb.jpg","toon/ep06/en.html","toon/ep06/index.html","toon/ep06/sheets/s01.jpg","toon/ep06/sheets/s02.jpg","toon/ep06/sheets/s03.jpg","toon/ep06/sheets/s04.jpg","toon/ep06/sheets/s05.jpg","toon/ep06/sheets/s06.jpg","toon/ep06/sheets/s07.jpg","toon/ep06/sheets/s08.jpg","toon/ep06/sheets/s09.jpg","toon/ep06/sheets/s10.jpg","toon/ep06/sheets/s11.jpg","toon/ep06/sheets/s12.jpg","toon/ep06/sheets/s13.jpg","toon/ep06/sheets/s14.jpg","toon/ep06/sheets/s15.jpg","toon/ep06/sheets/s16.jpg","toon/ep06/sheets/s17.jpg","toon/ep06/sheets/s18.jpg","toon/ep06/sheets/s19.jpg","toon/ep06/sheets/s20.jpg","toon/ep06/sheets/s21.jpg","toon/ep06/sheets/s22.jpg","toon/ep06/thumb.jpg","toon/ep07/en.html","toon/ep07/index.html","toon/ep07/sheets/s01.jpg","toon/ep07/sheets/s02.jpg","toon/ep07/sheets/s03.jpg","toon/ep07/sheets/s04.jpg","toon/ep07/sheets/s05.jpg","toon/ep07/sheets/s06.jpg","toon/ep07/sheets/s07.jpg","toon/ep07/sheets/s08.jpg","toon/ep07/sheets/s09.jpg","toon/ep07/sheets/s10.jpg","toon/ep07/sheets/s11.jpg","toon/ep07/sheets/s12.jpg","toon/ep07/sheets/s13.jpg","toon/ep07/sheets/s14.jpg","toon/ep07/sheets/s15.jpg","toon/ep07/sheets/s16.jpg","toon/ep07/sheets/s17.jpg","toon/ep07/sheets/s18.jpg","toon/ep07/sheets/s19.jpg","toon/ep07/sheets/s20.jpg","toon/ep07/sheets/s21.jpg","toon/ep07/sheets/s22.jpg","toon/ep07/thumb.jpg","video/ep01.jpg","video/ep01.mp4","video/ep02.jpg","video/ep02.mp4","video/ep03.jpg","video/ep03.mp4","video/ep04.jpg","video/ep04.mp4","video/ep05.jpg","video/ep05.mp4","video/trailer01.jpg","video/trailer01.mp4","video/trailer02.jpg","video/trailer02.mp4","video/trailer03.jpg","video/trailer03.mp4"]},"uv":{"on":["anim.1","anim.2","anim.3","novel.1","novel.2","novel.3","toon.1","toon.2","toon.3","toon.4"],"marks":{},"files":["ep/ep03.html","ep/ep04.html","ep/ep05.html","ep/ep06.html","ep/ep07.html","ep/ep08.html","ep/ep09.html","ep/ep10.html","ep/ep11.html","ep/ep12.html","ep/v2/01/en.html","ep/v2/01/ko.html","ep/v2/01/panels/panel_001.jpg","ep/v2/01/panels/panel_002.jpg","ep/v2/01/panels/panel_003.jpg","ep/v2/01/panels/panel_004.jpg","ep/v2/01/panels/panel_005.jpg","ep/v2/01/panels/panel_006.jpg","ep/v2/01/panels/panel_007.jpg","ep/v2/01/panels/panel_008.jpg","ep/v2/01/panels/panel_009.jpg","ep/v2/01/panels/panel_010.jpg","ep/v2/01/panels/panel_011.jpg","ep/v2/01/panels/panel_012.jpg","ep/v2/01/panels/panel_013.jpg","ep/v2/01/panels/panel_014.jpg","ep/v2/01/panels/panel_015.jpg","ep/v2/01/panels/panel_016.jpg","ep/v2/01/panels/panel_017.jpg","ep/v2/01/panels/panel_018.jpg","ep/v2/01/panels/panel_019.jpg","ep/v2/01/panels/panel_020.jpg","ep/v2/01/panels/panel_021.jpg","ep/v2/01/panels/panel_022.jpg","ep/v2/01/panels/panel_023.jpg","ep/v2/01/panels/panel_024.jpg","ep/v2/01/panels/panel_025.jpg","ep/v2/01/panels/panel_026.jpg","ep/v2/01/panels/panel_027.jpg","ep/v2/01/panels/panel_028.jpg","ep/v2/01/panels/panel_029.jpg","ep/v2/01/panels/panel_030.jpg","ep/v2/01/panels/panel_031.jpg","ep/v2/01/panels/panel_032.jpg","ep/v2/01/panels/panel_033.jpg","ep/v2/01/panels/panel_034.jpg","ep/v2/01/panels/panel_035.jpg","ep/v2/01/panels/panel_036.jpg","ep/v2/01/panels/panel_037.jpg","ep/v2/01/panels/panel_038.jpg","ep/v2/01/panels/panel_039.jpg","ep/v2/01/panels/panel_040.jpg","ep/v2/01/panels/panel_041.jpg","ep/v2/01/panels/panel_042.jpg","ep/v2/01/panels/panel_043.jpg","ep/v2/01/panels/panel_044.jpg","ep/v2/01/panels/panel_045.jpg","ep/v2/01/panels/panel_046.jpg","ep/v2/01/panels/panel_047.jpg","ep/v2/01/panels/panel_048.jpg","ep/v2/01/panels/panel_049.jpg","ep/v2/01/panels/panel_050.jpg","ep/v2/01/panels/panel_051.jpg","ep/v2/01/panels/panel_052.jpg","ep/v2/01/panels/panel_053.jpg","ep/v2/01/panels/panel_054.jpg","ep/v2/01/panels/panel_055.jpg","ep/v2/01/panels/panel_056.jpg","ep/v2/01/panels/panel_057.jpg","ep/v2/01/panels/panel_058.jpg","ep/v2/01/panels/panel_059.jpg","ep/v2/01/panels/panel_060.jpg","ep/v2/01/panels/panel_061.jpg","ep/v2/01/panels/panel_062.jpg","ep/v2/01/panels/panel_063.jpg","ep/v2/01/panels/panel_064.jpg","ep/v2/01/panels/panel_065.jpg","ep/v2/01/panels/panel_066.jpg","ep/v2/01/panels/panel_067.jpg","ep/v2/01/panels/panel_068.jpg","ep/v2/01/panels/panel_069.jpg","ep/v2/01/panels/panel_070.jpg","ep/v2/01/panels/panel_071.jpg","ep/v2/01/panels/panel_072.jpg","ep/v2/01/panels/panel_073.jpg","ep/v2/01/panels/panel_074.jpg","ep/v2/01/panels/panel_075.jpg","ep/v2/01/panels/panel_076.jpg","ep/v2/01/panels/panel_077.jpg","ep/v2/01/panels/panel_078.jpg","ep/v2/01/panels/panel_079.jpg","ep/v2/01/panels/panel_080.jpg","ep/v2/01/panels/panel_081.jpg","ep/v2/01/panels/panel_082.jpg","ep/v2/01/panels/panel_083.jpg","ep/v2/01/panels/panel_084.jpg","ep/v2/01/panels/panel_085.jpg","ep/v2/01/panels/panel_086.jpg","ep/v2/01/panels/panel_087.jpg","ep/v2/01/panels/panel_088.jpg","ep/v2/01/panels/panel_089.jpg","ep/v2/01/panels/panel_090.jpg","ep/v2/01/panels/panel_091.jpg","ep/v2/01/panels/panel_092.jpg","ep/v2/01/panels/panel_093.jpg","ep/v2/01/panels/panel_094.jpg","ep/v2/01/panels/panel_095.jpg","ep/v2/01/panels/panel_096.jpg","ep/v2/01/panels/panel_097.jpg","ep/v2/01/panels/panel_098.jpg","ep/v2/01/panels/panel_099.jpg","ep/v2/01/panels/panel_100.jpg","ep/v2/02/en.html","ep/v2/02/ko.html","ep/v2/02/panels/panel_001.jpg","ep/v2/02/panels/panel_002.jpg","ep/v2/02/panels/panel_003.jpg","ep/v2/02/panels/panel_004.jpg","ep/v2/02/panels/panel_005.jpg","ep/v2/02/panels/panel_006.jpg","ep/v2/02/panels/panel_007.jpg","ep/v2/02/panels/panel_008.jpg","ep/v2/02/panels/panel_009.jpg","ep/v2/02/panels/panel_010.jpg","ep/v2/02/panels/panel_011.jpg","ep/v2/02/panels/panel_012.jpg","ep/v2/02/panels/panel_013.jpg","ep/v2/02/panels/panel_014.jpg","ep/v2/02/panels/panel_015.jpg","ep/v2/02/panels/panel_016.jpg","ep/v2/02/panels/panel_017.jpg","ep/v2/02/panels/panel_018.jpg","ep/v2/02/panels/panel_019.jpg","ep/v2/02/panels/panel_020.jpg","ep/v2/02/panels/panel_021.jpg","ep/v2/02/panels/panel_022.jpg","ep/v2/02/panels/panel_023.jpg","ep/v2/02/panels/panel_024.jpg","ep/v2/02/panels/panel_025.jpg","ep/v2/02/panels/panel_026.jpg","ep/v2/02/panels/panel_027.jpg","ep/v2/02/panels/panel_028.jpg","ep/v2/02/panels/panel_029.jpg","ep/v2/02/panels/panel_030.jpg","ep/v2/02/panels/panel_031.jpg","ep/v2/02/panels/panel_032.jpg","ep/v2/02/panels/panel_033.jpg","ep/v2/02/panels/panel_034.jpg","ep/v2/02/panels/panel_035.jpg","ep/v2/02/panels/panel_036.jpg","ep/v2/02/panels/panel_037.jpg","ep/v2/02/panels/panel_038.jpg","ep/v2/02/panels/panel_039.jpg","ep/v2/02/panels/panel_040.jpg","ep/v2/02/panels/panel_041.jpg","ep/v2/02/panels/panel_042.jpg","ep/v2/02/panels/panel_043.jpg","ep/v2/02/panels/panel_044.jpg","ep/v2/02/panels/panel_045.jpg","ep/v2/02/panels/panel_046.jpg","ep/v2/02/panels/panel_047.jpg","ep/v2/02/panels/panel_048.jpg","ep/v2/02/panels/panel_049.jpg","ep/v2/02/panels/panel_050.jpg","ep/v2/02/panels/panel_051.jpg","ep/v2/02/panels/panel_052.jpg","ep/v2/02/panels/panel_053.jpg","ep/v2/02/panels/panel_054.jpg","ep/v2/02/panels/panel_055.jpg","ep/v2/02/panels/panel_056.jpg","ep/v2/02/panels/panel_057.jpg","ep/v2/02/panels/panel_058.jpg","ep/v2/02/panels/panel_059.jpg","ep/v2/02/panels/panel_060.jpg","ep/v2/02/panels/panel_061.jpg","ep/v2/02/panels/panel_062.jpg","ep/v2/02/panels/panel_063.jpg","ep/v2/02/panels/panel_064.jpg","ep/v2/02/panels/panel_065.jpg","ep/v2/02/panels/panel_066.jpg","ep/v2/02/panels/panel_067.jpg","ep/v2/02/panels/panel_068.jpg","ep/v2/02/panels/panel_069.jpg","ep/v2/02/panels/panel_070.jpg","ep/v2/02/panels/panel_071.jpg","ep/v2/02/panels/panel_072.jpg","ep/v2/02/panels/panel_073.jpg","ep/v2/02/panels/panel_074.jpg","ep/v2/02/panels/panel_075.jpg","ep/v2/02/panels/panel_076.jpg","ep/v2/02/panels/panel_077.jpg","ep/v2/02/panels/panel_078.jpg","ep/v2/02/panels/panel_079.jpg","ep/v2/02/panels/panel_080.jpg","ep/v2/02/panels/panel_081.jpg","ep/v2/02/panels/panel_082.jpg","ep/v2/02/panels/panel_083.jpg","ep/v2/02/panels/panel_084.jpg","ep/v2/02/panels/panel_085.jpg","ep/v2/02/panels/panel_086.jpg","ep/v2/02/panels/panel_087.jpg","ep/v2/02/panels/panel_088.jpg","ep/v2/02/panels/panel_089.jpg","ep/v2/02/panels/panel_090.jpg","ep/v2/02/panels/panel_091.jpg","ep/v2/02/panels/panel_092.jpg","ep/v2/02/panels/panel_093.jpg","ep/v2/02/panels/panel_094.jpg","ep/v2/02/panels/panel_095.jpg","ep/v2/02/panels/panel_096.jpg","ep/v2/02/panels/panel_097.jpg","ep/v2/02/panels/panel_098.jpg","ep/v2/02/panels/panel_099.jpg","ep/v2/02/panels/panel_100.jpg","ep/v2/02/panels/panel_101.jpg","ep/v2/02/panels/panel_102.jpg","ep/v2/02/panels/panel_103.jpg","img/char/chieum.webp","img/char/eumga.webp","img/char/gyeongeum.webp","img/char/inhu.webp","img/char/mc.webp","img/char/nongeum.webp","img/char/patron.webp","img/char/seongeum.webp","img/char/yeoneum.webp","img/char/yeonseong.webp","img/concept.jpg","img/cover.jpg","img/cover2.jpg","img/still1.jpg","img/still2.jpg","img/still3.jpg","img/thumb01.jpg","img/thumb02.jpg","img/thumb03.jpg","img/thumb04.jpg","img/thumb05.jpg","img/thumb06.jpg","img/thumb07.jpg","img/thumb08.jpg","img/thumb09.jpg","img/thumb10.jpg","img/thumb11.jpg","img/thumb12.jpg","novel/ep01.json","novel/ep02.json","novel/ep03.json","novel/ep04.json","novel/ep05.json","novel/ep06.json","novel/ep07.json","novel/ep08.json","novel/ep09.json","novel/ep10.json","novel/ep11.json","novel/ep12.json","novel/ep13.json","novel/ep14.json","novel/ep15.json","video/ep01.jpg","video/ep01.mp4","video/ep02.jpg","video/ep02.mp4","video/ep03.jpg","video/ep03.mp4"]}}</script>
+<script id="pub-state" type="application/json">{"works":{"uv":{"st":"live","open":true,"mk":{"t":"update","d":"2026-12-15","auto":true}},"tbs":{"st":"live","open":true,"mk":{"t":"update","d":"2026-12-03","auto":true}},"mom":{"st":"upcoming","open":true,"mk":{"t":"update","d":"2026-12-03","auto":true}},"bc":{"st":"live","open":true,"mk":{"t":"update","d":"2026-11-18","auto":true}},"dh":{"st":"soon","open":true},"sipo":{"st":"upcoming","open":true},"omel":{"st":"upcoming","open":true},"hell":{"st":"live","open":true},"match":{"st":"soon","open":true},"yh":{"st":"soon","open":true},"bf":{"st":"soon","open":true},"rit":{"st":"soon","open":true},"star":{"st":"live","open":true}},"shorts":{"zipper":{"open":true,"st":"live"},"milktea":{"open":true,"st":"live"}}}</script>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 떠오르는 다이아몬드·방울·별
+  var box = document.getElementById('floaters');
+  if (!reduce && box) {
+    var kinds = ['dia','dia','bell','star'];
+    for (var i = 0; i < 18; i++) {
+      var el = document.createElement('i');
+      el.className = kinds[i % kinds.length];
+      el.style.left = (Math.random() * 96 + 2) + '%';
+      el.style.setProperty('--s', (6 + Math.random() * 12).toFixed(0) + 'px');
+      el.style.setProperty('--d', (9 + Math.random() * 9).toFixed(1) + 's');
+      el.style.setProperty('--w', (-Math.random() * 16).toFixed(1) + 's');
+      box.appendChild(el);
+    }
+  }
+
+  // 탭: 홈 / 작품 / 단편
+  var views = { home: document.getElementById('home'), works: document.getElementById('works'), shorts: document.getElementById('shorts') };
+  var tabs = document.querySelectorAll('.tab');
+  function show(v, scroll){
+    if (!views[v]) v = 'home';
+    Object.keys(views).forEach(function(k){ views[k].hidden = (k !== v); });
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', t.dataset.view === v ? 'true' : 'false'); });
+    try { history.replaceState(null, '', '#' + v); } catch(e) {}
+    if (scroll) window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  document.querySelectorAll('[data-view]').forEach(function(el){
+    el.addEventListener('click', function(e){ e.preventDefault(); show(el.dataset.view, true); });
+  });
+  var hv = (location.hash || '').slice(1), back = null;
+  try { back = JSON.parse(sessionStorage.getItem('tierro-return') || 'null'); sessionStorage.removeItem('tierro-return'); } catch (e) {}
+  if (back && views[back.v]) hv = back.v;
+  show(views[hv] ? hv : 'home', false);
+  if (back && back.y) { var y = back.y; requestAnimationFrame(function(){ window.scrollTo(0, y); setTimeout(function(){ window.scrollTo(0, y); }, 400); }); }
+
+  // ── 작업자 패널: 작품 상태 · 오픈/클로즈 ──
+  var LABEL = { live: '공개 중 · Now Open', upcoming: '공개 예정 · Coming Soon', soon: '준비 중 · In Preparation' };
+  var OLD = { ongoing: 'upcoming', released: 'upcoming' };
+  var SAVED = { works: {}, shorts: {} };
+  try { var j = JSON.parse(document.getElementById('pub-state').textContent); SAVED.works = j.works || {}; SAVED.shorts = j.shorts || {}; } catch (e) {}
+  Object.keys(SAVED.works).forEach(function(k){ var s = SAVED.works[k]; if (OLD[s.st]) s.st = OLD[s.st]; });
+  Object.keys(SAVED.shorts).forEach(function(k){ var s = SAVED.shorts[k]; if (s.st === 'released' || !s.st) s.st = 'live'; });
+  var STATE = JSON.parse(JSON.stringify(SAVED));
+  var OWNER = false;
+  var workItems = document.querySelectorAll('.feed > li[data-id]');
+  var shortItems = document.querySelectorAll('.short[data-sid]');
+  workItems.forEach(function(li){ if (!STATE.works[li.dataset.id]) STATE.works[li.dataset.id] = { st: li.dataset.st, open: true }; });
+  shortItems.forEach(function(f){ var s = STATE.shorts[f.dataset.sid]; if (!s) s = STATE.shorts[f.dataset.sid] = { open: true }; if (!s.st) s.st = 'live'; });
+  SAVED = JSON.parse(JSON.stringify(STATE));
+
+  // ── New / Update 표시: NEW 30일 · UPDATE 14일 ──
+  var MKLABEL = { 'new': 'New!!', update: 'Update!!' };
+  var MKDAYS = { 'new': 30, update: 14 };
+  function mkEnd(mk){ if (!mk || !MKLABEL[mk.t] || !/^\d{4}-\d{2}-\d{2}$/.test(mk.d || '')) return null; var e = new Date(mk.d + 'T00:00:00'); e.setDate(e.getDate() + MKDAYS[mk.t]); return e; }
+  function mkOn(mk){ var e = mkEnd(mk); return !!e && new Date() < e; }
+  function today(){ var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function badgeBox(el){
+    var st = el.querySelector('.status'); if (!st) return null;
+    var box = st.parentNode.classList.contains('badges') ? st.parentNode : null;
+    if (!box) { box = document.createElement('div'); box.className = 'badges'; st.parentNode.insertBefore(box, st); box.appendChild(st); }
+    var mk = box.querySelector('.mk'); if (!mk) { mk = document.createElement('span'); box.appendChild(mk); }
+    return mk;
+  }
+  function paintMark(el, s){
+    var mk = badgeBox(el); if (!mk) return false;
+    var on = mkOn(s.mk) && (OWNER || s.st === 'live');
+    mk.hidden = !on;
+    if (on) { mk.className = 'mk ' + s.mk.t; mk.textContent = MKLABEL[s.mk.t]; }
+    var sel = el.querySelector('.op .mksel'); if (sel) sel.value = mkOn(s.mk) ? s.mk.t : '';
+    var due = el.querySelector('.op .mkdue');
+    if (due) { var e = mkEnd(s.mk); if (e && mkOn(s.mk)) { var l = new Date(e); l.setDate(l.getDate() - 1); due.textContent = (l.getMonth() + 1) + '/' + l.getDate() + '까지 · until ' + (l.getMonth() + 1) + '/' + l.getDate(); } else due.textContent = ''; }
+    return mkOn(s.mk) && s.open && s.st === 'live';
+  }
+  function tabDot(id, on){
+    var t = document.getElementById(id); if (!t) return;
+    var d = t.querySelector('.dot');
+    if (on && !d) { d = document.createElement('i'); d.className = 'dot'; d.setAttribute('aria-label', '새 소식 · New'); t.appendChild(d); }
+    if (!on && d) d.remove();
+  }
+  function mkSelect(get){
+    var w = document.createElement('span'); w.className = 'sr';
+    w.innerHTML = '<select class="mksel" aria-label="표시"><option value="">표시 없음 · None</option><option value="new">새 작품 · NEW</option><option value="update">업데이트 · UPDATE</option></select> <span class="mkdue"></span>';
+    w.querySelector('select').addEventListener('change', function(){ var s = get(); if (this.value) s.mk = { t: this.value, d: today() }; else delete s.mk; apply(); });
+    return w;
+  }
+
+  var feedEl = document.querySelector('.feed');
+  var ORDER = Array.prototype.map.call(workItems, function(li){ return li.dataset.id; });
+  var RANK = { live: 0, upcoming: 1, soon: 2 };
+  function sortFeed(){
+    var arr = Array.prototype.slice.call(workItems);
+    arr.sort(function(x, y){
+      var d = RANK[STATE.works[x.dataset.id].st] - RANK[STATE.works[y.dataset.id].st];
+      return d || ORDER.indexOf(x.dataset.id) - ORDER.indexOf(y.dataset.id);
+    });
+    arr.forEach(function(li){ feedEl.appendChild(li); });
+  }
+  function apply(){
+    workItems.forEach(function(li){
+      var s = STATE.works[li.dataset.id];
+      li.dataset.st = s.st;
+      var badge = li.querySelector('.status'); if (badge) badge.textContent = LABEL[s.st];
+      var a = li.querySelector('a.work');
+      if (a) { if (s.st !== 'live') a.setAttribute('aria-disabled', 'true'); else a.removeAttribute('aria-disabled'); }
+      li.hidden = !s.open && !OWNER;
+      li.classList.toggle('closed', !s.open);
+      var sel = li.querySelector('.op select'); if (sel) sel.value = s.st;
+      var t = li.querySelector('.op .tog'); if (t) { t.setAttribute('aria-pressed', s.open ? 'true' : 'false'); t.textContent = s.open ? '목록에 보임 · Visible' : '목록에서 숨김 · Hidden'; }
+    });
+    shortItems.forEach(function(f){
+      var s = STATE.shorts[f.dataset.sid];
+      f.dataset.st = s.st;
+      var sb = f.querySelector('.sst'); if (sb) sb.textContent = LABEL[s.st];
+      var v = f.querySelector('video'); if (v) { if (s.st !== 'live' && !OWNER) { v.removeAttribute('controls'); if (!v.paused) v.pause(); } else v.setAttribute('controls', ''); }
+      var veil = f.querySelector('.veil'); if (veil) veil.textContent = s.st === 'upcoming' ? 'COMING SOON' : 'IN PREPARATION';
+      var ss = f.querySelector('.op select'); if (ss) ss.value = s.st;
+      f.hidden = !s.open && !OWNER;
+      f.classList.toggle('closed', !s.open);
+      var t = f.querySelector('.op .tog'); if (t) { t.setAttribute('aria-pressed', s.open ? 'true' : 'false'); t.textContent = s.open ? '목록에 보임 · Visible' : '목록에서 숨김 · Hidden'; }
+    });
+    var wDot = false, sDot = false;
+    workItems.forEach(function(li){ if (paintMark(li, STATE.works[li.dataset.id])) wDot = true; });
+    shortItems.forEach(function(f){ if (paintMark(f, STATE.shorts[f.dataset.sid])) sDot = true; });
+    tabDot('t-works', wDot); tabDot('t-shorts', sDot);
+    var dirty = JSON.stringify(STATE) !== JSON.stringify(SAVED);
+    var bar = document.getElementById('savebar'); if (bar) bar.hidden = !(OWNER && dirty);
+  }
+  // 준비 중인 작품은 링크로 이동하지 않음
+  document.querySelector('.feed').addEventListener('click', function(e){
+    var a = e.target.closest('a.work'); if (a && a.getAttribute('aria-disabled') === 'true' && !OWNER) e.preventDefault();
+  });
+
+  function addControls(){
+    workItems.forEach(function(li){
+      var op = document.createElement('div'); op.className = 'op';
+      op.innerHTML = '<b>작업자</b><label class="sr">상태 <select aria-label="상태"><option value="live">공개 중 · Now Open</option><option value="upcoming">공개 예정 · Coming Soon</option><option value="soon">준비 중 · In Preparation</option></select></label><button type="button" class="tog"></button>';
+      op.querySelector('select').addEventListener('change', function(){
+        var s = STATE.works[li.dataset.id], was = (SAVED.works[li.dataset.id] || {}).st;
+        s.st = this.value;
+        if (s.st === 'live' && was !== 'live' && !(s.mk && s.mk.t === 'new' && mkOn(s.mk))) s.mk = { t: 'new', d: today(), auto: true };
+        if (s.st !== 'live' && was !== 'live' && s.mk && s.mk.auto && s.mk.t === 'new') delete s.mk;
+        apply();
+      });
+      op.querySelector('.tog').addEventListener('click', function(){ var s = STATE.works[li.dataset.id]; s.open = !s.open; apply(); });
+      op.appendChild(mkSelect(function(){ return STATE.works[li.dataset.id]; }));
+      li.appendChild(op);
+    });
+    shortItems.forEach(function(f){
+      var op = document.createElement('div'); op.className = 'op';
+      op.innerHTML = '<b>작업자</b><label class="sr">상태 <select aria-label="상태"><option value="live">공개 중 · Now Open</option><option value="upcoming">공개 예정 · Coming Soon</option><option value="soon">준비 중 · In Preparation</option></select></label><button type="button" class="tog"></button>';
+      op.querySelector('select').addEventListener('change', function(){
+        var s = STATE.shorts[f.dataset.sid], was = (SAVED.shorts[f.dataset.sid] || {}).st;
+        s.st = this.value;
+        if (s.st === 'live' && was !== 'live' && !(s.mk && s.mk.t === 'new' && mkOn(s.mk))) s.mk = { t: 'new', d: today(), auto: true };
+        if (s.st !== 'live' && was !== 'live' && s.mk && s.mk.auto && s.mk.t === 'new') delete s.mk;
+        apply();
+      });
+      op.querySelector('.tog').addEventListener('click', function(){ var s = STATE.shorts[f.dataset.sid]; s.open = !s.open; apply(); });
+      op.appendChild(mkSelect(function(){ return STATE.shorts[f.dataset.sid]; }));
+      f.appendChild(op);
+    });
+  }
+  apply();
+  sortFeed();
+
+  (async function(){
+    try {
+      var u = window.claude && await claude.use('user');
+      if (u && await u.isOwner()) { OWNER = true; document.body.classList.add('owner'); document.getElementById('ownlinks').hidden = false; addControls(); apply(); }
+    } catch (e) {}
+  })();
+
+  document.getElementById('undo').addEventListener('click', function(){ STATE = JSON.parse(JSON.stringify(SAVED)); apply(); });
+  document.getElementById('save').addEventListener('click', async function(){
+    var btn = this, msg = document.getElementById('savemsg');
+    btn.disabled = true; msg.textContent = '저장하는 중…';
+    try {
+      var art = await claude.use('artifact'); if (!art) throw { code: 'not_granted' };
+      var src = await (await fetch('src/page.html', { cache: 'no-store' })).text();
+      var re = /<script id="pub-state" type="application\/json">[\s\S]*?<\/script>/;
+      if (!re.test(src)) throw { code: 'template' };
+      var body = src.replace(re, '<script id="pub-state" type="application/json">' + JSON.stringify(STATE) + '<\/script>');
+      var html = '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>' + body + '</body></html>';
+      try { sessionStorage.setItem('tierro-return', JSON.stringify({ v: (location.hash || '').slice(1), y: window.scrollY })); } catch (e) {}
+      await art.publish(html);
+      msg.textContent = '저장했어요';
+    } catch (e) {
+      var c = e && e.code;
+      msg.textContent = c === 'conflict' ? '다른 곳에서 먼저 저장했어요. 새로 열린 페이지에서 다시 바꿔 주세요.'
+        : (c === 'not_granted' || c === 'not_writer') ? '저장 권한이 없어요.'
+        : '저장하지 못했어요. 잠시 후 다시 눌러 주세요.';
+      btn.disabled = false;
+    }
+  });
+
+  // 쌍둥이에 마우스를 올리면(휴대폰은 탭) 깡충 + 다이아몬드 팡
+  var stage = document.querySelector('.stage');
+  document.querySelectorAll('.twin').forEach(function(btn){
+    var busy = false;
+    function play(){
+      if (busy) return; busy = true; setTimeout(function(){ busy = false; }, 700);
+      btn.classList.remove('hop'); void btn.offsetWidth; btn.classList.add('hop');
+      if (reduce) return;
+      var r = btn.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+      var cx = r.left - sr.left + r.width / 2, cy = r.top - sr.top + r.height * 0.3;
+      for (var i = 0; i < 12; i++) {
+        var p = document.createElement('span');
+        var a = (Math.PI * 2 * i) / 12, d = 70 + Math.random() * 60;
+        p.className = 'burst';
+        p.style.left = cx + 'px'; p.style.top = cy + 'px';
+        p.style.setProperty('--dx', Math.cos(a) * d + 'px');
+        p.style.setProperty('--dy', Math.sin(a) * d + 'px');
+        stage.appendChild(p);
+        setTimeout(function(n){ return function(){ n.remove(); }; }(p), 950);
+      }
+    }
+    btn.addEventListener('mouseenter', play);
+    btn.addEventListener('click', play);
+  });
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,6 @@
+/img/*
+  Cache-Control: public, max-age=604800
+/video/*
+  Cache-Control: public, max-age=604800
+/_tierro/*
+  Cache-Control: public, max-age=300
