@@ -29,12 +29,26 @@
       "description": "황도를 따라 사는 열두 별자리. 수호신과 수호성을 등에 업고도, 오늘도 서로 디스는 기본.",
       "og_image": "/img/star-cover.jpg",
       "icon": "/img/twin-y.png"
+    },
+    "mom": {
+      "name": "엄마의 기이한 친구들",
+      "artifact": "f0894ec3-7cd0-4298-ad8d-bde8fc05d236",
+      "synced_version": "1796302371-f323",
+      "count": [
+        "/go/mom/",
+        "엄마의 기이한 친구들"
+      ],
+      "og_title": "엄마의 기이한 친구들 · 티에로 스튜디오",
+      "description": "마음의 상처를 입은 엄마를 요양시키려고 산 집은 요물들의 아지트였다.",
+      "og_image": "/img/mom-cover.jpg",
+      "icon": "/img/twin-y.png"
     }
   },
   "links": {
     "https://claude.ai/artifact/JBKL8Bm89jenwTFvrTBTZo": "/",
     "https://koganey07.github.io/me/": "/me/",
-    "https://koganey07.github.io/go/star/": "/star/"
+    "https://koganey07.github.io/go/star/": "/star/",
+    "https://koganey07.github.io/go/mom/": "/mom/"
   },
   "_help": {
     "own_media": "사이트에 직접 올린(압축한) 파일. 값은 그 파일에 해당하는 아티팩트 쪽 sha256. 아티팩트 쪽 sha가 이 값과 같으면 바뀌지 않은 것으로 봄"
