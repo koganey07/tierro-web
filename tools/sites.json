@@ -147,6 +147,24 @@
         "video/trailer02.mp4": "5f85acfa489ce9e043fbc281b9df40fc194f080c7812d698b9f0c6e3f2277314",
         "video/trailer03.mp4": "97cfc8577305db1adf8b346bd528e02a2801453376661e8062e713da0bae065e"
       }
+    },
+    "uv": {
+      "name": "불쾌한 골짜기",
+      "artifact": "94f88012-663d-40e0-b7e1-2fc878fc4837",
+      "synced_version": "1797398254-cb2d",
+      "count": [
+        "/go/uv/",
+        "불쾌한 골짜기"
+      ],
+      "og_title": "불쾌한 골짜기 · 티에로 스튜디오",
+      "description": "인간의 목소리가 자산으로 거래되는 세상. 목소리를 팔아 생계를 꾸리려던 소년은 사고에 휘말리고 범인을 추적한다.",
+      "og_image": "/img/uv-concept.jpg",
+      "icon": "/img/twin-y.png",
+      "own_media": {
+        "video/ep01.mp4": "571ad82989daaf964a73af9ee5b39d4bb7968d9e57bcf54615e1562f95d70155",
+        "video/ep02.mp4": "c6ffef907b74392360a8c036040496c1d56eca1e3ce59657002d72c69b20ee13",
+        "video/ep03.mp4": "ff2db831a1425930448d2082aeb004743e512c7bcbf7cdcad35b8d4110d83066"
+      }
     }
   },
   "links": {
@@ -159,7 +177,8 @@
     "https://koganey07.github.io/go/sipo/": "/sipo/",
     "https://koganey07.github.io/go/omel/": "/omel/",
     "https://koganey07.github.io/go/bc/": "/bc/",
-    "https://koganey07.github.io/go/tbs/": "/tbs/"
+    "https://koganey07.github.io/go/tbs/": "/tbs/",
+    "https://koganey07.github.io/go/uv/": "/uv/"
   },
   "_help": {
     "own_media": "사이트에 직접 올린(압축한) 파일. 값은 그 파일에 해당하는 아티팩트 쪽 sha256. 아티팩트 쪽 sha가 이 값과 같으면 바뀌지 않은 것으로 봄",

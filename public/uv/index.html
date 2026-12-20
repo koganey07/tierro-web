@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="인간의 목소리가 자산으로 거래되는 세상. 목소리를 팔아 생계를 꾸리려던 소년은 사고에 휘말리고 범인을 추적한다.">
+<meta property="og:description" content="인간의 목소리가 자산으로 거래되는 세상. 목소리를 팔아 생계를 꾸리려던 소년은 사고에 휘말리고 범인을 추적한다.">
+<meta property="og:title" content="불쾌한 골짜기 · 티에로 스튜디오">
+<meta property="og:image" content="/img/uv-concept.jpg">
+<link rel="icon" href="/img/twin-y.png">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<script src="/_tierro/admin.js"></script>
+<script src="/_tierro/count.js"></script>
+<title>불쾌한 골짜기</title>
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: 깨진 유리 성대의 차가운 청회색 세계, 한 줄기 스펙트럼. 포스터형 히어로 → 카테고리 탭 → 그 자리에서 열리는 감상 패널 */
+:root{
+  color-scheme: dark;
+  --ash:#070C11;          /* 바탕: 컨셉 이미지의 심해색 */
+  --ash-2:#0E161D;        /* 패널 */
+  --ash-3:#152029;        /* 떠 있는 면 */
+  --bone:#DCE3E8;         /* 본문 */
+  --dust:#7C8A95;         /* 보조 텍스트 */
+  --rust:#7EC3DF;         /* 강조: 파형의 청광 */
+  --line:rgba(220,227,232,.10);
+  --line-2:rgba(220,227,232,.22);
+  --spectrum:linear-gradient(90deg,#c0476a,#d98a3a,#d6c34a,#4fa36a,#3f86c4,#7a52c4);
+  --f-display:"Nanum Myeongjo","Noto Serif KR",serif;
+  --f-body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --maxw:1080px;
+}
+*{box-sizing:border-box}
+html,body{background:var(--ash)}
+body{color:var(--bone);font-family:var(--f-body);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.7}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:1px solid var(--bone);outline-offset:3px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:20px}
+
+/* ── HERO ── */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 70% 45%,#123246 0%,var(--ash) 70%)}
+.hero-grid{max-width:var(--maxw);margin:0 auto;padding-inline:20px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:24px;min-height:min(92vh,880px)}
+.hero-art{position:relative;align-self:stretch;margin-right:-20px}
+.hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 26%,#000 88%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 10%,#000 80%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,#000 26%,#000 88%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 10%,#000 80%,transparent 100%);mask-composite:intersect;
+  animation:breathe 9s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:scale(1.02)}to{transform:scale(1.06)}}
+.hero-body{padding-block:clamp(56px,10vh,96px)}
+@media (max-width:760px){
+  .hero-grid{grid-template-columns:1fr;min-height:0;gap:0}
+  .hero-art{order:-1;height:min(118vw,620px);margin-inline:-20px}
+  .hero-art img{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 8%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 8%,#000 70%,transparent 100%)}
+  .hero-body{padding-block:0 48px;margin-top:-56px;position:relative}
+}
+.kicker{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.38em;text-transform:uppercase;color:var(--dust);margin:0 0 18px}
+.hero-body{container-type:inline-size;min-width:0}
+.title{margin:0;font-family:var(--f-display);font-weight:800;line-height:1;letter-spacing:-.01em;color:var(--bone)}
+.title-ko{display:block;white-space:nowrap;font-size:clamp(2rem,13.5cqi,4.8rem)}
+.genre-line{margin:0 0 14px;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.16em;color:var(--rust)}
+.title-en{display:block;margin-top:14px;font-family:var(--f-mono);font-weight:400;font-size:clamp(.72rem,1.6vw,.86rem);letter-spacing:.5em;color:var(--dust)}
+/* 음파: 제목 아래 이퀄라이저 + 히어로 하단 파형 */
+.hero-wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(140px,22vh,220px);z-index:0;pointer-events:none;mix-blend-mode:screen}
+.hero-grid{position:relative;z-index:1}
+@media (max-width:760px){.hero-wave{height:110px;opacity:.75}.hero .hero-body{padding-bottom:120px}}
+.spectrum-rule{display:block;width:120px;height:2px;background:linear-gradient(90deg,#DCE3E8,#7EC3DF);margin:26px 0 22px;opacity:.9}
+.logline{max-width:34em;margin:0;font-size:clamp(.95rem,2vw,1.08rem);line-height:1.9;color:var(--bone)}
+.logline em{font-style:normal;color:var(--rust)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;color:var(--dust)}
+.meta b{color:var(--bone);font-weight:500}
+
+/* 티에로 스튜디오로 가는 버튼 */
+.studio-link{position:absolute;z-index:3;top:30px;left:34px;display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 11px;font-family:var(--f-display);font-weight:700;font-size:.78rem;letter-spacing:.12em;color:var(--bone);text-decoration:none;background:rgba(7,12,17,.62);border:1px solid var(--line-2);border-radius:999px;backdrop-filter:blur(4px);transition:border-color .2s,color .2s}
+.studio-link:hover{border-color:var(--rust);color:var(--rust)}
+.studio-link b{font-weight:400;font-family:var(--f-body);letter-spacing:.02em}
+@media (max-width:480px){.studio-link{top:24px;left:26px;font-size:.7rem;padding:5px 12px 5px 9px}}
+footer a{color:var(--rust);text-decoration:none;transition:color .2s}
+footer a:hover{color:var(--bone)}
+
+/* ── STILLS ── */
+.stills{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px}
+.stills img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;filter:grayscale(.55) brightness(.8);transition:filter .5s}
+.stills img:hover{filter:none}
+@media (max-width:560px){.stills{grid-template-columns:1fr 1fr}.stills img:last-child{display:none}}
+
+/* ── TABS ── */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(11,12,15,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:clamp(40px,7vh,72px)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;background:none;border:0;cursor:pointer;padding:18px 16px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;position:relative;color:var(--dust);transition:color .2s}
+.tab small{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase}
+.tab span{font-size:1rem;font-weight:400;letter-spacing:.02em}
+.tab:hover{color:var(--bone)}
+.tab[aria-selected="true"]{color:var(--bone)}
+.tabs{align-items:stretch}
+.tab-group{display:flex;gap:4px}
+.tab-sep{flex:none;width:1px;margin:16px 4px;background:var(--line-2)}
+.home-btn span{display:inline-flex;align-items:center;gap:6px}
+.home-btn[aria-current="page"]{color:var(--bone)}
+body.at-home main.wrap{padding-block:0;min-height:0}
+.tab[aria-selected="true"]::after{content:"";position:absolute;left:16px;right:16px;bottom:-1px;height:2px;background:var(--spectrum)}
+
+/* ── PANELS ── */
+.panel{padding-block:clamp(40px,7vh,72px) clamp(64px,10vh,110px)}
+.panel-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:32px}
+.panel-head h2{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(1.6rem,4vw,2.2rem);color:var(--bone);text-wrap:balance}
+.panel-head p{margin:0;color:var(--dust);font-size:.88rem;max-width:42em}
+.label{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dust)}
+
+/* 대기 상태 */
+.pending{border:1px dashed var(--line-2);padding:28px 24px;display:grid;gap:10px;max-width:640px}
+.pending h3{margin:0;font-family:var(--f-display);font-weight:700;font-size:1.1rem}
+.pending p{margin:0;color:var(--dust);font-size:.88rem}
+.pending code{font-family:var(--f-mono);font-size:.74rem;color:var(--bone);word-break:break-all}
+
+/* 캐릭터 탭: 세계관 · 계급도 · 관계도 · 등장인물 */
+:root{
+  --c-apex:#E0BE72;      /* 최상류층: 바랜 금 */
+  --c-upper:#C98DB4;     /* 상류층: 탁한 자주 */
+  --c-middle:#7EC3DF;    /* 중간층: 청광 */
+  --c-lower:#93AE8C;     /* 하층민: 이끼 */
+  --c-voiceless:#77716B; /* 최하층민: 재 */
+  --c-unknown:#4E5862;   /* 미공개 */
+}
+.prism{background:linear-gradient(90deg,#e0437a,#e8923a,#d9cc4a,#4fb071,#3f8fd0,#8a58d6)!important}
+.sub-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:48px}
+.sub-nav a{font-size:.8rem;text-decoration:none;color:var(--dust);border:1px solid var(--line-2);padding:6px 14px;border-radius:999px;transition:color .2s,border-color .2s}
+.sub-nav a:hover{color:var(--bone);border-color:var(--bone)}
+#world-sec,#class-sec,#rel-sec,#cast-sec{scroll-margin-top:90px}
+.sec-h{margin:4px 0 0;font-family:var(--f-display);font-weight:800;font-size:clamp(1.6rem,4vw,2.2rem);text-wrap:balance}
+.sec-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;margin:0 0 28px}
+.sec-note{margin:0;color:var(--dust);font-size:.88rem}
+.world{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px;padding-bottom:64px;margin-bottom:64px;border-bottom:1px solid var(--line)}
+.world-text{max-width:40em}
+.world-text p{margin:0 0 1.1em;font-size:.98rem;line-height:1.95}
+.world-text strong{font-weight:500;color:var(--rust)}
+@media (max-width:720px){.world{grid-template-columns:1fr}}
+
+.ladder{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:32px;align-items:start;padding-bottom:64px;margin-bottom:64px;border-bottom:1px solid var(--line)}
+@media (max-width:820px){.ladder{grid-template-columns:1fr}}
+.pyramid{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.tier{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:stretch}
+.tier-band{position:relative;min-height:70px;display:grid;place-items:center}
+.tier-band::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 92%,#fff 8%),color-mix(in srgb,var(--c) 78%,#000 22%));clip-path:polygon(var(--tl) 0,var(--tr) 0,var(--br) 100%,var(--bl) 100%)}
+.tier-band b{position:relative;font-family:var(--f-display);font-weight:800;font-size:clamp(.86rem,2.4vw,1.02rem);white-space:nowrap;background:var(--ash);color:var(--c);padding:3px 12px;border:1px solid var(--c)}
+.tier.apex .tier-band{min-height:96px;align-items:end;padding-bottom:12px}
+.tier-desc{align-self:center;min-width:0;padding-block:6px;border-left:2px solid var(--c);padding-left:14px}
+.tier-desc .en{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
+.tier-desc p{margin:3px 0 0;font-size:.84rem;line-height:1.65;color:var(--bone)}
+.tier-desc .vocab{color:var(--dust);font-size:.76rem}
+@media (max-width:520px){.tier{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:12px}.tier-desc p{font-size:.78rem}}
+.pyr-notes{margin-top:18px;display:grid;gap:6px}
+.pyr-notes p{margin:0;font-size:.78rem;color:var(--dust);display:flex;align-items:center;gap:10px}
+.sw{display:inline-block;width:26px;height:8px;flex:none}
+.heretic{position:relative;padding:24px;background:var(--ash-2);border:1px solid transparent;background-clip:padding-box}
+.heretic::before{content:"";position:absolute;inset:-1px;z-index:-1;background:linear-gradient(135deg,#e0437a,#e8923a,#d9cc4a,#4fb071,#3f8fd0,#8a58d6)}
+#class-sec .ladder{isolation:isolate}
+.heretic h3{margin:6px 0 10px;font-family:var(--f-display);font-weight:800;font-size:1.3rem;display:flex;align-items:center;gap:10px}
+.heretic p{margin:0;font-size:.86rem;line-height:1.8}
+.heretic .tag-line{margin-top:12px;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.12em;color:var(--dust)}
+
+/* 관계도 */
+#rel-sec{padding-bottom:64px;margin-bottom:64px;border-bottom:1px solid var(--line)}
+.rel-wrap{overflow-x:auto;margin-inline:-4px}
+#rel{display:block;width:100%;min-width:680px;height:auto}
+#rel .clu{fill:rgba(220,227,232,.025);stroke:var(--line-2);stroke-dasharray:3 4}
+#rel .clu-t{font:500 11px var(--f-mono);letter-spacing:.14em;fill:var(--dust);text-transform:uppercase}
+#rel .edge{stroke:rgba(220,227,232,.35);stroke-width:1.3;fill:none}
+#rel .edge.strong{stroke:var(--bone);stroke-width:1.8}
+#rel .el-bg{fill:var(--ash)}
+#rel .el{font:400 12px var(--f-body);fill:var(--bone)}
+#rel .nm{font:700 15px var(--f-display);fill:var(--bone)}
+#rel .sub{font:400 10.5px var(--f-body);fill:var(--dust)}
+#rel .ring{fill:var(--ash-3);stroke-width:2.5}
+
+/* 등장인물: 영역별 펼침 */
+.cast-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:24px}
+@media (max-width:760px){.cast-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cast-tab{background:var(--ash-2);border:1px solid var(--line);cursor:pointer;text-align:left;padding:16px 16px 14px;display:grid;gap:4px;position:relative;transition:border-color .2s,background .2s}
+.cast-tab:hover{border-color:var(--line-2)}
+.cast-tab[aria-expanded="true"]{border-color:var(--bone);background:var(--ash-3)}
+.cast-tab b{font-family:var(--f-display);font-weight:800;font-size:1.1rem;color:var(--bone)}
+.cast-tab small{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dust)}
+.cast-tab .cnt{position:absolute;top:14px;right:14px;font-family:var(--f-mono);font-size:.68rem;color:var(--dust)}
+.cast-tab .bar{height:3px;margin-top:8px;display:flex;gap:2px}
+.cast-tab .bar i{flex:1}
+.cast-hint{border:1px dashed var(--line-2);padding:28px;text-align:center;color:var(--dust);font-size:.88rem}
+.chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:20px;animation:rise .4s ease-out}
+@keyframes rise{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
+.char{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:22px;align-items:center;padding:18px;background:var(--ash-2);border:1px solid var(--line);border-top:3px solid var(--c)}
+.char.her{position:relative;border-top-color:transparent}
+.char.her::before{content:"";position:absolute;left:-1px;right:-1px;top:-3px;height:3px;background:linear-gradient(90deg,#e0437a,#e8923a,#d9cc4a,#4fb071,#3f8fd0,#8a58d6)}
+.char-fig{position:relative;aspect-ratio:5/9;background:radial-gradient(ellipse 70% 55% at 50% 45%,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%)}
+.char-fig img{position:absolute;left:4%;right:4%;top:4%;bottom:0;width:92%;height:96%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 16px rgba(0,0,0,.6))}
+.char-fig.unknown{display:grid;place-items:center}
+.char-fig.unknown svg{width:58%;height:auto;opacity:.55}
+.char-body{min-width:0}
+.cls{display:inline-flex;align-items:center;gap:7px;font-size:.72rem;color:var(--bone)}
+.cls i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.cls.prism-c i{background:linear-gradient(135deg,#e0437a,#d9cc4a,#3f8fd0,#8a58d6)}
+.char .role{display:block;margin-top:8px;font-family:var(--f-mono);font-size:.64rem;letter-spacing:.12em;color:var(--dust);text-transform:uppercase}
+.char h4{margin:4px 0 0;font-family:var(--f-display);font-weight:800;font-size:1.6rem;line-height:1.2;color:var(--bone)}
+.char h4 small{font-family:var(--f-display);font-weight:400;font-size:.95rem;color:var(--dust);margin-left:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{font-size:.7rem;padding:2px 9px;background:var(--ash-3);color:var(--bone);font-variant-numeric:tabular-nums}
+.char p{margin:12px 0 0;font-size:.88rem;line-height:1.8;color:var(--bone)}
+.char .sealed{display:inline-block;margin-top:14px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.16em;color:var(--dust);border:1px dashed var(--line-2);padding:6px 12px}
+@media (max-width:480px){.char{grid-template-columns:110px minmax(0,1fr);gap:14px;padding:14px}.char h4{font-size:1.3rem}}
+
+/* 회차 리스트 (공통) */
+.eps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ep{border-bottom:1px solid var(--line)}
+.ep-btn{width:100%;background:none;border:0;cursor:pointer;text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding:16px 4px;transition:background .2s}
+.ep-btn:hover{background:rgba(216,220,227,.03)}
+.ep-btn[disabled]{cursor:default;opacity:.42}
+.ep-btn[disabled]:hover{background:none}
+.ep-no{font-family:var(--f-mono);font-size:.78rem;color:var(--rust);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.ep-t{font-family:var(--f-display);font-weight:700;font-size:1.05rem;color:var(--bone)}
+.ep-d{display:block;margin-top:2px;font-family:var(--f-body);font-weight:300;font-size:.8rem;color:var(--dust);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ep-tag{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.14em;color:var(--dust);white-space:nowrap}
+.ep-thumb{width:92px;aspect-ratio:16/10;object-fit:cover;display:block;filter:grayscale(.4) brightness(.85);transition:filter .3s}
+.ep-btn:hover .ep-thumb{filter:none}
+.ep-btn.has-thumb{grid-template-columns:92px auto minmax(0,1fr) auto}
+@media (max-width:520px){.ep-btn.has-thumb{grid-template-columns:72px minmax(0,1fr)}.ep-btn.has-thumb .ep-no{display:none}.ep-thumb{width:72px}.ep-tag{display:none}}
+
+/* 웹툰 뷰어 */
+.reader{display:none}
+.reader.open{display:block}
+.reader-bar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 66px);z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;background:var(--ash);border-bottom:1px solid var(--line);margin-bottom:0}
+.reader-bar .now{font-family:var(--f-display);font-weight:700;font-size:1rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reader-bar .now small{font-family:var(--f-mono);font-weight:400;font-size:.7rem;color:var(--rust);margin-right:10px}
+.ctrls{display:flex;gap:6px;flex:none}
+.btn{background:var(--ash-3);border:1px solid var(--line-2);padding:7px 14px;font-size:.78rem;cursor:pointer;letter-spacing:.04em;transition:border-color .2s,background .2s}
+.btn:hover{border-color:var(--bone)}
+.btn[disabled]{opacity:.35;cursor:default}
+.lang-sw{display:inline-flex;border:1px solid var(--line-2);margin-right:6px}
+.lang-sw button{background:none;border:0;color:var(--dust);font:500 .72rem/1 var(--f-mono);letter-spacing:.08em;padding:9px 11px;cursor:pointer}
+.lang-sw button+button{border-left:1px solid var(--line-2)}
+.lang-sw button[aria-pressed="true"]{background:var(--ash-3);color:var(--bone)}
+.lang-sw button:focus-visible{outline:2px solid var(--rust);outline-offset:-2px}
+.ep-lang{display:inline-block;margin-left:8px;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.08em;color:var(--rust);border:1px solid currentColor;padding:1px 5px;vertical-align:middle}
+@media (max-width:560px){.lang-sw button{padding:8px 8px}}
+.frame-wrap{margin-inline:-20px;background:#0B0D10;min-height:60vh}
+.frame-wrap iframe{display:block;width:100%;border:0;height:80vh;background:#0B0D10}
+.reader-foot{display:flex;justify-content:center;gap:10px;padding:32px 0 8px}
+
+/* 글 읽기 */
+/* 공개 관리 */
+.pub-admin{border:1px solid var(--line-2);background:var(--ash-2);padding:18px 18px 14px;margin-bottom:28px}
+.pub-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:12px}
+.pub-head b{font-family:var(--f-display);font-weight:800;font-size:1.05rem}
+.pub-head span{font-size:.78rem;color:var(--dust)}
+.pub-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:4px 18px}
+.pub-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.pub-row.off{cursor:default;opacity:.45}
+.pub-t{font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pub-row input{position:absolute;opacity:0;width:1px;height:1px}
+.sw-ui{width:34px;height:18px;border-radius:999px;background:var(--ash-3);border:1px solid var(--line-2);position:relative;transition:background .2s}
+.sw-ui::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--dust);transition:transform .2s,background .2s}
+.pub-row input:checked+.sw-ui{background:rgba(126,195,223,.25);border-color:var(--rust)}
+.pub-row input:checked+.sw-ui::after{transform:translateX(16px);background:var(--rust)}
+.pub-row input:focus-visible+.sw-ui{outline:1px solid var(--bone);outline-offset:2px}
+.pub-st{font-size:.72rem;color:var(--dust);min-width:3.2em;text-align:right}
+.pub-foot{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:10px 14px;margin-top:12px}
+.pub-msg{font-size:.78rem;color:var(--dust)}
+.pub-save:not(:disabled){border-color:var(--rust);color:var(--rust)}
+.pv{display:inline-block;font-family:var(--f-body);font-size:.66rem;letter-spacing:.04em;color:var(--c-apex);border:1px solid var(--c-apex);padding:1px 7px;margin-left:8px;vertical-align:middle}
+/* 시즌 구분: 시즌 1 청색, 시즌 2 연두 */
+:root{--s1:#7EC3DF;--s2:#A6D86E}
+.s2{--rust:var(--s2)}
+#novel-reader[data-season="2"]{--rust:var(--s2)}
+#novel-reader[data-season="2"] .bk-bar i{background:linear-gradient(90deg,#5fae4e,var(--s2),#d8e86a)}
+.season-h{list-style:none;display:flex;align-items:baseline;gap:12px;padding:28px 4px 10px;border-bottom:1px solid var(--line)}
+.eps .season-h:first-child{padding-top:4px}
+.season-h b{font-family:var(--f-mono);font-weight:500;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--rust)}
+.season-h span{font-size:.78rem;color:var(--dust)}
+.season-h.s1{--rust:var(--s1)}
+.season-h::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--rust);align-self:center}
+.pub-sh{grid-column:1/-1;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--rust);padding:12px 2px 2px}
+.pub-sh.s1{--rust:var(--s1)}
+.pub-list .s2 input:checked+.sw-ui{background:rgba(166,216,110,.22)}
+.film-seasons{display:grid;gap:40px}
+.film-season .season-h{margin-bottom:20px;padding-top:4px}
+#toon-reader[data-season="2"]{--rust:var(--s2)}
+/* 시즌 탭 */
+.season-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 22px}
+.stab{--rust:var(--s1);background:var(--ash-2);border:1px solid var(--line);border-top:3px solid transparent;cursor:pointer;text-align:left;padding:14px 16px 12px;display:grid;gap:4px;color:var(--dust);transition:border-color .2s,background .2s}
+.stab.s2{--rust:var(--s2)}
+.stab:hover{border-color:var(--line-2)}
+.stab b{font-family:var(--f-mono);font-weight:500;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dust)}
+.stab span{font-size:.78rem}
+.stab[aria-selected="true"]{background:var(--ash-3);border-color:var(--line-2);border-top-color:var(--rust)}
+.stab[aria-selected="true"] b{color:var(--rust)}
+.stab:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+.ep-empty{list-style:none;padding:36px 16px;text-align:center;color:var(--dust);border:1px dashed var(--line-2);font-size:.9rem;grid-column:1/-1}
+/* e-book 리더 */
+#novel-reader{max-width:44rem;margin:0 auto}
+.book-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.bk-title{flex:1;min-width:0;text-align:center;font-family:var(--f-display);font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-title small{font-family:var(--f-mono);font-weight:400;font-size:.7rem;color:var(--rust);margin-right:10px}
+.bk-font{display:flex;gap:4px;flex:none}
+.page{position:relative;height:clamp(440px,68vh,760px);background:linear-gradient(180deg,var(--ash-2),#0B1218);border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.8),inset 0 0 0 1px rgba(220,227,232,.03);padding:clamp(28px,5vw,48px) clamp(22px,5vw,52px);outline:none}
+.page:focus-visible{border-color:var(--line-2)}
+.page-inner{height:100%;overflow:hidden;font-family:var(--f-display);line-height:1.95;color:var(--bone);word-break:keep-all;overflow-wrap:anywhere}
+.page-inner p{margin:0}
+.page-inner .dl+.dl,.page-inner .nr+.nr{margin-top:.3em}
+.page-inner .dl+.nr,.page-inner .nr+.dl{margin-top:1.35em}
+.page-inner .nt+.nt{margin-top:.75em}
+.page-inner .nt-h+.nt{margin-top:1.2em}
+.page-inner .epi+*{margin-top:1.6em}
+.page-inner .cn{margin:2.2em 0 .6em!important;text-align:center;font-family:var(--f-mono);font-size:.78em;letter-spacing:.3em;color:var(--rust)}
+.page-inner .sc{height:2.6em;display:grid;place-items:center}
+.page-inner .sc i{width:3px;height:3px;border-radius:50%;background:var(--dust);opacity:.6;box-shadow:-12px 0 0 var(--dust),12px 0 0 var(--dust)}
+.measure{position:absolute;left:-9999px;top:0;height:auto!important;visibility:hidden;overflow:visible}
+.page-inner .nr{text-indent:0}
+.page-inner .nr.p{text-indent:1em}
+.page-inner .nr.cont{text-indent:0}
+.page-inner .dl{display:flex;gap:.6em;align-items:baseline}
+.page-inner .dl .who{flex:none;font-family:var(--f-body);font-weight:500;font-size:.8em;color:var(--rust);letter-spacing:.02em}
+.page-inner .dl .say{flex:1;min-width:0}
+.page-inner .dl.cont .who{visibility:hidden}
+.page-inner .nt-h{font-family:var(--f-body);font-weight:500;font-size:.82em;color:var(--bone)}
+.page-inner .nt{font-family:var(--f-body);font-size:.72em;line-height:1.75;color:var(--dust)}
+.page-inner .epi{margin:0 auto;text-align:center;font-size:1.12em;line-height:1.8;color:var(--bone);max-width:20em}
+.page-inner .epi::after{content:"";display:block;width:40px;height:2px;margin:28px auto 0;background:var(--spectrum)}
+.end{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.end-ep{margin:0!important;font-family:var(--f-mono);font-size:.7em;letter-spacing:.24em;color:var(--rust)}
+.end-t{margin:0 0 22px!important;font-weight:800;font-size:1.5em;line-height:1.3}
+.end-links{display:grid;gap:8px;width:min(100%,22rem)}
+.end-links .btn{font-family:var(--f-body);font-size:.78rem;text-decoration:none;text-align:center;color:var(--bone)}
+.end-c{margin-top:22px!important;font-family:var(--f-body);font-size:.66em;color:var(--dust)}
+.end-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.end-nav .btn{font-family:var(--f-body);font-size:.8rem}
+.end .next-ep{border-color:var(--rust);color:var(--rust)}
+#bk-next.again{border-color:var(--rust);color:var(--rust)}
+.zone{position:absolute;top:0;bottom:0;width:22%;background:none;border:0;cursor:pointer;padding:0}
+.zone:disabled{cursor:default}
+.zprev{left:0}.znext{right:0}
+.zone:not(:disabled):hover{background:linear-gradient(90deg,rgba(126,195,223,.05),transparent)}
+.znext:not(:disabled):hover{background:linear-gradient(270deg,rgba(126,195,223,.05),transparent)}
+.book-foot{display:flex;align-items:center;gap:14px;margin-top:14px}
+.bk-prog{flex:1;display:flex;align-items:center;gap:12px;min-width:0}
+.bk-bar{flex:1;height:2px;background:var(--line)}
+.bk-bar i{display:block;height:100%;width:0;background:var(--spectrum);transition:width .25s}
+#bk-count{font-family:var(--f-mono);font-size:.72rem;color:var(--dust);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:480px){.bk-title{display:none}.book-top{justify-content:space-between}.page{height:clamp(420px,66vh,640px)}}
+
+
+/* 애니메이션 */
+.films{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px}
+.film{display:grid;gap:10px}
+.film-screen{position:relative;aspect-ratio:16/9;background:var(--ash-2);overflow:hidden;border:1px solid var(--line)}
+.film-screen img{width:100%;height:100%;object-fit:cover;filter:grayscale(.6) brightness(.55)}
+.film-screen video{width:100%;height:100%;display:block;background:#000}
+.film-screen .wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:4px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.18em;color:var(--bone)}
+.film h3{margin:0;font-family:var(--f-display);font-weight:700;font-size:1.05rem}
+.film h3 .pv{margin-left:10px;vertical-align:2px}
+.film h3 .len{float:right;font-family:var(--f-mono);font-weight:400;font-size:.7rem;color:var(--dust);margin-top:4px}
+.film h3 small{font-family:var(--f-mono);font-weight:400;font-size:.7rem;color:var(--rust);margin-right:8px}
+
+/* 아마존 */
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,6vw,72px);max-width:860px}
+.book{display:grid;gap:22px;align-content:start;--bk:var(--s1)}
+.book.s2b{--bk:var(--s2)}
+.book-cover{display:block;width:100%;max-width:360px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px var(--line-2);transition:transform .4s}
+.book-cover:hover{transform:translateY(-4px) rotate(-.6deg)}
+.book-cover img{display:block;width:100%;height:auto}
+.book-info{display:grid;gap:10px;justify-items:start}
+.season-pill{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--bk);border:1px solid var(--bk);padding:3px 10px}
+.book h3{margin:0;font-family:var(--f-display);font-weight:800;font-size:clamp(1.25rem,3vw,1.7rem)}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:6px;padding:12px 20px;background:var(--bone);color:var(--ash);text-decoration:none;font-weight:500;letter-spacing:.02em;transition:transform .2s,background .2s}
+.cta:hover{transform:translateY(-2px);background:var(--bk)}
+@media (max-width:560px){.shelf{grid-template-columns:1fr 1fr;gap:16px}.book h3{font-size:1.05rem}.cta{padding:10px 12px;font-size:.8rem}.season-pill{font-size:.58rem;letter-spacing:.08em;padding:3px 7px;white-space:nowrap}}
+
+footer{border-top:1px solid var(--line);padding-block:32px 48px;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.12em;color:var(--dust);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <a class="studio-link" href="/" aria-label="티에로 스튜디오 사이트로 이동">←<b>티에로 스튜디오</b>TIERRO STUDIO</a>
+  <canvas class="hero-wave" aria-hidden="true"></canvas>
+  <div class="hero-grid">
+    <div class="hero-body">
+      <p class="kicker">Original IP</p>
+      <h1 class="title"><span class="title-ko">불쾌한 골짜기</span><span class="title-en">UNCANNY VALLEY</span></h1>
+      <span class="spectrum-rule" aria-hidden="true"></span>
+      <p class="genre-line">디스토피아 · 스릴러 · SF 판타지</p>
+      <p class="logline">인간의 목소리가 자산으로 간주되고 거래가 가능한 세상.<br>목소리를 팔아 생계를 꾸리려던 소년은<br>사고에 휘말리고 범인을 추적한다.<br>그러나 사고는 <em>거대한 내막</em>이 숨겨져 있었다.</p>
+    </div>
+    <div class="hero-art"><img src="img/concept.jpg" alt="음파 속에서 산산이 깨지는 유리 성대" width="1200" height="1649"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="stills" aria-hidden="true">
+    <img src="img/still1.jpg" alt="" loading="lazy">
+    <img src="img/still2.jpg" alt="" loading="lazy">
+    <img src="img/still3.jpg" alt="" loading="lazy">
+  </div>
+</div>
+
+<nav class="nav" aria-label="카테고리">
+  <div class="wrap tabs">
+    <button class="tab home-btn" id="go-home" type="button" aria-label="홈 화면으로" aria-current="page"><small>Home</small><span><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-6h3v6h5V9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>홈</span></button>
+    <span class="tab-sep" aria-hidden="true"></span>
+    <div class="tab-group" role="tablist" aria-label="카테고리">
+    <button class="tab" role="tab" id="t-characters" data-tab="characters" aria-selected="false"><small>Characters</small><span>캐릭터 소개</span></button>
+    <button class="tab" role="tab" id="t-novel" data-tab="novel" aria-selected="false"><small>Episodes</small><span>에피소드(글)</span></button>
+    <button class="tab" role="tab" id="t-webtoon" data-tab="webtoon" aria-selected="false"><small>Webtoon</small><span>웹툰</span></button>
+    <button class="tab" role="tab" id="t-animation" data-tab="animation" aria-selected="false"><small>Animation</small><span>애니메이션</span></button>
+    <button class="tab" role="tab" id="t-amazon" data-tab="amazon" aria-selected="false"><small>English Edition</small><span>아마존</span></button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section class="panel" id="characters" role="tabpanel" aria-labelledby="t-characters" hidden>
+    <div class="sub-nav" role="group" aria-label="캐릭터 소개 하위 메뉴">
+      <a href="#world-sec">세계관</a><a href="#class-sec">계급도</a><a href="#rel-sec">관계도</a><a href="#cast-sec">등장인물</a>
+    </div>
+
+    <div class="world" id="world-sec">
+      <div>
+        <p class="label">World</p>
+        <h2 class="sec-h">세계관</h2>
+      </div>
+      <div class="world-text">
+        <p>이 나라의 모든 국민은 목에 <strong>AI보이스</strong>를 달고 산다. AI보이스에 기대어 살아온 탓에 사람들은 발음하는 법도, 발성하는 법도, 장단음의 차이도 잊었다. AI보이스가 없으면 옹알이밖에 하지 못한다. 덕분에 이 세계에서는 말을 못 하는 것이 장애로 여겨지지 않는다.</p>
+        <p>사회는 다섯 계층으로 나뉘고, 계층 사이를 오가는 일은 어렵지 않다. 위 계층은 목소리를 사들여 부를 과시하고, 더 좋고 더 많은 목소리를 가지려 다툰다. 그렇게 목소리 시장이 번성했다. 하층민은 생계를 위해 제 목소리를 판다.</p>
+        <p>목소리를 잃는다는 것은 정체성과 계급을 함께 잃는다는 뜻이다. 목소리를 잃은 사람은 최하층민으로 떨어진다.</p>
+      </div>
+    </div>
+
+    <div id="class-sec">
+      <div class="sec-row"><div><p class="label">Social Ladder</p><h2 class="sec-h">계급도</h2></div><p class="sec-note">계급은 어떤 목소리를 가졌는지로 정해집니다.</p></div>
+      <div class="ladder">
+        <div>
+          <ol class="pyramid" id="pyramid"></ol>
+          <div class="pyr-notes">
+            <p><i class="sw" style="background:linear-gradient(90deg,var(--c-apex),var(--c-middle))"></i>중간층 이상 · 목소리를 사유하고 수집하는 쪽</p>
+            <p><i class="sw" style="background:linear-gradient(90deg,var(--c-lower),var(--c-voiceless))"></i>하층민 이하 · 목소리 상품이자 장난감으로 취급되는 쪽</p>
+          </div>
+        </div>
+        <aside class="heretic">
+          <span class="label">계급 바깥</span>
+          <h3><i class="sw prism"></i>이단자 집단</h3>
+          <p>스스로 AI보이스를 비틀어 커스텀하는 집단. 이들에게 목소리는 쾌락과 오락의 도구일 뿐이다. 구성원 모두의 목소리가 기괴하고, 사람 같지 않으며, 제 몸과도 어울리지 않는다.</p>
+          <p class="tag-line">목소리 사냥 · 커스텀 추구</p>
+        </aside>
+      </div>
+    </div>
+
+    <div id="rel-sec">
+      <div class="sec-row"><div><p class="label">Relations</p><h2 class="sec-h">관계도</h2></div><p class="sec-note">원의 테두리 색은 인물의 계층입니다.</p></div>
+      <div class="rel-wrap"><svg id="rel" viewBox="0 0 900 485" role="img" aria-label="등장인물 관계도"></svg></div>
+    </div>
+
+    <div id="cast-sec">
+      <div class="sec-row"><div><p class="label">Characters</p><h2 class="sec-h">등장인물</h2></div><p class="sec-note">영역을 누르면 인물이 펼쳐집니다.</p></div>
+      <div class="cast-tabs" id="cast-tabs" role="tablist" aria-label="인물 영역"></div>
+      <div id="char-list"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="novel" role="tabpanel" aria-labelledby="t-novel" hidden>
+    <div class="panel-head"><h2>에피소드</h2><p>시즌을 고른 뒤, 공개된 회차를 누르면 이 자리에서 바로 읽을 수 있습니다.</p></div>
+    <div class="pub-slot" id="novel-admin"></div>
+    <div class="season-tabs" id="novel-stabs" role="tablist" aria-label="시즌"></div>
+    <ul class="eps" id="novel-list"></ul>
+    <div id="novel-reader" hidden></div>
+  </section>
+
+  <section class="panel" id="webtoon" role="tabpanel" aria-labelledby="t-webtoon" hidden>
+    <div class="panel-head"><h2>웹툰</h2><p>회차를 고르면 이 자리에서 펼쳐집니다. 위아래 버튼으로 다음 화로 넘어갈 수 있습니다.</p></div>
+    <div class="pub-slot" id="toon-admin"></div>
+    <div class="season-tabs" id="toon-stabs" role="tablist" aria-label="시즌"></div>
+    <ul class="eps" id="toon-list"></ul>
+    <div class="reader" id="toon-reader">
+      <div class="reader-bar">
+        <div class="now" id="toon-now"></div>
+        <div class="ctrls">
+          <button class="btn" id="toon-prev">이전 화</button>
+          <span class="lang-sw" id="toon-lang" role="group" aria-label="언어" hidden><button type="button" data-l="ko">한국어</button><button type="button" data-l="en">English</button></span>
+          <button class="btn" id="toon-list-btn">목록</button>
+          <button class="btn" id="toon-next">다음 화</button>
+        </div>
+      </div>
+      <div class="frame-wrap"><iframe id="toon-frame" title="웹툰 뷰어" loading="lazy"></iframe></div>
+      <div class="reader-foot">
+        <button class="btn" id="toon-prev2">이전 화</button>
+        <button class="btn" id="toon-next2">다음 화</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="animation" role="tabpanel" aria-labelledby="t-animation" hidden>
+    <div class="panel-head"><h2>애니메이션</h2><p>웹툰 컷을 바탕으로 만든 애니메이션 에피소드. 새 회차가 나오는 대로 추가됩니다.</p></div>
+    <div class="pub-slot" id="film-admin"></div>
+    <div class="season-tabs" id="film-stabs" role="tablist" aria-label="시즌"></div>
+    <div class="films" id="film-list"></div>
+  </section>
+
+  <section class="panel" id="amazon" role="tabpanel" aria-labelledby="t-amazon" hidden>
+    <div class="panel-head"><h2>English Edition</h2><p>불쾌한 골짜기의 영어판 소설입니다. 아마존 킨들 스토어에서 만나볼 수 있습니다.</p></div>
+    <div class="shelf">
+      <article class="book s1b">
+        <a class="book-cover" href="https://www.amazon.com/dp/B0G51QMBJG" target="_blank" rel="noopener">
+          <img src="img/cover.jpg" alt="Uncanny Valley: PART 1 표지" width="800" height="1192">
+        </a>
+        <div class="book-info">
+          <span class="season-pill">Season 1 · EP01–11</span>
+          <h3>Uncanny Valley: PART 1</h3>
+          <a class="cta" href="https://www.amazon.com/dp/B0G51QMBJG" target="_blank" rel="noopener">Amazon에서 보기 →</a>
+        </div>
+      </article>
+      <article class="book s2b">
+        <a class="book-cover" href="https://www.amazon.com/dp/B0G5MZ8CLD" target="_blank" rel="noopener">
+          <img src="img/cover2.jpg" alt="Uncanny Valley: PART 2 표지" width="800" height="1192">
+        </a>
+        <div class="book-info">
+          <span class="season-pill">Season 2 · EP12–</span>
+          <h3>Uncanny Valley: PART 2</h3>
+          <a class="cta" href="https://www.amazon.com/dp/B0G5MZ8CLD" target="_blank" rel="noopener">Amazon에서 보기 →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap"><span>© 불쾌한 골짜기 · Tierro Kim</span><a href="/" aria-label="티에로 스튜디오 사이트로 이동">TIERRO STUDIO ↗</a></footer>
+
+<script id="pub-state" type="application/json">{"novel":{"1":true,"2":true,"3":true,"4":false,"5":false,"6":false,"7":false,"8":false,"9":false,"10":false,"11":false,"12":false,"13":false,"14":false,"15":false},"toon":{"1":true,"2":true,"3":true,"4":true,"5":false,"6":false,"7":false,"8":false,"9":false,"10":false,"11":false,"12":false},"anim":{"1":true,"2":true,"3":true}}</script>
+<script>
+/* ───────── 데이터: 회차·캐릭터·영상은 여기만 고치면 됩니다 ───────── */
+const EPISODES = [
+  {t:"목소리를 팔러 간 밤", d:"목소리를 팔러 간 밤, 판 것이 아니라 뜯겼다.", cuts:4},
+  {t:"목소리 없는 자의 복수", d:"표적의 이름을 받아 든 아이가 홀로 나선 길 끝에서, 잿빛 세상에 처음으로 색이 터진다.", cuts:6},
+  {t:"이단자 집단", d:"진상을 내놓으라 따지러 간 아이에게 돌아온 것은, 대답이 아니라 값을 매기는 손이었다.", cuts:18},
+  {t:"그날의 CCTV", d:"손도장 하나로 산 진상은 범인의 얼굴뿐이었고, 아이가 사라진 방에서 어른들은 다음 목표를 정한다.", cuts:14},
+  {t:"어둠 속의 혼잣말", d:"아이가 알아 온 진상 앞에서 보호자는 놀라지 않았고, 아이가 잠든 뒤 그 방에서는 소리 없는 혼잣말이 시작된다.", cuts:19},
+  {t:"하이라이트", d:"태어나 처음 본 색의 한복판에서, 모두가 웃는 자리에 그들만 운다.", cuts:16},
+  {t:"유령의 목소리", d:"아이가 처음 낸 목소리는, 사라진 오빠의 목소리가 계속 들렸다는 고백으로 이어진다.", cuts:24},
+  {t:"관리인의 방", d:"합숙소에 잠입한 아이는 관리인의 방에서 그날의 증거와 「후원자」의 실루엣을 마주한다.", cuts:35},
+  {t:"음가", d:"문 너머의 실루엣이 온화하게 웃는 얼굴로 걸어 들어오고, 아이는 자기가 감시당하고 있었다는 것을 뒤늦게 안다.", cuts:37},
+  {t:"목도리 아래", d:"창고 어둠 속에서 아이는 자기가 찾던 목소리가 지금 누구의 목에 걸려 있는지 듣게 된다.", cuts:31},
+  {t:"이음", d:"연음이라 불리던 목소리로 나타난 이음 앞에서, 폐창고의 대화는 걷잡을 수 없는 파국으로 치닫는다.", cuts:22}
+];
+/* 글 회차 목록: 시즌 1은 웹툰과 같은 제목, 시즌 2는 화수를 이어서 (EP12 = 시즌2 1화) */
+const SEASONS = {1:{label:"Season 1", ko:"시즌 1", amazon:{href:"https://www.amazon.com/dp/B0G51QMBJG", label:"Amazon e-book: Uncanny Valley: Part1 (EN)"}},
+                 2:{label:"Season 2", ko:"시즌 2", amazon:{href:"https://www.amazon.com/dp/B0G5MZ8CLD", label:"Amazon e-book: Uncanny Valley: Part2 (EN)"}}};
+const S2_TITLES = {12:"3년 후", 13:"족쇄", 14:"미끼", 15:"결전의 날"};
+const NOVEL_EPS = EPISODES.map((e,i)=>({n:i+1, t:e.t, d:e.d, s:1}))
+  .concat(Array.from({length:13},(_,k)=>{ const n=12+k; return {n, t:S2_TITLES[n]||"미정", d:"", s:2}; }));
+const epOf = n => NOVEL_EPS[n-1];
+/* 글: 본문 파일. 공개 여부는 위 pub-state(공개 관리 화면에서 저장)가 정합니다 */
+const NOVEL = {
+  1:{src:"novel/ep01.json"},
+  2:{src:"novel/ep02.json"},
+  3:{src:"novel/ep03.json"},
+  4:{src:"novel/ep04.json"},
+  5:{src:"novel/ep05.json"},
+  6:{src:"novel/ep06.json"},
+  7:{src:"novel/ep07.json"},
+  8:{src:"novel/ep08.json"},
+  9:{src:"novel/ep09.json"},
+  10:{src:"novel/ep10.json"},
+  11:{src:"novel/ep11.json"},
+  12:{src:"novel/ep12.json"},
+  13:{src:"novel/ep13.json"},
+  14:{src:"novel/ep14.json"},
+  15:{src:"novel/ep15.json"}
+};
+/* 공개 상태: novel = 에피소드(글), toon = 웹툰, anim = 애니메이션 */
+const PUB_ALL = {novel:{}, toon:{"1":true,"2":true,"3":true}, anim:{"1":true,"2":true,"3":true}};
+try{ const j=JSON.parse(document.getElementById("pub-state").textContent); if(j.novel) PUB_ALL.novel=j.novel; if(j.toon) PUB_ALL.toon=j.toon; if(j.anim) PUB_ALL.anim=j.anim; }catch(e){}
+const PUB = PUB_ALL.novel, TPUB = PUB_ALL.toon, APUB = PUB_ALL.anim;
+let OWNER = false;
+/* 저장 후 새로 불러올 때 돌아갈 탭·시즌 (10분 안에만 사용) */
+let RETURN = null;
+try{ const r=JSON.parse(localStorage.getItem("uv-return")||"null"); localStorage.removeItem("uv-return"); if(r&&Date.now()-r.at<600000) RETURN=r; }catch(e){}
+const initSeason = k => (RETURN&&RETURN.s&&RETURN.s[k]===2) ? 2 : 1;
+const ownerHooks = [];
+/* 웹툰 회차 (시즌 2가 생기면 s:2로 추가) */
+const TOON_S2 = [{n:12, t:"무음의 마을", d:""}];  /* 시즌 2 웹툰: 회차 번호는 소설과 같고 제목은 웹툰 제목 */
+/* 새로 만든 회차: 한국어·영어 두 버전 (컷 이미지는 ep/v2/NN/panels 공용) */
+const TOON_SRC = {1:{ko:"ep/v2/01/ko.html", en:"ep/v2/01/en.html"}, 2:{ko:"ep/v2/02/ko.html", en:"ep/v2/02/en.html"}};
+const TOON_EPS = EPISODES.map((e,i)=>({n:i+1, t:e.t, d:e.d, s:1})).concat(TOON_S2.map(e=>({...e, s:2})));
+function seasonHead(list, sn, tag){
+  const eps=list.filter(x=>x.s===sn), t=tag||"li";
+  return `<${t} class="season-h s${sn}"><b>${SEASONS[sn].label}</b><span>${SEASONS[sn].ko} · EP.${pad(eps[0].n)}–${pad(eps[eps.length-1].n)}</span></${t}>`;
+}
+/* 시즌 탭: 시즌 1 = EP01–11, 시즌 2 = EP12– */
+function SeasonTabs(el, getNums, onPick, init){
+  let sel=init||1;
+  function draw(){
+    el.innerHTML=[1,2].map(sn=>{
+      const ns=getNums(sn), range=!ns.length?"준비 중":ns.length===1?`EP.${pad(ns[0])}`:`EP.${pad(ns[0])}–${pad(ns[ns.length-1])}`;
+      return `<button class="stab s${sn}" role="tab" data-s="${sn}" aria-selected="${sel===sn}"><b>${SEASONS[sn].label}</b><span>${SEASONS[sn].ko} · ${range}</span></button>`;
+    }).join("");
+  }
+  el.addEventListener("click",ev=>{ const b=ev.target.closest(".stab"); if(!b) return; set(+b.dataset.s); onPick(sel,true); });
+  function set(sn){ sel=sn; draw(); }
+  draw();
+  return {get:()=>sel, set, draw};
+}
+/* 계층 색 키 */
+const CLS = {
+  apex:{name:"최상류층"}, upper:{name:"상류층"}, middle:{name:"중간층"}, lower:{name:"하층민"},
+  voiceless:{name:"최하층민"}, heretic:{name:"이단자 집단"}, unknown:{name:"미공개"}
+};
+const clsColor = k => k==="heretic" ? "#B98BE0" : `var(--c-${k})`;
+/* 캐릭터: 영역별. sealed:true 이면 설정을 (공개 불가)로 표시 */
+const CAST = [
+  {id:"family", group:"가족", en:"Family", list:[
+    {id:"yeonseong", name:"연성", hanja:"連聲", role:"주인공", cls:"lower", img:"img/char/yeonseong.webp", chips:["11~12세","158cm"],
+     desc:"책임감이 강한 소년. 형 같은 보호자 연음과 함께 생계를 위해 목소리를 팔러 간다."},
+    {id:"yeoneum", name:"연음", hanja:"連音", role:"연성의 보호자", cls:"lower", img:"img/char/yeoneum.webp", chips:["30대 중반","182cm"],
+     desc:"나이보다 어려 보이는 얼굴의 남자. 부드럽지만 카리스마가 있다. 제 목소리가 더 높은 값을 받을 거라며 혼자 경매에 나선다."}
+  ]},
+  {id:"heretics", group:"이단자 집단", en:"The Heretics", list:[
+    {id:"seongeum", name:"성음", hanja:"聲音", role:"리더 · 목소리 브로커", cls:"heretic", img:"img/char/seongeum.webp", chips:["여성","나이 불명 (30대 추정)","175cm"],
+     desc:"이단자 집단을 이끄는 목소리 브로커. 냉철하고 이기적이며, 세상에 자기 위에 아무도 두지 않는다."},
+    {id:"chieum", name:"치음", hanja:"徵音", role:"목소리 디자이너", cls:"heretic", img:"img/char/chieum.webp", chips:["남성","20대 중후반","188cm"],
+     desc:"화려한 차림의 장신. 능구렁이 같은 장난기가 있지만, 가끔 던지는 한마디가 정곡을 찌른다."},
+    {id:"gyeongeum", name:"경음", hanja:"硬音", role:"목소리 엔지니어", cls:"heretic", img:"img/char/gyeongeum.webp", chips:["여성","20대 중후반","178cm"],
+     desc:"역도 선수 같은 체격의 여장부. 호탕하고 다혈질이지만 셈법은 단순하다. 왼팔 전체가 기계다."},
+    {id:"nongeum", name:"농음", hanja:"弄音", role:"목소리 사냥꾼", cls:"heretic", img:"img/char/nongeum.webp", chips:["성별 불명","나이 불명"],
+     desc:"붕대로 몸을 감싼 가녀린 체형의 반기계 사냥꾼. 말수가 적고, 충직한 외골수다."}
+  ]},
+  {id:"market", group:"목소리 거래 시장", en:"The Market", list:[
+    {id:"mc", name:"사회자", hanja:"미정", role:"목소리 경매 사회자", cls:"middle", img:"img/char/mc.webp", chips:["20대 후반 추정","177cm"],
+     desc:"목소리 거래 시장의 경매를 이끄는 사회자. 붙임성 있게 굴지만 말끝마다 상대의 신경을 긁는다."},
+    {id:"warden", name:"관리인", hanja:"", role:"시장 숙소 관리인", cls:"middle", img:"img/char/inhu.webp", chips:["38세","185cm"],
+     desc:"목소리 거래 시장 숙소의 관리인. 시니컬하고 게으르고 까다롭지만, 겉만 차갑고 속은 따뜻하다."},
+    {id:"patron", name:"후원자", hanja:"", role:"하층민 숙소의 새 후원자", cls:"upper", clsNote:"추정", img:"img/char/patron.webp", chips:["50대 추정","179cm"],
+     desc:"말을 하지 못하는 신사. 점잖고 과묵하다. 목은 늘 여러 겹의 천으로 감추고 있다."}
+  ]},
+  {id:"classified", group:"베일에 싸인 인물", en:"Classified", list:[
+    {name:"이음", hanja:"異音", cls:"unknown", sealed:true},
+    {name:"음가", hanja:"音歌", cls:"unknown", sealed:true},
+    {name:"의문의 인물", hanja:"", cls:"unknown", sealed:true, img:"img/char/eumga.webp"}
+  ]}
+];
+/* 계급도: 위에서 아래로 */
+const TIERS = [
+  {k:"apex", en:"Apex", voice:"AI보이스조차 사람 목소리처럼 위화감이 없고, 자유자재로 다룬다.", vocab:"어휘: 저급·중급·고급 구애 없이 자유롭게"},
+  {k:"upper", en:"Upper", voice:"제 목소리로 말하면서 AI보이스도 함께 가진다. 목소리를 많이 가질수록 권력이 높다.", vocab:"어휘: 고급 · 세밀한 감정 표현"},
+  {k:"middle", en:"Middle", voice:"나이와 성별에 맞게 커스텀된 AI보이스만 가진다.", vocab:"어휘: 중급 · 감정 표현과 띄어 읽기 가능"},
+  {k:"lower", en:"Lower", voice:"커스텀되지 않은 AI보이스만 있다. 나이·성별과 맞지 않는 뒤죽박죽 목소리.", vocab:"감정 표현, 띄어 읽기 같은 미세한 표현 불가"},
+  {k:"voiceless", en:"Voiceless", voice:"제 목소리도, AI보이스도 없다.", vocab:""}
+];
+
+/* 애니메이션: {ep, src, poster, len} */
+const FILMS = [{ep:1,src:"video/ep01.mp4",poster:"video/ep01.jpg",len:"0:34"},{ep:2,src:"video/ep02.mp4",poster:"video/ep02.jpg",len:"0:44"},{ep:3,src:"video/ep03.mp4",poster:"video/ep03.jpg",len:"0:52"}];
+
+const pad = n => String(n).padStart(2,"0");
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ── 탭 ── */
+const tabs = [...document.querySelectorAll(".tab[role=tab]")];
+const homeBtn=document.getElementById("go-home");
+function openTab(id, scroll){
+  tabs.forEach(t=>t.setAttribute("aria-selected", String(t.dataset.tab===id)));
+  document.querySelectorAll(".panel").forEach(p=>p.hidden = p.id!==id);
+  homeBtn.removeAttribute("aria-current"); document.body.classList.remove("at-home");
+  try{ history.replaceState(null,"","#"+id) }catch(e){}
+  if(scroll) document.querySelector(".nav").scrollIntoView({behavior:"smooth",block:"start"});
+}
+/* 홈: 메인 화면 + 탭만 보이고, 열린 탭은 모두 닫힘 */
+function goHome(scroll){
+  tabs.forEach(t=>t.setAttribute("aria-selected","false"));
+  document.querySelectorAll(".panel").forEach(p=>p.hidden=true);
+  homeBtn.setAttribute("aria-current","page"); document.body.classList.add("at-home");
+  try{ history.replaceState(null,"",location.pathname+location.search) }catch(e){}
+  if(scroll) window.scrollTo({top:0,behavior:"smooth"});
+}
+homeBtn.addEventListener("click",()=>goHome(true));
+document.body.classList.add("at-home");
+tabs.forEach(t=>t.addEventListener("click",()=>openTab(t.dataset.tab,true)));
+const h = RETURN&&RETURN.tab ? RETURN.tab : location.hash.slice(1);
+if(tabs.some(t=>t.dataset.tab===h)) openTab(h, !!RETURN);
+
+/* ── 캐릭터 탭 ── */
+(function(){
+  /* 피라미드 */
+  const edges=[14,32,49,66,83,100];
+  $("#pyramid").innerHTML = TIERS.map((t,i)=>{
+    const top=edges[i], bot=edges[i+1];
+    const v=`--c:var(--c-${t.k});--tl:${(100-top)/2}%;--tr:${(100+top)/2}%;--bl:${(100-bot)/2}%;--br:${(100+bot)/2}%`;
+    return `<li class="tier${i===0?" apex":""}" style="${v}"><div class="tier-band"><b>${CLS[t.k].name}</b></div><div class="tier-desc"><span class="en">${t.en}</span><p>${esc(t.voice)}</p>${t.vocab?`<p class="vocab">${esc(t.vocab)}</p>`:""}</div></li>`;
+  }).join("");
+
+  /* 영역 탭 + 카드 */
+  const unknown = `<svg viewBox="0 0 60 120" aria-hidden="true"><circle cx="30" cy="18" r="11" fill="var(--dust)"/><path d="M14 36h32l4 40h-8l-2 40h-8l-2-34-2 34h-8l-2-40h-8z" fill="var(--dust)"/></svg>`;
+  const tabs=$("#cast-tabs"), box=$("#char-list");
+  tabs.innerHTML = CAST.map(g=>`<button class="cast-tab" role="tab" aria-expanded="false" data-g="${g.id}"><small>${esc(g.en)}</small><b>${esc(g.group)}</b><span class="cnt">${g.list.length}</span><span class="bar">${g.list.map(c=>`<i class="${c.cls==="heretic"?"prism":""}" style="background:${c.cls==="heretic"?"":clsColor(c.cls)}"></i>`).join("")}</span></button>`).join("");
+  const hint = `<div class="cast-hint">위 영역 가운데 하나를 누르면 인물 소개가 열립니다.</div>`;
+  box.innerHTML = hint;
+  const card = c => {
+    const her = c.cls==="heretic";
+    return `<article class="char${her?" her":""}" style="--c:${clsColor(c.cls)}">
+      <div class="char-fig${c.img?"":" unknown"}">${c.img?`<img src="${esc(c.img)}" alt="${esc(c.name)} 정면" loading="lazy">`:unknown}</div>
+      <div class="char-body">
+        <span class="cls${her?" prism-c":""}"><i></i>${CLS[c.cls].name}${c.clsNote?` (${esc(c.clsNote)})`:""}</span>
+        <span class="role">${c.sealed?"Classified":esc(c.role)}</span>
+        <h4>${esc(c.name)}${c.hanja?`<small>${esc(c.hanja)}</small>`:""}</h4>
+        ${c.sealed?`<span class="sealed">(공개 불가)</span>`:`<div class="chips">${c.chips.map(x=>`<span>${esc(x)}</span>`).join("")}</div><p>${esc(c.desc)}</p>`}
+      </div></article>`;
+  };
+  tabs.addEventListener("click",ev=>{
+    const b=ev.target.closest(".cast-tab"); if(!b) return;
+    const open=b.getAttribute("aria-expanded")==="true";
+    tabs.querySelectorAll(".cast-tab").forEach(x=>x.setAttribute("aria-expanded","false"));
+    if(open){ box.innerHTML=hint; return; }
+    b.setAttribute("aria-expanded","true");
+    const g=CAST.find(x=>x.id===b.dataset.g);
+    box.innerHTML = `<div class="chars">${g.list.map(card).join("")}</div>`;
+  });
+
+  /* 관계도 */
+  const all={}; CAST.forEach(g=>g.list.forEach(c=>{ if(c.id) all[c.id]=c }));
+  const N = {
+    yeoneum:[120,105], yeonseong:[290,250],
+    seongeum:[560,90], chieum:[470,215], gyeongeum:[650,215], nongeum:[790,110],
+    warden:[520,392], patron:[680,392], mc:[825,392]
+  };
+  const E = [
+    ["yeonseong","yeoneum","보호자 · 형 같은 존재",1,.42],
+    ["yeonseong","seongeum","진상을 두고 거래",1],
+    ["yeonseong","chieum","범인 추적 동행",1],
+    ["seongeum","chieum","리더",0],["seongeum","gyeongeum","리더",0],["seongeum","nongeum","리더",0],
+    ["yeonseong","warden","숙소 잠입",0,.6],
+    ["warden","patron","숙소 후원",0]
+  ];
+  const clus=[
+    {t:"Family · 가족",x:40,y:40,w:340,h:290},
+    {t:"The Heretics · 이단자 집단",x:405,y:30,w:470,h:268},
+    {t:"The Market · 목소리 거래 시장",x:405,y:312,w:470,h:158}
+  ];
+  /* 얼굴 위치: [얼굴 중심 x, 중심 y, 원 반지름에 맞출 반폭, 원본 너비] (원본 높이 900) */
+  const FACE={yeonseong:[122,104,104,274], yeoneum:[185,108,90,342], seongeum:[255,98,88,373], chieum:[132,93,93,271],
+    gyeongeum:[186,108,100,409], nongeum:[143,100,100,291], mc:[180,90,94,303], warden:[184,140,94,396], patron:[175,140,88,317]};
+  const R=30, ns="http://www.w3.org/2000/svg";
+  let svg=`<defs>${Object.keys(N).map(k=>`<clipPath id="cp-${k}"><circle cx="${N[k][0]}" cy="${N[k][1]}" r="${R-2}"/></clipPath>`).join("")}
+    <linearGradient id="prismG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0437a"/><stop offset=".33" stop-color="#d9cc4a"/><stop offset=".66" stop-color="#3f8fd0"/><stop offset="1" stop-color="#8a58d6"/></linearGradient></defs>`;
+  svg+=clus.map(c=>`<rect class="clu" x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="4"/><text class="clu-t" x="${c.x+c.w-14}" y="${c.y+22}" text-anchor="end">${c.t}</text>`).join("");
+  svg+=E.map(([a,b,l,s])=>{const[x1,y1]=N[a],[x2,y2]=N[b];return `<line class="edge${s?" strong":""}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`}).join("");
+  svg+=E.map(([a,b,l,s,t])=>{const[x1,y1]=N[a],[x2,y2]=N[b];t=t||.5;const mx=x1+(x2-x1)*t,my=y1+(y2-y1)*t;const w=l.length*12.5+14;return `<rect class="el-bg" x="${mx-w/2}" y="${my-11}" width="${w}" height="20" rx="10"/><text class="el" x="${mx}" y="${my+4}" text-anchor="middle">${l}</text>`}).join("");
+  svg+=Object.keys(N).map(k=>{const c=all[k],[x,y]=N[k];const stroke=c.cls==="heretic"?"url(#prismG)":clsColor(c.cls).replace("var(","").replace(")","");
+    return `<circle class="ring" cx="${x}" cy="${y}" r="${R}" style="stroke:${c.cls==="heretic"?"url(#prismG)":clsColor(c.cls)}"/>
+      ${(()=>{const f=FACE[k],sc=(R-2)/f[2];return `<image href="${c.img}" x="${x-f[0]*sc}" y="${y-f[1]*sc}" width="${f[3]*sc}" height="${900*sc}" preserveAspectRatio="none" clip-path="url(#cp-${k})"/>`})()}
+      <text class="nm" x="${x}" y="${y+R+20}" text-anchor="middle">${c.name}</text>
+      <text class="sub" x="${x}" y="${y+R+35}" text-anchor="middle">${c.role.split(" · ")[0]}</text>`}).join("");
+  $("#rel").innerHTML=svg;
+})();
+
+/* ── 공개 관리 (작가 전용, 글·웹툰 공용) ── */
+const ADMIN = (function(){
+  const DRAFT = {novel:{...PUB_ALL.novel}, toon:{...PUB_ALL.toon}, anim:{...PUB_ALL.anim}};
+  const kits = [];
+  const KEYS = {novel:()=>Object.keys(NOVEL), toon:()=>TOON_EPS.map(e=>String(e.n)), anim:()=>FILMS.map(f=>String(f.ep))};
+  const changed = ()=>["novel","toon","anim"].some(k=>KEYS[k]().some(n=>(DRAFT[k][n]===true)!==(PUB_ALL[k][n]===true)));
+  const setMsg = (t)=>kits.forEach(k=>k.msg.textContent=t);
+  const refresh = ()=>{ const c=changed(); kits.forEach(k=>k.save.disabled=!c); setMsg(c?"저장하면 모든 방문자에게 바로 반영돼요.":""); };
+  async function save(){
+    kits.forEach(k=>k.save.disabled=true); setMsg("저장 중…");
+    const state={novel:{}, toon:{}, anim:{}};
+    ["novel","toon","anim"].forEach(k=>KEYS[k]().forEach(n=>state[k][n]=DRAFT[k][n]===true));
+    try{
+      const art=await claude.use("artifact");
+      if(!art) throw {code:"not_granted"};
+      const src=await (await fetch("src/page.html",{cache:"no-store"})).text();
+      const re=/<script id="pub-state" type="application\/json">[\s\S]*?<\/script>/;
+      if(!re.test(src)) throw {code:"invalid_content"};
+      const body=src.replace(re,`<script id="pub-state" type="application/json">${JSON.stringify(state)}<\/script>`);
+      const html='<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>'+body+'</body></html>';
+      setMsg("저장했어요. 페이지를 새로 불러옵니다…");
+      /* 새로 불러온 뒤에도 지금 보던 탭·시즌에 머물도록 기억 */
+      try{
+        const cur=document.querySelector('.tab[role=tab][aria-selected="true"]');
+        const sOf=id=>{ const b=document.querySelector(`#${id} [aria-selected="true"]`); return b?+b.dataset.s:1; };
+        localStorage.setItem("uv-return", JSON.stringify({tab:cur?cur.dataset.tab:"novel", s:{novel:sOf("novel-stabs"),toon:sOf("toon-stabs"),film:sOf("film-stabs")}, at:Date.now()}));
+      }catch(e){}
+      await art.publish(html);
+    }catch(e){
+      const c=e&&e.code;
+      setMsg(c==="conflict" ? "다른 곳에서 먼저 수정되어 최신 내용으로 다시 불러옵니다."
+        : (c==="not_writer"||c==="not_granted"||c==="capability_disabled"||c==="consent_required") ? "이 화면에서는 저장할 수 없어요. Claude 채팅에서 공개할 회차를 알려 주세요."
+        : c==="rate_limited" ? "잠시 후 다시 저장해 주세요."
+        : "저장하지 못했어요. 잠시 후 다시 시도해 주세요.");
+      if(c!=="conflict") refresh();
+    }
+  }
+  function mount(kind, slot, items, label){
+    slot.innerHTML = `<section class="pub-admin" aria-label="${label} 공개 관리">
+      <div class="pub-head"><b>공개 관리 · ${label}</b><span>작가님에게만 보이는 영역이에요. 비공개 회차도 목록에서 눌러 미리 볼 수 있어요.</span></div>
+      <ul class="pub-list"></ul>
+      <div class="pub-foot"><span class="pub-msg" role="status"></span><button class="btn pub-save" disabled>공개 설정 저장</button></div></section>`;
+    const list=slot.querySelector(".pub-list"), kit={msg:slot.querySelector(".pub-msg"), save:slot.querySelector(".pub-save")};
+    list.innerHTML = items.map((e,i)=>{
+      const head=(i===0||items[i-1].s!==e.s)?`<li class="pub-sh s${e.s}">${SEASONS[e.s].label}</li>`:"";
+      const on=DRAFT[kind][e.n]===true;
+      return head+`<li class="s${e.s}"><label class="pub-row${e.ok?"":" off"}"><span class="ep-no">EP.${pad(e.n)}</span><span class="pub-t">${esc(e.t)}</span>${e.ok?`<input type="checkbox" id="pub-${kind}-${e.n}" data-n="${e.n}" ${on?"checked":""}><span class="sw-ui" aria-hidden="true"></span><span class="pub-st">${on?"공개":"비공개"}</span>`:`<span class="pub-st">원고 없음</span>`}</label></li>`;
+    }).join("");
+    list.addEventListener("change",ev=>{
+      const c=ev.target.closest("input[data-n]"); if(!c) return;
+      DRAFT[kind][c.dataset.n]=c.checked;
+      c.parentElement.querySelector(".pub-st").textContent=c.checked?"공개":"비공개";
+      refresh();
+    });
+    kit.save.addEventListener("click",save);
+    kits.push(kit); refresh();
+  }
+  return {mount};
+})();
+
+/* ── 글 (e-book 리더) ── */
+(function(){
+  const list=$("#novel-list"), reader=$("#novel-reader");
+  const hasSrc=n=>!!(NOVEL[n]&&NOVEL[n].src);
+  const isOpen=n=>hasSrc(n)&&PUB[n]===true;
+  const canRead=n=>isOpen(n)||(OWNER&&hasSrc(n));
+  const stabs=SeasonTabs($("#novel-stabs"), sn=>NOVEL_EPS.filter(e=>e.s===sn).map(e=>e.n), (sn,user)=>{
+    if(user&&!reader.hidden){ reader.hidden=true; list.hidden=false; data=null; }
+    renderList();
+  }, initSeason("novel"));
+  function renderList(){
+    const sn=stabs.get(), eps=NOVEL_EPS.filter(e=>e.s===sn);
+    list.className="eps s"+sn;
+    list.innerHTML = eps.map(e=>{
+      const n=e.n, open=isOpen(n), prev=!open&&canRead(n);
+      const tag = open?"읽기 →" : prev?`<span class="pv">비공개 · 미리보기</span>` : "공개 예정";
+      return `<li class="ep s${e.s}"><button class="ep-btn" data-n="${n}" ${open||prev?"":"disabled"}><span class="ep-no">EP.${pad(n)}</span><span class="ep-t">${esc(e.t)}${e.d?`<span class="ep-d">${esc(e.d)}</span>`:""}</span><span class="ep-tag">${tag}</span></button></li>`;
+    }).join("");
+  }
+  renderList();
+
+  ownerHooks.push(()=>{ renderList(); ADMIN.mount("novel", $("#novel-admin"), NOVEL_EPS.map(e=>({n:e.n,t:e.t,s:e.s,ok:hasSrc(e.n)})), "에피소드(글)"); });
+
+  reader.innerHTML = `
+    <div class="book-top">
+      <button class="btn" id="bk-back">← 목록</button>
+      <div class="bk-title" id="bk-title"></div>
+      <div class="bk-font" role="group" aria-label="글자 크기"><button class="btn" id="bk-fminus" aria-label="글자 작게">가−</button><button class="btn" id="bk-fplus" aria-label="글자 크게">가+</button></div>
+    </div>
+    <div class="page" id="bk-page" tabindex="0" aria-live="polite">
+      <div class="page-inner" id="bk-inner"></div>
+      <button class="zone zprev" id="bk-zprev" aria-label="이전 페이지"></button>
+      <button class="zone znext" id="bk-znext" aria-label="다음 페이지"></button>
+    </div>
+    <div class="book-foot">
+      <button class="btn" id="bk-prev">‹ 이전</button>
+      <div class="bk-prog"><div class="bk-bar"><i id="bk-bar"></i></div><span id="bk-count"></span></div>
+      <button class="btn" id="bk-next">다음 ›</button>
+    </div>
+    <div class="page-inner measure" id="bk-measure" aria-hidden="true"></div>`;
+
+  const SIZES=[.94,1.04,1.14,1.26];
+  let fs=1; try{ const v=+localStorage.getItem("uv-font"); if(v>=0&&v<SIZES.length) fs=v }catch(e){}
+  let data=null, ep=0, items=[], pages=[], cur=0;
+  const inner=$("#bk-inner"), meas=$("#bk-measure");
+
+  function buildItems(d){
+    const it=[];
+    d.notice.forEach((l,k)=>it.push({h:`<p class="${k===0?"nt-h":"nt"}">${esc(l)}</p>`}));
+    if(d.epigraph) it.push({h:`<p class="epi">${esc(d.epigraph)}</p>`,brk:1});
+    d.blocks.forEach((b,k)=>it.push(b.t==="s" ? {h:`<div class="sc" aria-hidden="true"><i></i></div>`,sc:1} : b.t==="c" ? {h:`<p class="cn">${esc(b.text)}</p>`} : b.t==="d"
+      ?{h:`<p class="dl"><span class="who">${esc(b.who)}</span><span class="say">${esc(b.text)}</span></p>`,raw:b.text,who:b.who,brk:(!d.epigraph&&k===0)?1:0}
+      :{h:`<p class="nr${b.p?" p":""}">${esc(b.text)}</p>`,raw:b.text,para:!!b.p,brk:(!d.epigraph&&k===0)?1:0}));
+    it.push({brk:1,h:`<div class="end">
+      <p class="end-ep">Episode ${d.ep}.</p><p class="end-t">${esc(d.title||epOf(d.ep).t)}</p>
+      <div class="end-links">
+        <button class="btn" data-go="toon">AI Toon · 웹툰으로 보기</button>
+        <button class="btn" data-go="anim">AI Animation · 애니메이션으로 보기</button>
+        <a class="btn" href="${SEASONS[epOf(d.ep).s].amazon.href}" target="_blank" rel="noopener">${SEASONS[epOf(d.ep).s].amazon.label}</a>
+      </div>
+      ${d.copyright?`<p class="end-c">${esc(d.copyright)}</p>`:""}
+      <div class="end-nav"><button class="btn" data-go="first">↺ 처음으로</button>${epOf(d.ep+1)&&canRead(d.ep+1)?`<button class="btn next-ep" data-go="next">다음 화 · EP.${pad(d.ep+1)} →</button>`:""}</div>
+    </div>`});
+    return it;
+  }
+  function paginate(){
+    const H=inner.clientHeight;
+    meas.style.width=inner.clientWidth+"px"; meas.style.fontSize=SIZES[fs]+"rem";
+    const out=[]; let page=[], start=0;
+    const fits=()=>meas.scrollHeight<=H+1;
+    const flush=()=>{ if(page.length){ out.push({h:page.join(""),start}); } page=[]; meas.innerHTML=""; };
+    items.forEach((it,idx)=>{
+      if(it.brk) flush();
+      if(it.sc&&!page.length) return;
+      if(!page.length) start=idx;
+      meas.insertAdjacentHTML("beforeend",it.h);
+      if(fits()){ page.push(it.h); return; }
+      meas.lastElementChild.remove();
+      if(page.length){ flush(); start=idx; meas.insertAdjacentHTML("beforeend",it.h); if(fits()){ page.push(it.h); return; } meas.lastElementChild.remove(); }
+      /* 한 문단이 한 페이지보다 길면 문장 단위로 나눔 */
+      const sents=(it.raw||"").split(/(?<=[.!?…~。])\s+/); let buf="", first=true;
+      const mk=t=> it.who ? `<p class="dl${first?"":" cont"}"><span class="who">${esc(it.who)}</span><span class="say">${esc(t)}</span></p>` : `<p class="nr${first?(it.para?" p":""):" cont"}">${esc(t)}</p>`;
+      sents.forEach(s=>{
+        const trial=buf?buf+" "+s:s;
+        meas.innerHTML=page.join("")+mk(trial);
+        if(fits()||!buf){ buf=trial; return; }
+        page.push(mk(buf)); flush(); start=idx; first=false; buf=s;
+      });
+      meas.innerHTML=page.join("")+mk(buf); page.push(mk(buf));
+    });
+    flush();
+    pages=out;
+  }
+  function render(){
+    if(!pages.length) return;
+    cur=Math.max(0,Math.min(cur,pages.length-1));
+    inner.innerHTML=pages[cur].h;
+    $("#bk-count").textContent=`${cur+1} / ${pages.length}`;
+    $("#bk-bar").style.width=((cur+1)/pages.length*100)+"%";
+    $("#bk-prev").disabled=$("#bk-zprev").disabled=cur===0;
+    const last=cur===pages.length-1;
+    $("#bk-znext").disabled=last;
+    $("#bk-next").textContent=last?"↺ 처음으로":"다음 ›";
+    $("#bk-next").classList.toggle("again",last);
+    try{ localStorage.setItem("uv-pos-ep"+pad(ep), pages[cur].start) }catch(e){}
+  }
+  function relayout(){
+    if(!data||!items.length) return;
+    const anchor=pages[cur]?pages[cur].start:0;
+    inner.style.fontSize=SIZES[fs]+"rem";
+    paginate();
+    cur=0; for(let i=0;i<pages.length;i++){ if(pages[i].start<=anchor) cur=i; else break; }
+    render();
+  }
+  const go=d=>{ const n=cur+d; if(n<0||n>=pages.length) return; cur=n; render(); };
+  async function openEp(n){
+    ep=n; list.hidden=true; reader.hidden=false;
+    if(stabs.get()!==epOf(n).s){ stabs.set(epOf(n).s); renderList(); }
+    reader.dataset.season=epOf(n).s;
+    $("#bk-title").innerHTML=`<small>EP.${pad(n)}</small>${esc(epOf(n).t)}${isOpen(n)?"":`<span class="pv">미리보기</span>`}`;
+    inner.innerHTML=`<p class="nt">불러오는 중…</p>`;
+    document.querySelector("#novel").scrollIntoView({block:"start"});
+    try{
+      const r=await fetch(NOVEL[n].src); data=await r.json();
+    }catch(e){ inner.innerHTML=`<p class="nt">본문을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.</p>`; return; }
+    items=[];
+    try{ if(document.fonts&&document.fonts.ready) await document.fonts.ready }catch(e){}
+    items=buildItems(data);
+    inner.style.fontSize=SIZES[fs]+"rem";
+    paginate();
+    let saved=0; try{ saved=+localStorage.getItem("uv-pos-ep"+pad(n))||0 }catch(e){}
+    cur=0; for(let i=0;i<pages.length;i++){ if(pages[i].start<=saved) cur=i; else break; }
+    render(); $("#bk-page").focus({preventScroll:true});
+  }
+  list.addEventListener("click",ev=>{ const b=ev.target.closest(".ep-btn"); if(b&&!b.disabled) openEp(+b.dataset.n); });
+  $("#bk-back").onclick=()=>{ reader.hidden=true; list.hidden=false; data=null; list.scrollIntoView({block:"start"}); };
+  $("#bk-prev").onclick=$("#bk-zprev").onclick=()=>go(-1);
+  $("#bk-next").onclick=()=>{ if(cur===pages.length-1){ cur=0; render(); } else go(1); };
+  $("#bk-znext").onclick=()=>go(1);
+  $("#bk-fminus").onclick=()=>{ if(fs>0){ fs--; try{localStorage.setItem("uv-font",fs)}catch(e){} relayout(); } };
+  $("#bk-fplus").onclick=()=>{ if(fs<SIZES.length-1){ fs++; try{localStorage.setItem("uv-font",fs)}catch(e){} relayout(); } };
+  inner.addEventListener("click",ev=>{
+    const b=ev.target.closest("[data-go]"); if(!b) return;
+    if(b.dataset.go==="toon"){ openTab("webtoon",false); window.openToon&&window.openToon(ep); }
+    if(b.dataset.go==="anim"){ openTab("animation",false); window.showFilmSeason&&window.showFilmSeason(epOf(ep).s); const f=document.getElementById("film-ep"+pad(ep)); if(f) f.scrollIntoView({block:"center"}); else $("#animation").scrollIntoView({block:"start"}); }
+    if(b.dataset.go==="next"){ openEp(ep+1); }
+    if(b.dataset.go==="first"){ cur=0; render(); }
+  });
+  document.addEventListener("keydown",ev=>{
+    if(reader.hidden||$("#novel").hidden||!data) return;
+    if(/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+    if(ev.key==="ArrowRight"){ go(1); ev.preventDefault(); }
+    if(ev.key==="ArrowLeft"){ go(-1); ev.preventDefault(); }
+  });
+  let tx=null,ty=null;
+  $("#bk-page").addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+  $("#bk-page").addEventListener("touchend",e=>{ if(tx==null) return; const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty; if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)) go(dx<0?1:-1); tx=null; },{passive:true});
+  try{ document.fonts&&document.fonts.addEventListener("loadingdone",()=>{ if(!reader.hidden&&data) relayout() }) }catch(e){}
+  let rt; window.addEventListener("resize",()=>{ clearTimeout(rt); rt=setTimeout(()=>{ if(!reader.hidden) relayout(); },200); });
+})();
+
+/* ── 웹툰 ── */
+(function(){
+  const list=$("#toon-list"), reader=$("#toon-reader"), frame=$("#toon-frame"), now=$("#toon-now");
+  let cur=0, ro=null;
+  const tOpen=n=>TPUB[n]===true;
+  const tCan=n=>!!TOON_EPS[n-1]&&(tOpen(n)||OWNER);
+  const stabs=SeasonTabs($("#toon-stabs"), sn=>TOON_EPS.filter(e=>e.s===sn).map(e=>e.n), (sn,user)=>{
+    if(user&&reader.classList.contains("open")) closeReader();
+    renderList();
+  }, initSeason("toon"));
+  function renderList(){
+    const sn=stabs.get(), eps=TOON_EPS.filter(e=>e.s===sn);
+    list.className="eps s"+sn;
+    if(!eps.length){ list.innerHTML=`<li class="ep-empty s${sn}">${SEASONS[sn].ko} 웹툰은 준비 중입니다.</li>`; return; }
+    list.innerHTML = eps.map(e=>{
+      const n=e.n, open=tOpen(n), prev=!open&&tCan(n);
+      const tag = open?"보기 →" : prev?`<span class="pv">비공개 · 미리보기</span>` : "공개 예정";
+      return `<li class="ep s${e.s}"><button class="ep-btn has-thumb" data-n="${n}" ${open||prev?"":"disabled"}><img class="ep-thumb" src="img/thumb${pad(n)}.jpg" alt="" loading="lazy"><span class="ep-no">EP.${pad(n)}</span><span class="ep-t">${esc(e.t)}${TOON_SRC[n]?`<span class="ep-lang">KO · EN</span>`:""}<span class="ep-d">${esc(e.d)}</span></span><span class="ep-tag">${tag}</span></button></li>`;
+    }).join("");
+  }
+  renderList();
+  function fit(){
+    try{
+      const d=frame.contentDocument; if(!d||!d.body) return;
+      const hgt=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight);
+      if(hgt>200) frame.style.height=hgt+"px";
+    }catch(e){ /* 다른 출처면 80vh 스크롤 유지 */ }
+  }
+  frame.addEventListener("load",()=>{
+    /* 사이트 안에서 볼 때는 제목 위 여백을 줄임 (원본 회차 파일의 표제 위 여백) */
+    try{ const d=frame.contentDocument; if(d&&d.head&&!d.getElementById("uv-tight")){ const st=d.createElement("style"); st.id="uv-tight"; st.textContent=".viewer > section > header:first-of-type, .viewer header{padding-top:28px!important}"; d.head.appendChild(st); } }catch(e){}
+    fit();
+    try{
+      if(ro) ro.disconnect();
+      ro=new ResizeObserver(fit); ro.observe(frame.contentDocument.body);
+      frame.contentDocument.querySelectorAll("img").forEach(im=>im.addEventListener("load",fit));
+    }catch(e){}
+  });
+  const prevOf=n=>{ for(let k=n-1;k>=1;k--) if(tCan(k)) return k; return 0; };
+  const nextOf=n=>{ for(let k=n+1;k<=TOON_EPS.length;k++) if(tCan(k)) return k; return 0; };
+  function closeReader(){ reader.classList.remove("open"); frame.src="about:blank"; list.hidden=false; }
+  function show(n){
+    const want=(TOON_EPS[n-1]||epOf(n)||{s:1}).s;
+    if(stabs.get()!==want){ stabs.set(want); renderList(); }
+    if(!tCan(n)){ closeReader(); document.querySelector("#webtoon").scrollIntoView({block:"start"}); return; }
+    cur=n; const e=TOON_EPS[n-1];
+    list.hidden=true; reader.classList.add("open");
+    reader.dataset.season=e.s;
+    now.innerHTML=`<small>EP.${pad(n)}</small>${esc(e.t)}${tOpen(n)?"":`<span class="pv">미리보기</span>`}`;
+    frame.style.height="80vh";
+    const srcs=TOON_SRC[n], lsw=$("#toon-lang");
+    lsw.hidden=!srcs;
+    if(srcs){ lsw.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.l===tLang))); }
+    frame.src = srcs ? srcs[tLang] : `ep/ep${pad(n)}.html`;
+    ["#toon-prev","#toon-prev2"].forEach(s=>$(s).disabled=!prevOf(n));
+    ["#toon-next","#toon-next2"].forEach(s=>$(s).disabled=!nextOf(n));
+    document.querySelector("#webtoon").scrollIntoView({block:"start"});
+  }
+  window.openToon=show;
+  /* 언어 전환: 고른 언어는 다음 회차에도 유지 */
+  let tLang="ko"; try{ if(localStorage.getItem("uv-toon-lang")==="en") tLang="en"; }catch(e){}
+  $("#toon-lang").addEventListener("click",ev=>{ const b=ev.target.closest("button[data-l]"); if(!b||b.dataset.l===tLang) return;
+    tLang=b.dataset.l; try{ localStorage.setItem("uv-toon-lang",tLang); }catch(e){}
+    const y=window.scrollY; show(cur); window.scrollTo(0,y); });
+  list.addEventListener("click",ev=>{const b=ev.target.closest(".ep-btn"); if(b&&!b.disabled) show(+b.dataset.n)});
+  ["#toon-prev","#toon-prev2"].forEach(s=>$(s).onclick=()=>{ const k=prevOf(cur); if(k) show(k); });
+  ["#toon-next","#toon-next2"].forEach(s=>$(s).onclick=()=>{ const k=nextOf(cur); if(k) show(k); });
+  $("#toon-list-btn").onclick=()=>{ closeReader(); list.scrollIntoView({block:"start"}); };
+  ownerHooks.push(()=>{ renderList(); ADMIN.mount("toon", $("#toon-admin"), TOON_EPS.map(e=>({n:e.n,t:e.t,s:e.s,ok:true})), "웹툰"); });
+})();
+
+/* ── 애니메이션 ── */
+(function(){
+  const box=$("#film-list");
+  const aOpen=n=>APUB[n]===true, aCan=n=>aOpen(n)||OWNER;
+  const card = f=>{
+    const e=epOf(f.ep), open=aOpen(f.ep), can=aCan(f.ep);
+    const badge = open ? "" : can ? `<span class="pv">비공개 · 미리보기</span>` : "";
+    const screen = !can
+      ? `<img src="${esc(f.poster)}" alt="" loading="lazy"><div class="wait"><span>공개 예정</span></div>`
+      : f.src
+      ? `<video controls preload="metadata" playsinline poster="${esc(f.poster)}" src="${esc(f.src)}"></video>`
+      : `<img src="${esc(f.poster)}" alt="" loading="lazy"><div class="wait"><span>영상 준비 중</span></div>`;
+    return `<article class="film s${e.s}" id="film-ep${pad(f.ep)}"><div class="film-screen">${screen}</div><h3><small>EP.${pad(f.ep)}</small>${esc(e.t)}${badge}${f.len?`<span class="len">${f.len}</span>`:""}</h3></article>`;
+  };
+  const stabs=SeasonTabs($("#film-stabs"), sn=>FILMS.filter(f=>epOf(f.ep).s===sn).map(f=>f.ep), ()=>draw(), initSeason("film"));
+  function draw(){
+    const sn=stabs.get(), fs=FILMS.filter(f=>epOf(f.ep).s===sn);
+    box.className="films s"+sn;
+    box.innerHTML = fs.length ? fs.map(card).join("") : `<p class="ep-empty s${sn}">${SEASONS[sn].ko} 애니메이션은 준비 중입니다.</p>`;
+    const vids=[...box.querySelectorAll("video")];
+    vids.forEach(v=>v.addEventListener("play",()=>vids.forEach(o=>{ if(o!==v) o.pause() })));
+  }
+  draw();
+  ownerHooks.push(()=>{ draw(); ADMIN.mount("anim", $("#film-admin"), FILMS.map(f=>({n:f.ep,t:epOf(f.ep).t,s:epOf(f.ep).s,ok:!!f.src})), "애니메이션"); });
+  window.showFilmSeason=sn=>{ if(stabs.get()!==sn){ stabs.set(sn); draw(); } };
+})();
+
+/* ── 음파 애니메이션: 목소리처럼 커졌다 잦아드는 파형 ── */
+(function(){
+  const cv=document.querySelector(".hero-wave"); if(!cv||!cv.getContext) return;
+  const ctx=cv.getContext("2d"), hero=cv.parentElement;
+  const still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const LINES=[
+    /* 선마다 파장·속도·방향·중심·말하는 박자가 다름 */
+    {c:"rgba(124,138,149,.5)", f:.45,sp:.7, dir:-1,cx:.34,wd:.42,vo:2.1,a:1.5,w:1.3}, /* 회색: 느리고 긴 너울, 왼쪽으로 */
+    {c:"rgba(126,195,223,.75)",f:1.25,sp:1.9,dir:1, cx:.62,wd:.3, vo:0,  a:1.3,w:1.4}, /* 푸른색: 중간 파장, 오른쪽으로 빠르게 */
+    {c:"rgba(220,227,232,.9)", f:2.3,sp:3.2,dir:0, cx:.5, wd:.24,vo:4.3,a:.75,w:1.5}  /* 흰색: 잘게 떨리는 제자리 진동 */
+  ];
+  let W=0,H=0,dpr=1,t=0,run=false,raf=0,mx=-1,boost=0;
+  function size(){ dpr=Math.min(2,window.devicePixelRatio||1); W=cv.clientWidth; H=cv.clientHeight; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+  /* 말하는 듯한 세기: 느린 파형 여러 개를 겹쳐 0~1 사이로 */
+  const voice=t=>Math.max(0,Math.sin(t*.9)*.5+Math.sin(t*2.3+1)*.3+Math.sin(t*.37+2)*.4+.35);
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const mid=H*.58;
+    LINES.forEach((L,li)=>{
+      const v=.35+.75*Math.min(1,voice(t*(.8+li*.25)+L.vo))+boost, sway=Math.sin(t*.3+L.vo)*.08;
+      ctx.beginPath(); const g=ctx.createLinearGradient(0,0,W,0); g.addColorStop(0,"rgba(0,0,0,0)"); g.addColorStop(.18,L.c); g.addColorStop(.82,L.c); g.addColorStop(1,"rgba(0,0,0,0)"); ctx.strokeStyle=g; ctx.lineWidth=L.w;
+      for(let x=0;x<=W;x+=3){
+        const u=x/W, env=Math.exp(-Math.pow((u-L.cx-sway)/L.wd,2))*Math.sin(Math.PI*u);
+        const near=mx<0?0:Math.exp(-Math.pow((x-mx)/140,2))*.9;
+        const y=mid+(H*.32)*L.a*(env*v+near)*(
+          (L.dir ? Math.sin(u*22*L.f - L.dir*t*L.sp)*.6 + Math.sin(u*41*L.f - L.dir*t*L.sp*1.6 + 1.3)*.25
+                 : Math.sin(u*22*L.f)*Math.sin(t*L.sp)*.6 + Math.sin(u*53*L.f + 2)*Math.cos(t*L.sp*1.4)*.25)+
+          Math.sin(u*7 + t*.9*(li+1) + L.vo)*.15);
+        x?ctx.lineTo(x,y):ctx.moveTo(x,y);
+      }
+      ctx.stroke();
+    });
+  }
+  function loop(){ t+=.016; boost*=.94; draw(); raf=run?requestAnimationFrame(loop):0; }
+  function setRun(on){ on=on&&!still&&!document.hidden; if(on&&!run){ run=true; raf=requestAnimationFrame(loop); } else if(!on){ run=false; cancelAnimationFrame(raf); } }
+  size(); t=1.3; draw();
+  window.addEventListener("resize",()=>{ size(); draw(); });
+  hero.addEventListener("pointermove",e=>{ const r=cv.getBoundingClientRect(); mx=e.clientX-r.left; },{passive:true});
+  hero.addEventListener("pointerleave",()=>{ mx=-1; });
+  hero.addEventListener("click",()=>{ boost=.8; });
+  let vis=true;
+  if("IntersectionObserver" in window) new IntersectionObserver(es=>{ vis=es[0].isIntersecting; setRun(vis); }).observe(hero);
+  document.addEventListener("visibilitychange",()=>setRun(vis));
+  setRun(true);
+})();
+
+/* ── 작가 확인 ── */
+(async()=>{
+  try{
+    const u=await claude.use("user");
+    if(u&&await u.isOwner()){ OWNER=true; ownerHooks.forEach(f=>{ try{ f() }catch(e){} }); }
+  }catch(e){}
+})();
+</script>
+<script>TIERRO.count("/go/uv/", "불쾌한 골짜기");</script>
+</body>
+</html>
