@@ -1030,6 +1030,7 @@ const ADMIN = (function(){
     const want=(TOON_EPS[n-1]||epOf(n)||{s:1}).s;
     if(stabs.get()!==want){ stabs.set(want); renderList(); }
     if(!tCan(n)){ closeReader(); document.querySelector("#webtoon").scrollIntoView({block:"start"}); return; }
+    if(n!==cur) tLang="ko";
     cur=n; const e=TOON_EPS[n-1];
     list.hidden=true; reader.classList.add("open");
     reader.dataset.season=e.s;
@@ -1044,10 +1045,10 @@ const ADMIN = (function(){
     document.querySelector("#webtoon").scrollIntoView({block:"start"});
   }
   window.openToon=show;
-  /* 언어 전환: 고른 언어는 다음 회차에도 유지 */
-  let tLang="ko"; try{ if(localStorage.getItem("uv-toon-lang")==="en") tLang="en"; }catch(e){}
+  /* 언어 전환: 회차를 새로 열면 항상 한국어부터 */
+  let tLang="ko";
   $("#toon-lang").addEventListener("click",ev=>{ const b=ev.target.closest("button[data-l]"); if(!b||b.dataset.l===tLang) return;
-    tLang=b.dataset.l; try{ localStorage.setItem("uv-toon-lang",tLang); }catch(e){}
+    tLang=b.dataset.l;
     const y=window.scrollY; show(cur); window.scrollTo(0,y); });
   list.addEventListener("click",ev=>{const b=ev.target.closest(".ep-btn"); if(b&&!b.disabled) show(+b.dataset.n)});
   ["#toon-prev","#toon-prev2"].forEach(s=>$(s).onclick=()=>{ const k=prevOf(cur); if(k) show(k); });
