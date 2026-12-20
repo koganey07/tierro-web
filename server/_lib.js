@@ -60,9 +60,13 @@ export function b64encode(text) {
 
 // 비교용: 작품/단편 설정만 같은 순서로 직렬화
 export function canon(text) {
+  // 상태표 비교용: "_"로 시작하는 기록용 키는 빼고, 키 순서를 맞춰서 문자열로
   try {
     const o = typeof text === 'string' ? JSON.parse(text) : text;
-    return JSON.stringify({ works: o.works || {}, shorts: o.shorts || {} });
+    const norm = v => (v && typeof v === 'object' && !Array.isArray(v))
+      ? Object.keys(v).filter(k => !k.startsWith('_')).sort().reduce((a, k) => (a[k] = norm(v[k]), a), {})
+      : v;
+    return JSON.stringify(norm(o));
   } catch (e) {
     return null;
   }

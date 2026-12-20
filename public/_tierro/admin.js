@@ -83,7 +83,14 @@
   }
 
   function canon(text) {
-    try { var o = JSON.parse(text); return JSON.stringify({ works: o.works || {}, shorts: o.shorts || {} }); } catch (e) { return null; }
+    try {
+      var norm = function (v) {
+        if (!v || typeof v !== 'object' || Array.isArray(v)) return v;
+        var a = {}; Object.keys(v).filter(function (k) { return k.charAt(0) !== '_'; }).sort().forEach(function (k) { a[k] = norm(v[k]); });
+        return a;
+      };
+      return JSON.stringify(norm(JSON.parse(text)));
+    } catch (e) { return null; }
   }
 
   var owner = null;

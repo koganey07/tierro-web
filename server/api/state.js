@@ -1,7 +1,7 @@
 import { STATE_RE, b64decode, b64encode, canon, checkPassword, gh, json, pageFile, replaceState } from '../_lib.js';
 
 // POST /api/state : 작업자 패널의 공개 설정을 GitHub 저장소에 저장
-// body: { page: "/", base: "<처음 불러온 상태표>", state: { works, shorts } }
+// body: { page: "/", base: "<처음 불러온 상태표>", state: { … 페이지마다 다른 공개 설정 … } }
 export async function onRequestPost({ request, env }) {
   const ok = await checkPassword(request, env);
   if (ok === null || !env.GITHUB_TOKEN) return json({ error: 'not_configured' }, 503);
@@ -11,7 +11,7 @@ export async function onRequestPost({ request, env }) {
   try { body = await request.json(); } catch (e) { return json({ error: 'bad_request' }, 400); }
   const target = pageFile(body.page);
   const st = body.state;
-  if (!target || !st || typeof st !== 'object' || typeof st.works !== 'object') return json({ error: 'bad_request' }, 400);
+  if (!target || !st || typeof st !== 'object' || Array.isArray(st)) return json({ error: 'bad_request' }, 400);
 
   const res = await gh(env, 'GET', `contents/${target.path}?ref=main`);
   if (res.status === 404) return json({ error: 'no_page' }, 404);
@@ -24,7 +24,10 @@ export async function onRequestPost({ request, env }) {
   // 페이지를 연 뒤 다른 곳(아티팩트 반영, 다른 창)에서 먼저 바뀌었으면 덮어쓰지 않음
   if (body.base != null && canon(m[1]) !== canon(body.base)) return json({ error: 'conflict' }, 409);
 
-  const out = { works: st.works, shorts: st.shorts || {}, _t: new Date().toISOString(), _by: 'web' };
+  const out = {};
+  for (const k of Object.keys(st)) if (!k.startsWith('_')) out[k] = st[k];
+  out._t = new Date().toISOString();
+  out._by = 'web';
   const text = JSON.stringify(out).replace(/</g, '\\u003c');
   const put = await gh(env, 'PUT', `contents/${target.path}`, {
     message: `작업자 패널: ${target.seg || '스튜디오 홈'} 공개 설정 변경`,
