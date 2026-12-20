@@ -163,7 +163,12 @@
       "own_media": {
         "video/ep01.mp4": "571ad82989daaf964a73af9ee5b39d4bb7968d9e57bcf54615e1562f95d70155",
         "video/ep02.mp4": "c6ffef907b74392360a8c036040496c1d56eca1e3ce59657002d72c69b20ee13",
-        "video/ep03.mp4": "ff2db831a1425930448d2082aeb004743e512c7bcbf7cdcad35b8d4110d83066"
+        "video/ep03.mp4": "ff2db831a1425930448d2082aeb004743e512c7bcbf7cdcad35b8d4110d83066",
+        "ep/ep07.html": "63113b8ae33bbf4835605b1f80db5292316a8ed6f36908847dd3b586afd2dacd",
+        "ep/ep08.html": "475187929354241a7da653bd06d563e8daf060cea6ff06962d1b525ef1b823ae",
+        "ep/ep09.html": "737c197a0bae5c2a8731fc6cc72b0223e4c78ff72a1da4f0f216e338fae4e118",
+        "ep/ep10.html": "ae96e73e2e4a577a82613a4b936ecd7c66453f9487c32977fa01f5d08f295393",
+        "ep/ep12.html": "92a2cb91fff1a39e90f0401a92dd3cd10d760fea599ba5fdd5b3d9c144b456d8"
       }
     }
   },
