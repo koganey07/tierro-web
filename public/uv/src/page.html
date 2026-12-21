@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><title>불쾌한 골짜기</title>
+<title>불쾌한 골짜기</title>
 <meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -230,6 +230,8 @@ body.at-home main.wrap{padding-block:0;min-height:0}
 .lang-sw button+button{border-left:1px solid var(--line-2)}
 .lang-sw button[aria-pressed="true"]{background:var(--ash-3);color:var(--bone)}
 .lang-sw button:focus-visible{outline:2px solid var(--rust);outline-offset:-2px}
+.toon-lang{margin:0 0 16px}
+.toon-lang button{font:500 .86rem/1 var(--f-body);letter-spacing:.02em;padding:11px 22px}
 .ep-lang{display:inline-block;margin-left:8px;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.08em;color:var(--rust);border:1px solid currentColor;padding:1px 5px;vertical-align:middle}
 @media (max-width:560px){.lang-sw button{padding:8px 8px}}
 .frame-wrap{margin-inline:-20px;background:#0B0D10;min-height:60vh}
@@ -465,8 +467,10 @@ footer{border-top:1px solid var(--line);padding-block:32px 48px;font-family:var(
   </section>
 
   <section class="panel" id="webtoon" role="tabpanel" aria-labelledby="t-webtoon" hidden>
-    <div class="panel-head"><h2>웹툰</h2><p>회차를 고르면 이 자리에서 펼쳐집니다. 위아래 버튼으로 다음 화로 넘어갈 수 있습니다.</p></div>
+    <div class="panel-head"><h2>웹툰</h2><p>한국어와 영어 가운데 고른 뒤, 회차를 누르면 이 자리에서 펼쳐집니다. 위아래 버튼으로 다음 화로 넘어갈 수 있습니다.</p></div>
     <div class="pub-slot" id="toon-admin"></div>
+    <div class="pub-slot" id="toon-en-admin"></div>
+    <div class="lang-sw toon-lang" id="toon-lang" role="group" aria-label="웹툰 언어"><button type="button" data-l="ko" aria-pressed="true">한국어</button><button type="button" data-l="en" aria-pressed="false">English</button></div>
     <div class="season-tabs" id="toon-stabs" role="tablist" aria-label="시즌"></div>
     <ul class="eps" id="toon-list"></ul>
     <div class="reader" id="toon-reader">
@@ -474,7 +478,6 @@ footer{border-top:1px solid var(--line);padding-block:32px 48px;font-family:var(
         <div class="now" id="toon-now"></div>
         <div class="ctrls">
           <button class="btn" id="toon-prev">이전 화</button>
-          <span class="lang-sw" id="toon-lang" role="group" aria-label="언어" hidden><button type="button" data-l="ko">한국어</button><button type="button" data-l="en">English</button></span>
           <button class="btn" id="toon-list-btn">목록</button>
           <button class="btn" id="toon-next">다음 화</button>
         </div>
@@ -524,7 +527,7 @@ footer{border-top:1px solid var(--line);padding-block:32px 48px;font-family:var(
 
 <footer class="wrap"><span>© 불쾌한 골짜기 · Tierro Kim</span><a href="https://claude.ai/artifact/JBKL8Bm89jenwTFvrTBTZo" target="_blank" rel="noopener" aria-label="티에로 스튜디오 사이트로 이동 (새 탭)">TIERRO STUDIO ↗</a></footer>
 
-<script id="pub-state" type="application/json">{"novel":{"1":true,"2":true,"3":true,"4":false,"5":false,"6":false,"7":false,"8":false,"9":false,"10":false,"11":false,"12":false,"13":false,"14":false,"15":false},"toon":{"1":true,"2":true,"3":true,"4":true,"5":false,"6":false,"7":false,"8":false,"9":false,"10":false,"11":false,"12":false},"anim":{"1":true,"2":true,"3":true}}</script>
+<script id="pub-state" type="application/json">{"novel":{"1":true,"2":true,"3":true,"4":false,"5":false,"6":false,"7":false,"8":false,"9":false,"10":false,"11":false,"12":false,"13":false,"14":false,"15":false},"toon":{"1":true,"2":true,"3":true,"4":true,"5":false,"6":false,"7":false,"8":false,"9":false,"10":false,"11":false,"12":false},"toon_en":{"1":true,"2":true,"3":true},"anim":{"1":true,"2":true,"3":true}}</script>
 <script>
 /* ───────── 데이터: 회차·캐릭터·영상은 여기만 고치면 됩니다 ───────── */
 const EPISODES = [
@@ -566,9 +569,9 @@ const NOVEL = {
   15:{src:"novel/ep15.json"}
 };
 /* 공개 상태: novel = 에피소드(글), toon = 웹툰, anim = 애니메이션 */
-const PUB_ALL = {novel:{}, toon:{"1":true,"2":true,"3":true}, anim:{"1":true,"2":true,"3":true}};
-try{ const j=JSON.parse(document.getElementById("pub-state").textContent); if(j.novel) PUB_ALL.novel=j.novel; if(j.toon) PUB_ALL.toon=j.toon; if(j.anim) PUB_ALL.anim=j.anim; }catch(e){}
-const PUB = PUB_ALL.novel, TPUB = PUB_ALL.toon, APUB = PUB_ALL.anim;
+const PUB_ALL = {novel:{}, toon:{"1":true,"2":true,"3":true}, toon_en:{"1":true,"2":true,"3":true}, anim:{"1":true,"2":true,"3":true}};  /* toon = 웹툰 한국어판, toon_en = 웹툰 영어판 */
+try{ const j=JSON.parse(document.getElementById("pub-state").textContent); if(j.novel) PUB_ALL.novel=j.novel; if(j.toon) PUB_ALL.toon=j.toon; if(j.toon_en) PUB_ALL.toon_en=j.toon_en; if(j.anim) PUB_ALL.anim=j.anim; }catch(e){}
+const PUB = PUB_ALL.novel, TPUB = PUB_ALL.toon, TPUB_EN = PUB_ALL.toon_en, APUB = PUB_ALL.anim;
 let OWNER = false;
 /* 저장 후 새로 불러올 때 돌아갈 탭·시즌 (10분 안에만 사용) */
 let RETURN = null;
@@ -578,7 +581,13 @@ const ownerHooks = [];
 /* 웹툰 회차 (시즌 2가 생기면 s:2로 추가) */
 const TOON_S2 = [{n:12, t:"무음의 마을", d:""}];  /* 시즌 2 웹툰: 회차 번호는 소설과 같고 제목은 웹툰 제목 */
 /* 새로 만든 회차: 한국어·영어 두 버전 (컷 이미지는 ep/v2/NN/panels 공용) */
-const TOON_SRC = {1:{ko:"ep/v2/01/ko.html", en:"ep/v2/01/en.html"}, 2:{ko:"ep/v2/02/ko.html", en:"ep/v2/02/en.html"}};
+const TOON_SRC = {1:{ko:"ep/v2/01/ko.html", en:"ep/v2/01/en.html"}, 2:{ko:"ep/v2/02/ko.html", en:"ep/v2/02/en.html"}, 3:{ko:"ep/v2/03/ko/page.html", en:"ep/v2/03/en/page.html"}};
+/* 영어판 목록 정보 (영어판이 있는 회차만) */
+const TOON_EN = {
+  1:{t:"The Night He Went to Sell His Voice", d:"Yeoneum takes the boy Yeonseong to the black mansion to sell his voice. That night, he loses it."},
+  2:{t:"Revenge of the Voiceless", d:"Yeoneum's voice has been stolen. Yeonseong sets out to find the culprit, and meets a heretic group in the terminal yard."},
+  3:{t:"The Heretic Group", d:"The culprit's name has a price. With nothing to his name, Yeonseong opens a deal with Seongeum, leader of the heretic group."}
+};
 const TOON_EPS = EPISODES.map((e,i)=>({n:i+1, t:e.t, d:e.d, s:1})).concat(TOON_S2.map(e=>({...e, s:2})));
 function seasonHead(list, sn, tag){
   const eps=list.filter(x=>x.s===sn), t=tag||"li";
@@ -752,16 +761,16 @@ if(tabs.some(t=>t.dataset.tab===h)) openTab(h, !!RETURN);
 
 /* ── 공개 관리 (작가 전용, 글·웹툰 공용) ── */
 const ADMIN = (function(){
-  const DRAFT = {novel:{...PUB_ALL.novel}, toon:{...PUB_ALL.toon}, anim:{...PUB_ALL.anim}};
+  const DRAFT = {novel:{...PUB_ALL.novel}, toon:{...PUB_ALL.toon}, toon_en:{...PUB_ALL.toon_en}, anim:{...PUB_ALL.anim}};
   const kits = [];
-  const KEYS = {novel:()=>Object.keys(NOVEL), toon:()=>TOON_EPS.map(e=>String(e.n)), anim:()=>FILMS.map(f=>String(f.ep))};
-  const changed = ()=>["novel","toon","anim"].some(k=>KEYS[k]().some(n=>(DRAFT[k][n]===true)!==(PUB_ALL[k][n]===true)));
+  const KEYS = {novel:()=>Object.keys(NOVEL), toon:()=>TOON_EPS.map(e=>String(e.n)), toon_en:()=>Object.keys(TOON_EN), anim:()=>FILMS.map(f=>String(f.ep))};
+  const changed = ()=>["novel","toon","toon_en","anim"].some(k=>KEYS[k]().some(n=>(DRAFT[k][n]===true)!==(PUB_ALL[k][n]===true)));
   const setMsg = (t)=>kits.forEach(k=>k.msg.textContent=t);
   const refresh = ()=>{ const c=changed(); kits.forEach(k=>k.save.disabled=!c); setMsg(c?"저장하면 모든 방문자에게 바로 반영돼요.":""); };
   async function save(){
     kits.forEach(k=>k.save.disabled=true); setMsg("저장 중…");
-    const state={novel:{}, toon:{}, anim:{}};
-    ["novel","toon","anim"].forEach(k=>KEYS[k]().forEach(n=>state[k][n]=DRAFT[k][n]===true));
+    const state={novel:{}, toon:{}, toon_en:{}, anim:{}};
+    ["novel","toon","toon_en","anim"].forEach(k=>KEYS[k]().forEach(n=>state[k][n]=DRAFT[k][n]===true));
     try{
       const art=await claude.use("artifact");
       if(!art) throw {code:"not_granted"};
@@ -975,8 +984,23 @@ const ADMIN = (function(){
 (function(){
   const list=$("#toon-list"), reader=$("#toon-reader"), frame=$("#toon-frame"), now=$("#toon-now");
   let cur=0, ro=null;
-  const tOpen=n=>TPUB[n]===true;
-  const tCan=n=>!!TOON_EPS[n-1]&&(tOpen(n)||OWNER);
+  /* 목록 언어: 한국어 / English (고른 언어는 다음 방문에도 유지) */
+  let tLang="ko";
+  const EN=()=>tLang==="en";
+  const hasLang=n=>!!TOON_EPS[n-1]&&(!EN()||!!(TOON_SRC[n]&&TOON_EN[n]));
+  const tOpen=n=>hasLang(n)&&(EN()?TPUB_EN:TPUB)[n]===true;
+  const tCan=n=>hasLang(n)&&(tOpen(n)||OWNER);
+  const tTitle=n=>EN()?(TOON_EN[n]?TOON_EN[n].t:"English edition coming soon"):TOON_EPS[n-1].t;
+  const tDesc=n=>EN()?(TOON_EN[n]?TOON_EN[n].d:""):(TOON_EPS[n-1].d||"");
+  const UI={ko:{read:"보기 →",pv:"비공개 · 미리보기",soon:"공개 예정",pvs:"미리보기",prev:"이전 화",next:"다음 화",list:"목록",empty:"웹툰은 준비 중입니다."},
+            en:{read:"Read →",pv:"Private · Preview",soon:"Coming soon",pvs:"Preview",prev:"Prev",next:"Next",list:"List",empty:"The webtoon is coming soon."}};
+  const u=k=>UI[tLang][k];
+  function drawLang(){
+    $("#toon-lang").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===tLang)));
+    ["#toon-prev","#toon-prev2"].forEach(s=>$(s).textContent=u("prev"));
+    ["#toon-next","#toon-next2"].forEach(s=>$(s).textContent=u("next"));
+    $("#toon-list-btn").textContent=u("list");
+  }
   const stabs=SeasonTabs($("#toon-stabs"), sn=>TOON_EPS.filter(e=>e.s===sn).map(e=>e.n), (sn,user)=>{
     if(user&&reader.classList.contains("open")) closeReader();
     renderList();
@@ -984,14 +1008,15 @@ const ADMIN = (function(){
   function renderList(){
     const sn=stabs.get(), eps=TOON_EPS.filter(e=>e.s===sn);
     list.className="eps s"+sn;
-    if(!eps.length){ list.innerHTML=`<li class="ep-empty s${sn}">${SEASONS[sn].ko} 웹툰은 준비 중입니다.</li>`; return; }
+    if(!eps.length){ list.innerHTML=`<li class="ep-empty s${sn}">${EN()?SEASONS[sn].label+" · "+u("empty"):SEASONS[sn].ko+" 웹툰은 준비 중입니다."}</li>`; return; }
     list.innerHTML = eps.map(e=>{
       const n=e.n, open=tOpen(n), prev=!open&&tCan(n);
-      const tag = open?"보기 →" : prev?`<span class="pv">비공개 · 미리보기</span>` : "공개 예정";
-      return `<li class="ep s${e.s}"><button class="ep-btn has-thumb" data-n="${n}" ${open||prev?"":"disabled"}><img class="ep-thumb" src="img/thumb${pad(n)}.jpg" alt="" loading="lazy"><span class="ep-no">EP.${pad(n)}</span><span class="ep-t">${esc(e.t)}${TOON_SRC[n]?`<span class="ep-lang">KO · EN</span>`:""}<span class="ep-d">${esc(e.d)}</span></span><span class="ep-tag">${tag}</span></button></li>`;
+      const tag = open?u("read") : prev?`<span class="pv">${u("pv")}</span>` : u("soon");
+      const d=tDesc(n);
+      return `<li class="ep s${e.s}"><button class="ep-btn has-thumb" data-n="${n}" ${open||prev?"":"disabled"}${EN()?' lang="en"':''}><img class="ep-thumb" src="img/thumb${pad(n)}.jpg" alt="" loading="lazy"><span class="ep-no">EP.${pad(n)}</span><span class="ep-t">${esc(tTitle(n))}${d?`<span class="ep-d">${esc(d)}</span>`:""}</span><span class="ep-tag">${tag}</span></button></li>`;
     }).join("");
   }
-  renderList();
+  drawLang(); renderList();
   function fit(){
     try{
       const d=frame.contentDocument; if(!d||!d.body) return;
@@ -1020,27 +1045,26 @@ const ADMIN = (function(){
     cur=n; const e=TOON_EPS[n-1];
     list.hidden=true; reader.classList.add("open");
     reader.dataset.season=e.s;
-    now.innerHTML=`<small>EP.${pad(n)}</small>${esc(e.t)}${tOpen(n)?"":`<span class="pv">미리보기</span>`}`;
+    now.innerHTML=`<small>EP.${pad(n)}</small>${esc(tTitle(n))}${tOpen(n)?"":`<span class="pv">${u("pvs")}</span>`}`;
     frame.style.height="80vh";
-    const srcs=TOON_SRC[n], lsw=$("#toon-lang");
-    lsw.hidden=!srcs;
-    if(srcs){ lsw.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.l===tLang))); }
+    const srcs=TOON_SRC[n];
     frame.src = srcs ? srcs[tLang] : `ep/ep${pad(n)}.html`;
     ["#toon-prev","#toon-prev2"].forEach(s=>$(s).disabled=!prevOf(n));
     ["#toon-next","#toon-next2"].forEach(s=>$(s).disabled=!nextOf(n));
     document.querySelector("#webtoon").scrollIntoView({block:"start"});
   }
   window.openToon=show;
-  /* 언어 전환: 회차를 새로 열면 항상 한국어부터 */
-  let tLang="ko";
+  /* 언어 전환: 목록이 그 언어로 바뀌고, 보던 회차에 그 언어판이 있으면 그대로 이어서 보여 줌 */
   $("#toon-lang").addEventListener("click",ev=>{ const b=ev.target.closest("button[data-l]"); if(!b||b.dataset.l===tLang) return;
     tLang=b.dataset.l;
-    const y=window.scrollY; show(cur); window.scrollTo(0,y); });
+    drawLang(); renderList();
+    if(reader.classList.contains("open")){ if(tCan(cur)){ const y=window.scrollY; show(cur); window.scrollTo(0,y); } else closeReader(); } });
   list.addEventListener("click",ev=>{const b=ev.target.closest(".ep-btn"); if(b&&!b.disabled) show(+b.dataset.n)});
   ["#toon-prev","#toon-prev2"].forEach(s=>$(s).onclick=()=>{ const k=prevOf(cur); if(k) show(k); });
   ["#toon-next","#toon-next2"].forEach(s=>$(s).onclick=()=>{ const k=nextOf(cur); if(k) show(k); });
   $("#toon-list-btn").onclick=()=>{ closeReader(); list.scrollIntoView({block:"start"}); };
-  ownerHooks.push(()=>{ renderList(); ADMIN.mount("toon", $("#toon-admin"), TOON_EPS.map(e=>({n:e.n,t:e.t,s:e.s,ok:true})), "웹툰"); });
+  ownerHooks.push(()=>{ renderList(); ADMIN.mount("toon", $("#toon-admin"), TOON_EPS.map(e=>({n:e.n,t:e.t,s:e.s,ok:true})), "웹툰 · 한국어");
+    ADMIN.mount("toon_en", $("#toon-en-admin"), Object.keys(TOON_EN).map(k=>({n:+k,t:TOON_EN[k].t,s:TOON_EPS[k-1].s,ok:!!TOON_SRC[k]})), "웹툰 · English"); });
 })();
 
 /* ── 애니메이션 ── */
@@ -1124,4 +1148,3 @@ const ADMIN = (function(){
   }catch(e){}
 })();
 </script>
-</body></html>
