@@ -999,6 +999,7 @@ const ADMIN = (function(){
   const list=$("#toon-list"), reader=$("#toon-reader"), frame=$("#toon-frame"), now=$("#toon-now");
   let cur=0, ro=null;
   /* 목록 언어: 한국어 / English (고른 언어는 다음 방문에도 유지) */
+  /* 웹툰 언어: 사이트에 들어올 때는 항상 한국어로 시작(기억하지 않음). 목록에서 English를 고르면 회차도 영어판으로 열리고, 이전/다음 화도 그 언어로 이어진다 */
   let tLang="ko";
   const EN=()=>tLang==="en";
   const hasLang=n=>!!TOON_EPS[n-1]&&(!EN()||!!(TOON_SRC[n]&&TOON_EN[n]));
@@ -1055,7 +1056,6 @@ const ADMIN = (function(){
     const want=(TOON_EPS[n-1]||epOf(n)||{s:1}).s;
     if(stabs.get()!==want){ stabs.set(want); renderList(); }
     if(!tCan(n)){ closeReader(); document.querySelector("#webtoon").scrollIntoView({block:"start"}); return; }
-    if(n!==cur) tLang="ko";
     cur=n; const e=TOON_EPS[n-1];
     list.hidden=true; reader.classList.add("open");
     reader.dataset.season=e.s;
