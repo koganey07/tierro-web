@@ -128,7 +128,7 @@
     "tbs": {
       "name": "탈피의 경계",
       "artifact": "90f1c610-b491-4633-986f-dd1386249e08",
-      "synced_version": "1797787536-3f57",
+      "synced_version": "1798009972-2eed",
       "count": [
         "/go/tbs/",
         "탈피의 경계"
@@ -138,6 +138,7 @@
       "og_image": "/img/tbs-cover.jpg",
       "icon": "/img/twin-y.png",
       "own_media": {
+        "video/ep01.jpg": "a3eea06baf9ed181d068898e1ba6289f51a26ae573e5d122983af3fd0b2fc130",
         "video/ep01.mp4": "fc05a3bc5c93a53bb4308bb740a59a9a39986b1d782fddc6e2f9a6651277fbf8",
         "video/ep02.mp4": "d3cc265ae8aba45d2fe4725d158e16ba8d27ff8fdab6b6d57b05799d07c835a1",
         "video/ep03.mp4": "4d0a2d59e553566d0f83518af33720b0acb1408e3c92f835297b8012c1e392e7",
