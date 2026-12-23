@@ -529,14 +529,16 @@ const REL = {
           ["doctor","middleman","환자 수술"], ["middleman","doctor","환자 중개"],
           ["doctor","young","인공 뇌 수술"], ["young","doctor","수술 의뢰"] ]
 };
-/* 애니메이션: 예고편 {n, src, poster, len} · 회차 {ep, src, poster, len} */
+/* 애니메이션: 예고편 {n, src, poster, len} · 회차 {ep, part?, src, poster, len}. 한 회차를 여러 편(part)으로 나눌 수 있고, src를 배열로 주면 그 파일들을 이어서 재생 (공개 설정은 회차 단위) */
 const TRAILERS = [
   {n:1, src:"video/trailer01.mp4", poster:"video/trailer01.jpg", len:"0:55"},
   {n:2, src:"video/trailer02.mp4", poster:"video/trailer02.jpg", len:"0:50"},
   {n:3, src:"video/trailer03.mp4", poster:"video/trailer03.jpg", len:"0:51"}
 ];
 const FILMS = [
-  {ep:1, src:"video/ep01.mp4", poster:"video/ep01.jpg", len:"5:56"},
+  {ep:1, part:1, src:"video/ep01-1.mp4", poster:"video/ep01-1.jpg", len:"1:35"},
+  {ep:1, part:2, src:"video/ep01-2.mp4", poster:"video/ep01-2.jpg", len:"1:36"},
+  {ep:1, part:3, src:["video/ep01-3a.mp4","video/ep01-3b.mp4"], poster:"video/ep01-3.jpg", len:"2:45"},
   {ep:2, src:"video/ep02.mp4", poster:"video/ep02.jpg", len:"1:00"},
   {ep:3, src:"video/ep03.mp4", poster:"video/ep03.jpg", len:"1:12"},
   {ep:4, src:"video/ep04.mp4", poster:"video/ep04.jpg", len:"1:30"},
@@ -559,7 +561,7 @@ const tLabel=n=>`EP.${String(n).padStart(2,"0")}`;
 const PUB = {ko:{}, en:{}, toon:{}, toon_en:{}, film:{}};
 try{ const j=JSON.parse(document.getElementById("pub-state").textContent); ["ko","en","toon","toon_en","film"].forEach(k=>{ if(j[k]) PUB[k]=j[k]; }); }catch(e){}
 /* 애니메이션 공개 키: 예고편 t1·t2… / 회차 영상 e1·e2… (새 영상은 항상 비공개로 시작) */
-const FILM_ITEMS=()=>[...TRAILERS.map(t=>({k:"t"+t.n,label:"예고편 "+t.n})),...FILMS.map(f=>({k:"e"+f.ep,label:"Chapter "+f.ep}))];
+const FILM_ITEMS=()=>[...TRAILERS.map(t=>({k:"t"+t.n,label:"예고편 "+t.n})),...FILMS.filter((f,i,a)=>a.findIndex(g=>g.ep===f.ep)===i).map(f=>({k:"e"+f.ep,label:"Chapter "+f.ep}))];
 let OWNER=false;
 const ownerHooks=[];
 const pad=n=>String(n).padStart(2,"0");
@@ -989,40 +991,47 @@ const ADMIN=(function(){
   const can=k=>isOpen(k)||OWNER;
   const ITEMS=()=>[
     ...TRAILERS.map(t=>({k:"t"+t.n, no:`TRAILER ${pad(t.n)}`, title:`예고편 ${t.n}`, src:t.src, poster:t.poster, len:t.len, vert:false})),
-    ...FILMS.map(f=>({k:"e"+f.ep, no:`CHAPTER ${pad(f.ep)}`, title:chap(f.ep), src:f.src, poster:f.poster, len:f.len, vert:true}))];
+    ...FILMS.map(f=>({k:"e"+f.ep, id:"e"+f.ep+(f.part?"-"+f.part:""), no:`CHAPTER ${pad(f.ep)}${f.part?" · PART "+f.part:""}`, title:chap(f.ep)+(f.part?` · ${f.part}편`:""), src:f.src, poster:f.poster, len:f.len, vert:true}))].map(x=>({...x, id:x.id||x.k}));
   const playable=()=>ITEMS().filter(x=>can(x.k));
   let cur=null;
   const row=x=>{ const tag=isOpen(x.k)?"보기 ▶":(OWNER?`<span class="pv">비공개 · 미리보기</span>`:"공개 예정");
-    return `<li class="ep"><button class="ep-btn toon-ep film-ep" data-k="${x.k}" ${can(x.k)?"":"disabled"}><img class="toon-thumb" src="${esc(x.poster)}" alt="" loading="lazy"><span class="ep-t"><span class="toon-no">${x.no} · ${esc(x.len)}</span><b class="toon-title">${esc(x.title)}</b></span><span class="ep-tag">${tag}</span></button></li>`; };
+    return `<li class="ep"><button class="ep-btn toon-ep film-ep" data-k="${x.id}" ${can(x.k)?"":"disabled"}><img class="toon-thumb" src="${esc(x.poster)}" alt="" loading="lazy"><span class="ep-t"><span class="toon-no">${x.no} · ${esc(x.len)}</span><b class="toon-title">${esc(x.title)}</b></span><span class="ep-tag">${tag}</span></button></li>`; };
   function render(){
     const it=ITEMS();
     if(!it.length){ box.innerHTML=pendingBox("애니메이션 준비 중","회차별 영상이 완성되는 대로 이곳에 올라옵니다."); return; }
     const tr=it.filter(x=>!x.vert), ep=it.filter(x=>x.vert);
     box.innerHTML=`${tr.length?`<section class="film-group"><p class="label">Trailer</p><h3 class="film-h">예고편</h3><ul class="eps">${tr.map(row).join("")}</ul></section>`:""}${ep.length?`<section class="film-group" id="film-eps"><p class="label">Episodes</p><h3 class="film-h">에피소드</h3><ul class="eps">${ep.map(row).join("")}</ul></section>`:""}`;
   }
-  function stop(){ const v=stage.querySelector("video"); if(v){ v.pause(); v.removeAttribute("src"); v.load(); } stage.innerHTML=""; }
+  function stop(){ stage.querySelectorAll("video").forEach(v=>{ v.pause(); v.removeAttribute("src"); v.load(); }); stage.innerHTML=""; }
+  /* 여러 파일로 나뉜 편: 다음 파일을 미리 받아 두었다가 앞 파일이 끝나면 바로 이어서 재생 */
+  function mount(x){
+    const srcs=Array.isArray(x.src)?x.src:[x.src];
+    stage.innerHTML=srcs.map((s,j)=>`<video controls ${j?'preload="auto" hidden':'autoplay preload="metadata"'} playsinline poster="${j?"":esc(x.poster)}" src="${esc(s)}"></video>`).join("");
+    const vs=[...stage.querySelectorAll("video")];
+    vs.forEach((v,j)=>{ if(vs[j+1]) v.addEventListener("ended",()=>{ const n=vs[j+1]; v.hidden=true; n.hidden=false; n.volume=v.volume; n.muted=v.muted; n.currentTime=0; n.play().catch(()=>{}); }); });
+  }
   function close(){ stop(); player.hidden=true; box.hidden=false; cur=null; }
   function show(k){
-    const L=playable(), i=L.findIndex(x=>x.k===k);
+    const L=playable(), i=L.findIndex(x=>x.id===k);
     if(i<0){ close(); return; }
-    const x=L[i]; stop(); cur=k; box.hidden=true; player.hidden=false;
-    now.innerHTML=`<small>${x.no}</small>${esc(x.title)}${isOpen(k)?"":`<span class="pv">비공개 · 미리보기</span>`}`;
+    const x=L[i]; stop(); cur=x.id; box.hidden=true; player.hidden=false;
+    now.innerHTML=`<small>${x.no}</small>${esc(x.title)}${isOpen(x.k)?"":`<span class="pv">비공개 · 미리보기</span>`}`;
     stage.className="film-stage "+(x.vert?"vert":"wide");
-    stage.innerHTML=`<video controls autoplay playsinline preload="metadata" poster="${esc(x.poster)}" src="${esc(x.src)}"></video>`;
+    mount(x);
     ["#film-prev","#film-prev2"].forEach(s=>$(s).disabled=i===0);
     ["#film-next","#film-next2"].forEach(s=>$(s).disabled=i===L.length-1);
     player.scrollIntoView({block:"start"});
   }
-  const step=d=>{ const L=playable(), i=L.findIndex(x=>x.k===cur); if(L[i+d]) show(L[i+d].k); };
+  const step=d=>{ const L=playable(), i=L.findIndex(x=>x.id===cur); if(L[i+d]) show(L[i+d].id); };
   box.addEventListener("click",ev=>{ const b=ev.target.closest("button[data-k]"); if(b&&!b.disabled) show(b.dataset.k); });
   ["#film-prev","#film-prev2"].forEach(s=>$(s).onclick=()=>step(-1));
   ["#film-next","#film-next2"].forEach(s=>$(s).onclick=()=>step(1));
   ["#film-list-btn","#film-list-btn2"].forEach(s=>$(s).onclick=()=>{ close(); box.scrollIntoView({block:"start"}); });
   /* 다른 탭으로 가면 재생 멈춤 */
-  new MutationObserver(()=>{ if($("#animation").hidden){ const v=stage.querySelector("video"); if(v) v.pause(); } }).observe($("#animation"),{attributes:true,attributeFilter:["hidden"]});
+  new MutationObserver(()=>{ if($("#animation").hidden) stage.querySelectorAll("video").forEach(v=>v.pause()); }).observe($("#animation"),{attributes:true,attributeFilter:["hidden"]});
   render();
-  window.showFilm=n=>{ if(can("e"+n)) show("e"+n); else { close(); ($("#film-eps")||$("#animation")).scrollIntoView({block:"start"}); } };
-  ownerHooks.push(()=>{ render(); if(cur&&!can(cur)) close(); ADMIN.mount($("#film-admin"),"film"); });
+  window.showFilm=n=>{ const x=playable().find(y=>y.k==="e"+n); if(x) show(x.id); else { close(); ($("#film-eps")||$("#animation")).scrollIntoView({block:"start"}); } };
+  ownerHooks.push(()=>{ render(); if(cur&&!playable().some(y=>y.id===cur)) close(); ADMIN.mount($("#film-admin"),"film"); });
 })();
 
 /* ── 아마존 (영문판 단편 1권) ── */
