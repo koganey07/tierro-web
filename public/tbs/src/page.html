@@ -1,4 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><title>탈피의 경계</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>탈피의 경계</title>
 <meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -329,6 +330,15 @@ footer a:hover{color:var(--brass-hi)}
 @media (max-width:480px){.bk-title{display:none}.page{height:clamp(420px,66vh,640px);border-width:5px}}
 
 /* 애니메이션 */
+.film-player[hidden]{display:none}
+.film-player{scroll-margin-top:var(--nav-h,60px)}
+.film-player .toon-bar .now small{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;color:var(--brass);margin-right:8px}
+.film-stage{display:flex;justify-content:center;align-items:center;margin-top:16px;background:#000;border:6px double var(--brass-lo);border-radius:8px;overflow:hidden}
+.film-stage video{display:block;background:#000;max-width:100%}
+.film-stage.vert video{height:min(80vh,1280px);aspect-ratio:9/16;width:auto}
+.film-stage.wide video{width:100%;aspect-ratio:16/9;max-height:80vh}
+.film-foot{display:flex;justify-content:center;gap:10px;padding:24px 0 8px}
+.film-ep .toon-thumb{object-position:center 30%}
 .film-group+.film-group{margin-top:56px;padding-top:40px;border-top:3px double var(--brass-lo)}
 .film-h{margin:6px 0 22px;font-family:var(--f-display);font-weight:400;font-size:1.5rem}
 .films{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px}
@@ -446,6 +456,14 @@ footer .gear-ico{color:var(--brass-lo);font-size:1rem}
     <div class="panel-head"><h2>애니메이션</h2><p>예고편과 회차별 애니메이션. 새 회차가 나오는 대로 추가됩니다.</p></div>
     <div id="film-admin"></div>
     <div id="film-list"></div>
+    <div class="film-player" id="film-player" hidden>
+      <div class="toon-bar">
+        <div class="now" id="film-now"></div>
+        <div class="ctrls"><button class="btn" id="film-prev">이전</button><button class="btn" id="film-list-btn">목록</button><button class="btn" id="film-next">다음</button></div>
+      </div>
+      <div class="film-stage" id="film-stage"></div>
+      <div class="film-foot"><button class="btn" id="film-prev2">이전</button><button class="btn" id="film-list-btn2">목록</button><button class="btn" id="film-next2">다음</button></div>
+    </div>
   </section>
 
   <section class="panel" id="amazon" role="tabpanel" aria-labelledby="t-amazon" hidden>
@@ -964,33 +982,47 @@ const ADMIN=(function(){
   ownerHooks.push(()=>{ renderList(); ADMIN.mount($("#toon-admin"),"toon"); });
 })();
 
-/* ── 애니메이션 (공개/비공개: PUB.film) ── */
+/* ── 애니메이션 (공개/비공개: PUB.film) · 목록 → 누르면 큰 화면으로 재생 ── */
 (function(){
-  const box=$("#film-list");
+  const box=$("#film-list"), player=$("#film-player"), stage=$("#film-stage"), now=$("#film-now");
   const isOpen=k=>PUB.film[k]===true;
-  const vid=(src,poster)=>`<video controls preload="none" playsinline poster="${esc(poster)}" src="${esc(src)}"></video>`;
-  const screen=(k,src,poster)=> isOpen(k)||OWNER ? vid(src,poster)
-    : `<div class="film-soon" style="background-image:url('${esc(poster)}')"><span>공개 예정</span></div>`;
-  const pv=k=>isOpen(k)?"":(OWNER?`<span class="pv">비공개 · 미리보기</span>`:"");
+  const can=k=>isOpen(k)||OWNER;
+  const ITEMS=()=>[
+    ...TRAILERS.map(t=>({k:"t"+t.n, no:`TRAILER ${pad(t.n)}`, title:`예고편 ${t.n}`, src:t.src, poster:t.poster, len:t.len, vert:false})),
+    ...FILMS.map(f=>({k:"e"+f.ep, no:`CHAPTER ${pad(f.ep)}`, title:chap(f.ep), src:f.src, poster:f.poster, len:f.len, vert:true}))];
+  const playable=()=>ITEMS().filter(x=>can(x.k));
+  let cur=null;
+  const row=x=>{ const tag=isOpen(x.k)?"보기 ▶":(OWNER?`<span class="pv">비공개 · 미리보기</span>`:"공개 예정");
+    return `<li class="ep"><button class="ep-btn toon-ep film-ep" data-k="${x.k}" ${can(x.k)?"":"disabled"}><img class="toon-thumb" src="${esc(x.poster)}" alt="" loading="lazy"><span class="ep-t"><span class="toon-no">${x.no} · ${esc(x.len)}</span><b class="toon-title">${esc(x.title)}</b></span><span class="ep-tag">${tag}</span></button></li>`; };
   function render(){
-    const tr=TRAILERS.map(t=>{ const k="t"+t.n;
-      return `<article class="film${isOpen(k)||OWNER?"":" locked"}"><div class="film-screen">${screen(k,t.src,t.poster)}</div><h3><small>TRAILER ${pad(t.n)}</small>예고편 ${t.n}${pv(k)}<span class="len">${t.len}</span></h3></article>`; }).join("");
-    const ep=FILMS.map(f=>{ const k="e"+f.ep;
-      return `<article class="film${isOpen(k)||OWNER?"":" locked"}" id="film-ep${pad(f.ep)}"><div class="film-screen vert">${screen(k,f.src,f.poster)}</div><h3>${chap(f.ep)}${pv(k)}<span class="len">${f.len}</span></h3></article>`; }).join("");
-    box.innerHTML = (TRAILERS.length||FILMS.length)
-      ? `${TRAILERS.length?`<section class="film-group"><p class="label">Trailer</p><h3 class="film-h">예고편</h3><div class="films">${tr}</div></section>`:""}
-         ${FILMS.length?`<section class="film-group" id="film-eps"><p class="label">Episodes</p><h3 class="film-h">에피소드</h3><div class="films vert">${ep}</div></section>`:""}`
-      : pendingBox("애니메이션 준비 중","회차별 영상이 완성되는 대로 이곳에 올라옵니다.");
-    const vids=[...box.querySelectorAll("video")];
-    vids.forEach(v=>v.addEventListener("play",()=>vids.forEach(o=>{ if(o!==v) o.pause() })));
+    const it=ITEMS();
+    if(!it.length){ box.innerHTML=pendingBox("애니메이션 준비 중","회차별 영상이 완성되는 대로 이곳에 올라옵니다."); return; }
+    const tr=it.filter(x=>!x.vert), ep=it.filter(x=>x.vert);
+    box.innerHTML=`${tr.length?`<section class="film-group"><p class="label">Trailer</p><h3 class="film-h">예고편</h3><ul class="eps">${tr.map(row).join("")}</ul></section>`:""}${ep.length?`<section class="film-group" id="film-eps"><p class="label">Episodes</p><h3 class="film-h">에피소드</h3><ul class="eps">${ep.map(row).join("")}</ul></section>`:""}`;
   }
+  function stop(){ const v=stage.querySelector("video"); if(v){ v.pause(); v.removeAttribute("src"); v.load(); } stage.innerHTML=""; }
+  function close(){ stop(); player.hidden=true; box.hidden=false; cur=null; }
+  function show(k){
+    const L=playable(), i=L.findIndex(x=>x.k===k);
+    if(i<0){ close(); return; }
+    const x=L[i]; stop(); cur=k; box.hidden=true; player.hidden=false;
+    now.innerHTML=`<small>${x.no}</small>${esc(x.title)}${isOpen(k)?"":`<span class="pv">비공개 · 미리보기</span>`}`;
+    stage.className="film-stage "+(x.vert?"vert":"wide");
+    stage.innerHTML=`<video controls autoplay playsinline preload="metadata" poster="${esc(x.poster)}" src="${esc(x.src)}"></video>`;
+    ["#film-prev","#film-prev2"].forEach(s=>$(s).disabled=i===0);
+    ["#film-next","#film-next2"].forEach(s=>$(s).disabled=i===L.length-1);
+    player.scrollIntoView({block:"start"});
+  }
+  const step=d=>{ const L=playable(), i=L.findIndex(x=>x.k===cur); if(L[i+d]) show(L[i+d].k); };
+  box.addEventListener("click",ev=>{ const b=ev.target.closest("button[data-k]"); if(b&&!b.disabled) show(b.dataset.k); });
+  ["#film-prev","#film-prev2"].forEach(s=>$(s).onclick=()=>step(-1));
+  ["#film-next","#film-next2"].forEach(s=>$(s).onclick=()=>step(1));
+  ["#film-list-btn","#film-list-btn2"].forEach(s=>$(s).onclick=()=>{ close(); box.scrollIntoView({block:"start"}); });
+  /* 다른 탭으로 가면 재생 멈춤 */
+  new MutationObserver(()=>{ if($("#animation").hidden){ const v=stage.querySelector("video"); if(v) v.pause(); } }).observe($("#animation"),{attributes:true,attributeFilter:["hidden"]});
   render();
-  window.showFilm=n=>{
-    const f=document.getElementById("film-ep"+pad(n));
-    if(f&&(isOpen("e"+n)||OWNER)){ f.scrollIntoView({block:"center"}); f.classList.add("flash"); setTimeout(()=>f.classList.remove("flash"),1600); }
-    else { const g=$("#film-eps")||$("#animation"); g.scrollIntoView({block:"start"}); }
-  };
-  ownerHooks.push(()=>{ render(); ADMIN.mount($("#film-admin"),"film"); });
+  window.showFilm=n=>{ if(can("e"+n)) show("e"+n); else { close(); ($("#film-eps")||$("#animation")).scrollIntoView({block:"start"}); } };
+  ownerHooks.push(()=>{ render(); if(cur&&!can(cur)) close(); ADMIN.mount($("#film-admin"),"film"); });
 })();
 
 /* ── 아마존 (영문판 단편 1권) ── */
@@ -1008,4 +1040,5 @@ const ADMIN=(function(){
     if(u&&await u.isOwner()){ OWNER=true; ownerHooks.forEach(f=>{ try{ f() }catch(e){} }); }
   }catch(e){}
 })();
-</script></body></html>
+</script>
+</body></html>
