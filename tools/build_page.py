@@ -115,10 +115,18 @@ def main():
     if meta.get('description'):
         extra.append(f'<meta name="description" content="{esc(meta["description"])}">')
         extra.append(f'<meta property="og:description" content="{esc(meta["description"])}">')
+    origin = cfg.get('origin', '').rstrip('/')
+    absu = lambda u: origin + u if u.startswith('/') else u   # 미리보기 이미지는 절대 주소여야 카톡·페북·링크드인이 읽음
+    extra.append('<meta property="og:type" content="website">')
+    extra.append(f'<meta property="og:site_name" content="티에로 스튜디오 · TIERRO STUDIO">')
+    extra.append(f'<meta property="og:url" content="{esc(origin + "/" + (a.page + "/" if a.page else ""))}">')
+    extra.append(f'<link rel="canonical" href="{esc(origin + "/" + (a.page + "/" if a.page else ""))}">')
     if meta.get('og_title'):
         extra.append(f'<meta property="og:title" content="{esc(meta["og_title"])}">')
     if meta.get('og_image'):
-        extra.append(f'<meta property="og:image" content="{esc(meta["og_image"])}">')
+        extra.append(f'<meta property="og:image" content="{esc(absu(meta["og_image"]))}">')
+        extra.append('<meta name="twitter:card" content="summary_large_image">')
+    extra.append('<link rel="alternate" type="application/json" title="works" href="/works.json">')
     if meta.get('icon'):
         extra.append(f'<link rel="icon" href="{esc(meta["icon"])}">')
 

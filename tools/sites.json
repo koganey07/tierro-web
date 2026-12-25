@@ -1,4 +1,5 @@
 {
+  "origin": "https://tierro-web.koganey07.workers.dev",
   "pages": {
     "": {
       "artifact": "8b1c174c-9828-4caf-9c20-b9a28fdf4a26",
@@ -18,6 +19,7 @@
       ]
     },
     "star": {
+      "work_id": "zodiac-twelve",
       "name": "황도 12궁 이러쿵저러쿵",
       "artifact": "7b03682e-f754-4e3d-8ac2-3011cd94c24c",
       "synced_version": "1797391297-3130",
@@ -31,6 +33,7 @@
       "icon": "/img/twin-y.png"
     },
     "mom": {
+      "work_id": "moms-strange-friends",
       "name": "엄마의 기이한 친구들",
       "artifact": "f0894ec3-7cd0-4298-ad8d-bde8fc05d236",
       "synced_version": "1796302371-f323",
@@ -44,6 +47,7 @@
       "icon": "/img/twin-y.png"
     },
     "dh": {
+      "work_id": "dream-harvesters",
       "name": "꿈 수확자들",
       "artifact": "73d29b17-44bb-4bd5-9878-0ed1a5097776",
       "synced_version": "1791802348-5705",
@@ -57,6 +61,7 @@
       "icon": "/img/twin-y.png"
     },
     "hell": {
+      "work_id": "hellmap-hell",
       "name": "저승 세계, 헬맵지옥",
       "artifact": "1ab30f1b-5aaf-4736-ae23-7c6a9a67c8af",
       "synced_version": "1792379651-ad57",
@@ -73,6 +78,7 @@
       }
     },
     "sipo": {
+      "work_id": "trip-to-shippo",
       "name": "시포의 여행",
       "artifact": "33c7adac-502f-4abd-b2c6-3ef37a84ebb6",
       "synced_version": "1792382802-5b6f",
@@ -89,6 +95,7 @@
       }
     },
     "omel": {
+      "work_id": "omelrn-gets-rich",
       "name": "0멜른의 부자 되기",
       "artifact": "c1de979c-0af7-416a-945f-291df221bcfa",
       "synced_version": "1792392951-2339",
@@ -106,6 +113,7 @@
       }
     },
     "bc": {
+      "work_id": "bongi-and-chani",
       "name": "봉이&찬이",
       "artifact": "10039894-ff9c-4a73-9191-c0781d7f13be",
       "synced_version": "1794985030-37e6",
@@ -126,6 +134,7 @@
       }
     },
     "tbs": {
+      "work_id": "boundary-of-shedding",
       "name": "탈피의 경계",
       "artifact": "90f1c610-b491-4633-986f-dd1386249e08",
       "synced_version": "1798014523-a76e",
@@ -151,6 +160,7 @@
       }
     },
     "uv": {
+      "work_id": "uncanny-valley",
       "name": "불쾌한 골짜기",
       "artifact": "94f88012-663d-40e0-b7e1-2fc878fc4837",
       "synced_version": "1797857973-ca90",

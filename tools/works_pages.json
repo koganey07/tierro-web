@@ -1,0 +1,6 @@
+{
+  "_help": "works.json 항목 중 사이트에 따로 페이지가 없는 작품(단편 등)의 공유 페이지 정보. tools/works.py build 가 public/<folder>/index.html 을 만든다. IP 작품은 sites.json 의 work_id 로 연결.",
+  "zipper-kid":   {"folder": "shorts/zipper-kid",   "en": "ZIPPER KID",              "video": "/video/zipper_kid.mp4",    "poster": "/img/zipper-poster.jpg",   "w": 948,  "h": 598, "dur": "3:52"},
+  "milktea-lover":{"folder": "shorts/milktea-lover","en": "MILKTEA LOVER",           "video": "/video/milktea_lover.mp4", "poster": "/img/milktea-poster.jpg",  "w": 1280, "h": 720, "dur": "0:04"},
+  "soulmate-mv":  {"folder": "shorts/soulmate-mv",  "en": "SOULMATE · MUSIC VIDEO",  "video": "/video/soulmate_mv.mp4",   "poster": "/img/soulmate-poster.jpg", "w": 848,  "h": 480, "dur": "2:06"}
+}

@@ -1,0 +1,132 @@
+{
+  "site": "https://tierro-web.koganey07.workers.dev",
+  "updatedAt": "2026-12-23T18:57:25+09:00",
+  "works": [
+    {
+      "id": "uncanny-valley",
+      "title": "불쾌한 골짜기",
+      "summary": "인간의 목소리가 자산으로 거래되는 세상. 목소리를 팔아 생계를 꾸리려던 소년은 사고에 휘말리고 범인을 추적한다. 그러나 사고 뒤에는 거대한 내막이 숨겨져 있었다.",
+      "type": "image",
+      "createdAt": "2026-12-20T23:04:17+09:00",
+      "updatedAt": "2026-12-21T22:02:52+09:00",
+      "url": "https://tierro-web.koganey07.workers.dev/uv/",
+      "image": "https://tierro-web.koganey07.workers.dev/img/uv-concept.jpg",
+      "announce": true,
+      "note": "웹툰 EP03 공개"
+    },
+    {
+      "id": "boundary-of-shedding",
+      "title": "탈피의 경계",
+      "summary": "인간이 되길 원하는 기계 인간과 기계 인간이 되길 원하는 인간이 공존하는 세계. 신체 요소 거래가 합법인 사회에서 이식 일을 하는 한 외과 의사는 누구도 접근하지 않았던 '뇌'를 접하게 되면서 삶이 바뀐다.",
+      "type": "video",
+      "createdAt": "2026-12-16T15:56:00+09:00",
+      "updatedAt": "2026-12-23T17:28:58+09:00",
+      "url": "https://tierro-web.koganey07.workers.dev/tbs/",
+      "image": "https://tierro-web.koganey07.workers.dev/img/tbs-cover.jpg",
+      "announce": true,
+      "note": "애니메이션 EP01 새 영상(1~3편) 공개"
+    },
+    {
+      "id": "moms-strange-friends",
+      "title": "엄마의 기이한 친구들",
+      "summary": "마음의 상처를 입은 엄마를 요양시키려고 산 집은 요물들의 아지트였다. '나'는 요물들을 내쫓는 대신 동거 계약을 맺는다. 조건은 하나, 엄마가 하고 싶은 것을 할 수 있게 돕고 지켜 줄 것.",
+      "type": "text",
+      "createdAt": "2026-12-16T15:32:40+09:00",
+      "updatedAt": "2026-12-16T15:56:00+09:00",
+      "url": "https://tierro-web.koganey07.workers.dev/mom/",
+      "image": "https://tierro-web.koganey07.workers.dev/img/mom-cover.jpg"
+    },
+    {
+      "id": "bongi-and-chani",
+      "title": "봉이&찬이",
+      "summary": "깃발을 꽂아야만 직성이 풀리는 깃발 광인 봉이와, 무표정한 한마디로 브레이크를 거는 조련사 찬이. 세상의 모든 장소를 접수하려는 둘의 기상천외한 도전기.",
+      "type": "video",
+      "createdAt": "2026-12-16T15:46:17+09:00",
+      "updatedAt": "2026-12-16T15:56:00+09:00",
+      "url": "https://tierro-web.koganey07.workers.dev/bc/",
+      "image": "https://tierro-web.koganey07.workers.dev/img/bc-cover.jpg"
+    },
+    {
+      "id": "dream-harvesters",
+      "title": "꿈 수확자들",
+      "summary": "인간의 꿈이 사라져 멸망 위기에 처한 드론 메이지 세계. 인간과 자신들을 구하기 위해 위험천만한 고대 마법을 찾아 나선 드론 메이지들의 여정.",
+      "type": "image",
+      "createdAt": "2026-12-16T15:33:45+09:00",
+      "updatedAt": "2026-12-16T15:33:45+09:00",
+      "url": "https://tierro-web.koganey07.workers.dev/dh/",
+      "image": "https://tierro-web.koganey07.workers.dev/img/dh-cover.jpg"
+    },
+    {
+      "id": "trip-to-shippo",
+      "title": "시포의 여행",
+      "summary": "어린 왕자가 흥얼거리던 노래에 상자 속 어린 양 시포가 깨어난다. 상상력을 잃어 노래의 빛이 꺼진 우주에서 시포는 노래와 상상력으로 행성 주인들의 문제를 풀어 가고, 고요해진 우주에 다시 음악이 흐르기 시작한다.",
+      "type": "video",
+      "createdAt": "2026-12-16T15:46:17+09:00",
+      "updatedAt": "2026-12-16T15:56:00+09:00",
+      "url": "https://tierro-web.koganey07.workers.dev/sipo/",
+      "image": "https://tierro-web.koganey07.workers.dev/img/sipo-cover.jpg"
+    },
+    {
+      "id": "omelrn-gets-rich",
+      "title": "0멜른의 부자 되기",
+      "summary": "언제나 머리로만 부자가 될 궁리를 하던 가난한 방랑 음악가 0멜른. “0을 모으면 부자가 될 수 있다”는 믿음으로 마법 피리를 불며 0을 모으는 여행을 떠난다. 그러나 0은 어떤 숫자와도 붙지 않으면 아무 가치가 없었다.",
+      "type": "video",
+      "createdAt": "2026-12-16T15:46:17+09:00",
+      "updatedAt": "2026-12-16T15:56:00+09:00",
+      "url": "https://tierro-web.koganey07.workers.dev/omel/",
+      "image": "https://tierro-web.koganey07.workers.dev/img/omel-cover2.jpg"
+    },
+    {
+      "id": "hellmap-hell",
+      "title": "저승 세계, 헬맵지옥",
+      "summary": "이승의 죄를 심판하는 지옥이 있다면, 형벌 도구를 개발하는 지옥도 있다. 헬맵지옥 계신랄부 연구원들은 죄인을 혼쭐낼 극강의 매운맛을 만들지만, 너무 맛있게 만드는 탓에 오늘도 연구와 실험으로 바쁘다.",
+      "type": "video",
+      "createdAt": "2026-12-16T15:46:17+09:00",
+      "updatedAt": "2026-12-16T15:56:00+09:00",
+      "url": "https://tierro-web.koganey07.workers.dev/hell/",
+      "image": "https://tierro-web.koganey07.workers.dev/img/hm-cover.jpg"
+    },
+    {
+      "id": "zodiac-twelve",
+      "title": "황도 12궁 이러쿵저러쿵",
+      "summary": "황도를 따라 사는 열두 별자리. 수호신과 수호성을 등에 업고도, 오늘도 서로 디스는 기본.",
+      "type": "text",
+      "createdAt": "2026-12-16T14:22:40+09:00",
+      "updatedAt": "2026-12-16T15:56:00+09:00",
+      "url": "https://tierro-web.koganey07.workers.dev/star/",
+      "image": "https://tierro-web.koganey07.workers.dev/img/star-cover.jpg"
+    },
+    {
+      "id": "zipper-kid",
+      "title": "지퍼 아이",
+      "summary": "눈도, 코도, 입도 모두 지퍼로 된 아이의 이야기를 연필 드로잉으로 그린 단편 애니메이션.",
+      "type": "video",
+      "createdAt": "2026-12-16T13:08:58+09:00",
+      "updatedAt": "2026-12-16T13:08:58+09:00",
+      "url": "https://tierro-web.koganey07.workers.dev/shorts/zipper-kid/",
+      "image": "https://tierro-web.koganey07.workers.dev/img/zipper-poster.jpg"
+    },
+    {
+      "id": "milktea-lover",
+      "title": "밀크티 러버",
+      "summary": "밀크티를 너무 좋아하는 아이가 부엌 가득 밀크티를 만들어 내는 짧은 애니메이션.",
+      "type": "video",
+      "createdAt": "2026-12-16T13:08:58+09:00",
+      "updatedAt": "2026-12-16T13:08:58+09:00",
+      "url": "https://tierro-web.koganey07.workers.dev/shorts/milktea-lover/",
+      "image": "https://tierro-web.koganey07.workers.dev/img/milktea-poster.jpg"
+    },
+    {
+      "id": "soulmate-mv",
+      "title": "소울메이트 MV",
+      "summary": "닮은 듯 닮지 않은 두 피에로, 와이와 비의 우정을 담은 뮤직비디오.",
+      "type": "video",
+      "createdAt": "2026-12-23T18:57:25+09:00",
+      "updatedAt": "2026-12-23T18:57:25+09:00",
+      "url": "https://tierro-web.koganey07.workers.dev/shorts/soulmate-mv/",
+      "image": "https://tierro-web.koganey07.workers.dev/img/soulmate-poster.jpg",
+      "announce": true,
+      "note": "새 단편 공개"
+    }
+  ]
+}
