@@ -390,13 +390,14 @@ footer a:hover{color:var(--ink)}
 
   <section class="panel" id="animation" role="tabpanel" aria-labelledby="t-animation" hidden>
     <div class="panel-head"><h2>애니메이션</h2><p>퀘스트 구조로 펼쳐지는 스토리 에피소드 애니메이션. 새 회차가 나오는 대로 추가됩니다.</p></div>
+    <div id="film-admin"></div>
     <div class="films" id="film-list"></div>
   </section>
 </main>
 
 <footer class="wrap"><span>© <span class="zero">0</span>멜른의 부자 되기 · Tierro Kim</span><a href="/">TIERRO STUDIO ↗</a></footer>
 
-<script id="pub-state" type="application/json">{"novel": {"1": false}}</script>
+<script id="pub-state" type="application/json">{"novel": {"1": false}, "film": {"sb": true, "theme": true}}</script>
 <script>
 /* ───────── 데이터: 회차·캐릭터·영상은 여기만 고치면 됩니다 ───────── */
 const SITE = {"key": "omelrn"};
@@ -464,6 +465,9 @@ const lsSet = (k,v) => { try{ localStorage.setItem(LS(k),v) }catch(e){} };
 /* 공개 상태 (공개 관리 패널에서 저장) */
 const PUB = {};
 try{ const j=JSON.parse(document.getElementById("pub-state").textContent); Object.assign(PUB, j.novel||{}); }catch(e){}
+const PUBF = {};   /* 애니메이션 공개 상태: 키 = 영상 파일 이름(예: mv) */
+try{ const j=JSON.parse(document.getElementById("pub-state").textContent); Object.assign(PUBF, j.film||{}); }catch(e){}
+const fkey = f => String(f.src||"").replace(/^.*\//,"").replace(/\.[a-z0-9]+$/i,"");
 let OWNER = false;
 const ownerHooks = [];
 let RETURN = null;
@@ -552,12 +556,13 @@ tabs.forEach(t=>t.addEventListener("click",()=>openTab(t.dataset.tab,true)));
 
 /* ── 공개 관리 (운영자 전용) ── */
 const ADMIN=(function(){
-  const DRAFT={...PUB}; let kit=null;
-  const changed=()=>NOVEL_EPS.some(e=>(DRAFT[e.n]===true)!==(PUB[e.n]===true));
-  const refresh=()=>{ if(!kit) return; const c=changed(); kit.save.disabled=!c; kit.msg.textContent=c?"저장하면 모든 방문자에게 바로 반영돼요.":""; };
-  async function save(){
-    kit.save.disabled=true; kit.msg.textContent="저장 중…";
-    const state={novel:{}}; NOVEL_EPS.forEach(e=>state.novel[e.n]=DRAFT[e.n]===true);
+  const DRAFT={...PUB}, DRAFTF={...PUBF}; const kits=[];
+  const changed=()=>NOVEL_EPS.some(e=>(DRAFT[e.n]===true)!==(PUB[e.n]===true))||FILMS.some(f=>(DRAFTF[fkey(f)]===true)!==(PUBF[fkey(f)]===true));
+  const say=t=>kits.forEach(k=>k.msg.textContent=t);
+  const refresh=()=>{ const c=changed(); kits.forEach(k=>{ k.save.disabled=!c; k.msg.textContent=c?"저장하면 모든 방문자에게 바로 반영돼요.":""; }); };
+  async function save(tab){
+    kits.forEach(k=>k.save.disabled=true); say("저장 중…");
+    const state={novel:{},film:{}}; NOVEL_EPS.forEach(e=>state.novel[e.n]=DRAFT[e.n]===true); FILMS.forEach(f=>state.film[fkey(f)]=DRAFTF[fkey(f)]===true);
     try{
       const art=await claude.use("artifact"); if(!art) throw {code:"not_granted"};
       const src=await (await fetch("src/page.html",{cache:"no-store"})).text();
@@ -565,14 +570,14 @@ const ADMIN=(function(){
       if(!re.test(src)) throw {code:"invalid_content"};
       const body=src.replace(re,`<script id="pub-state" type="application/json">${JSON.stringify(state)}<\/script>`);
       const html='<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>'+body+'</body></html>';
-      kit.msg.textContent="저장했어요. 페이지를 새로 불러옵니다…";
-      lsSet("return",JSON.stringify({tab:"novel",at:Date.now()}));
+      say("저장했어요. 페이지를 새로 불러옵니다…");
+      lsSet("return",JSON.stringify({tab:tab||"novel",at:Date.now()}));
       await art.publish(html);
     }catch(e){
       const c=e&&e.code;
-      kit.msg.textContent = c==="conflict" ? "다른 곳에서 먼저 수정되어 최신 내용으로 다시 불러옵니다."
+      say(c==="conflict" ? "다른 곳에서 먼저 수정되어 최신 내용으로 다시 불러옵니다."
         : (c==="not_writer"||c==="not_granted"||c==="capability_disabled"||c==="consent_required") ? "이 화면에서는 저장할 수 없어요. Claude 채팅에서 공개할 회차를 알려 주세요."
-        : c==="rate_limited" ? "잠시 후 다시 저장해 주세요." : "저장하지 못했어요. 잠시 후 다시 시도해 주세요.";
+        : c==="rate_limited" ? "잠시 후 다시 저장해 주세요." : "저장하지 못했어요. 잠시 후 다시 시도해 주세요.");
       if(c!=="conflict") refresh();
     }
   }
@@ -581,16 +586,30 @@ const ADMIN=(function(){
       <div class="pub-head"><b>공개 관리 · 에피소드(글)</b><span>운영자에게만 보이는 영역이에요. 비공개 회차도 목록에서 눌러 미리 볼 수 있어요.</span></div>
       ${NOVEL_EPS.length?`<ul class="pub-list"></ul>`:`<p class="pub-empty">아직 등록된 회차가 없어요. 회차 txt를 채팅으로 보내 주시면 비공개로 추가됩니다.</p>`}
       <div class="pub-foot"><span class="pub-msg" role="status"></span><button class="btn pub-save" id="pub-save" disabled>공개 설정 저장</button></div></section>`;
-    kit={msg:slot.querySelector(".pub-msg"),save:slot.querySelector(".pub-save")};
+    const kit={msg:slot.querySelector(".pub-msg"),save:slot.querySelector(".pub-save")}; kits.push(kit);
     const list=slot.querySelector(".pub-list");
     if(list){
       list.innerHTML=NOVEL_EPS.map(e=>{const on=DRAFT[e.n]===true;
         return `<li><label class="pub-row"><span class="ep-no">${e.label?esc(e.label):`EP.${pad(e.n)}`}</span><span class="pub-t">${esc(e.t)}</span><input type="checkbox" id="pub-novel-${e.n}" data-n="${e.n}" ${on?"checked":""}><span class="sw-ui" aria-hidden="true"></span><span class="pub-st">${on?"공개":"비공개"}</span></label></li>`}).join("");
       list.addEventListener("change",ev=>{ const c=ev.target.closest("input[data-n]"); if(!c) return; DRAFT[c.dataset.n]=c.checked; c.parentElement.querySelector(".pub-st").textContent=c.checked?"공개":"비공개"; refresh(); });
     }
-    kit.save.addEventListener("click",save); refresh();
+    kit.save.addEventListener("click",()=>save("novel")); refresh();
   }
-  return {mount};
+  function mountFilm(slot){
+    slot.innerHTML=`<section class="pub-admin" aria-label="애니메이션 공개 관리">
+      <div class="pub-head"><b>공개 관리 · 애니메이션</b><span>운영자에게만 보이는 영역이에요. 비공개 영상도 아래에서 미리 볼 수 있어요.</span></div>
+      ${FILMS.length?`<ul class="pub-list"></ul>`:`<p class="pub-empty">아직 등록된 영상이 없어요. 영상을 채팅으로 보내 주시면 비공개로 추가됩니다.</p>`}
+      <div class="pub-foot"><span class="pub-msg" role="status"></span><button class="btn pub-save" disabled>공개 설정 저장</button></div></section>`;
+    const kit={msg:slot.querySelector(".pub-msg"),save:slot.querySelector(".pub-save")}; kits.push(kit);
+    const list=slot.querySelector(".pub-list");
+    if(list){
+      list.innerHTML=FILMS.map(f=>{const k=fkey(f), on=DRAFTF[k]===true;
+        return `<li><label class="pub-row"><span class="ep-no">${f.ep?`EP.${pad(f.ep)}`:esc(f.tag||"")}</span><span class="pub-t">${esc(f.t||"")}</span><input type="checkbox" id="pub-film-${esc(k)}" data-k="${esc(k)}" ${on?"checked":""}><span class="sw-ui" aria-hidden="true"></span><span class="pub-st">${on?"공개":"비공개"}</span></label></li>`}).join("");
+      list.addEventListener("change",ev=>{ const c=ev.target.closest("input[data-k]"); if(!c) return; DRAFTF[c.dataset.k]=c.checked; c.parentElement.querySelector(".pub-st").textContent=c.checked?"공개":"비공개"; refresh(); });
+    }
+    kit.save.addEventListener("click",()=>save("animation")); refresh();
+  }
+  return {mount, mountFilm};
 })();
 
 /* ── 에피소드(글): e-book 리더 ── */
@@ -742,13 +761,19 @@ const ADMIN=(function(){
   let rt; window.addEventListener("resize",()=>{ clearTimeout(rt); rt=setTimeout(()=>{ if(!reader.hidden) relayout(); },200); });
 })();
 
-/* ── 애니메이션 ── */
+/* ── 애니메이션 (공개/비공개: pub-state의 film) ── */
 (function(){
   const box=$("#film-list");
-  if(!FILMS.length){ box.innerHTML=`<p class="ep-empty"><b>애니메이션을 준비하고 있어요</b>회차 영상이 완성되는 대로 이곳에 올라옵니다.</p>`; return; }
-  box.innerHTML=FILMS.map(f=>{const e=epOf(f.ep)||{t:f.t||""};
-    return `<article class="film" id="${f.ep?`film-ep${pad(f.ep)}`:`film-${esc(f.tag||"x").toLowerCase()}`}"><div class="film-screen"${f.ar?` style="aspect-ratio:${f.ar}"`:""}><video controls preload="metadata" playsinline poster="${esc(f.poster)}" src="${esc(f.src)}"></video></div><h3><small>${f.ep?`EP.${pad(f.ep)}`:esc(f.tag||"")}</small>${esc(f.t||e.t)}${f.len?`<span class="len">${f.len}</span>`:""}</h3></article>`}).join("");
-  const vids=[...box.querySelectorAll("video")]; vids.forEach(v=>v.addEventListener("play",()=>vids.forEach(o=>{ if(o!==v) o.pause() })));
+  const isOpen=f=>PUBF[fkey(f)]===true;
+  function render(){
+    const vis=FILMS.filter(f=>isOpen(f)||OWNER);
+    if(!vis.length){ box.innerHTML=`<p class="ep-empty"><b>애니메이션을 준비하고 있어요</b>회차 영상이 완성되는 대로 이곳에 올라옵니다.</p>`; return; }
+    box.innerHTML=vis.map(f=>{const e=epOf(f.ep)||{t:f.t||""};
+      return `<article class="film" id="${f.ep?`film-ep${pad(f.ep)}`:`film-${esc(f.tag||"x").toLowerCase()}`}"><div class="film-screen"${f.ar?` style="aspect-ratio:${f.ar}"`:""}><video controls preload="metadata" playsinline poster="${esc(f.poster)}" src="${esc(f.src)}"></video></div><h3><small>${f.ep?`EP.${pad(f.ep)}`:esc(f.tag||"")}</small>${esc(f.t||e.t)}${f.len?`<span class="len">${f.len}</span>`:""}${isOpen(f)?"":` <span class="pv">비공개 · 미리보기</span>`}</h3></article>`}).join("");
+    const vids=[...box.querySelectorAll("video")]; vids.forEach(v=>v.addEventListener("play",()=>vids.forEach(o=>{ if(o!==v) o.pause() })));
+  }
+  render();
+  ownerHooks.push(()=>{ render(); ADMIN.mountFilm($("#film-admin")); });
 })();
 
 /* ── 운영자 확인 ── */
