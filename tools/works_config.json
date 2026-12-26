@@ -1,0 +1,64 @@
+{
+  "_help": "works.json 을 만드는 설정. tools/works.py build 가 각 IP 페이지를 열어(방문자 화면 기준) 공개된 조각만 모아 works.json 을 만든다. ips = IP별 소개 정보와 조각을 찾을 탭. shorts = 따로 페이지를 만드는 단편. 조각 id 는 <IP id>-<섹션 id>-<번호> 로 자동으로 정해지고 바뀌지 않는다.",
+  "ips": [
+    {"id": "uncanny-valley", "page": "uv", "title": "불쾌한 골짜기", "image": "/img/uv-concept.jpg",
+     "summary": "인간의 목소리가 자산으로 거래되는 세상. 목소리를 팔아 생계를 꾸리려던 소년은 사고에 휘말리고 범인을 추적한다. 그러나 사고 뒤에는 거대한 내막이 숨겨져 있었다.",
+     "sections": [
+       {"tab": "novel", "id": "episode", "label": "에피소드", "type": "text", "media": ["novel/ep{n2}.json"]},
+       {"tab": "webtoon", "id": "webtoon", "label": "웹툰", "type": "image", "media": ["ep/v2/{n2}/ko.html", "ep/v2/{n2}/ko/page.html", "ep/ep{n2}.html"]},
+       {"tab": "animation", "id": "animation", "label": "애니메이션", "type": "video"}
+     ]},
+    {"id": "boundary-of-shedding", "page": "tbs", "title": "탈피의 경계", "image": "/img/tbs-cover.jpg",
+     "summary": "인간이 되길 원하는 기계 인간과 기계 인간이 되길 원하는 인간이 공존하는 세계. 신체 요소 거래가 합법인 사회에서 이식 일을 하는 한 외과 의사는 누구도 접근하지 않았던 '뇌'를 접하게 되면서 삶이 바뀐다.",
+     "sections": [
+       {"tab": "novel", "id": "episode", "label": "에피소드", "type": "text", "media": ["novel/ko/ep{n2}.json"]},
+       {"tab": "webtoon", "id": "webtoon", "label": "웹툰", "type": "image", "media": ["toon/ep{n2}/index.html"]},
+       {"tab": "animation", "id": "animation", "label": "애니메이션", "type": "video", "title": "name"}
+     ]},
+    {"id": "moms-strange-friends", "page": "mom", "title": "엄마의 기이한 친구들", "image": "/img/mom-cover.jpg",
+     "summary": "마음의 상처를 입은 엄마를 요양시키려고 산 집은 요물들의 아지트였다. '나'는 요물들을 내쫓는 대신 동거 계약을 맺는다. 조건은 하나, 엄마가 하고 싶은 것을 할 수 있게 돕고 지켜 줄 것.",
+     "sections": [
+       {"tab": "novel", "id": "episode", "label": "에피소드", "type": "text", "media": ["ep/ep{n2}.json", "audio/ep{n2}.mp3"], "note": "오디오 포함"}
+     ]},
+    {"id": "bongi-and-chani", "page": "bc", "title": "봉이&찬이", "image": "/img/bc-cover.jpg",
+     "summary": "깃발을 꽂아야만 직성이 풀리는 깃발 광인 봉이와, 무표정한 한마디로 브레이크를 거는 조련사 찬이. 세상의 모든 장소를 접수하려는 둘의 기상천외한 도전기.",
+     "sections": [
+       {"tab": "comic", "id": "toon", "label": "만화", "type": "image", "media": ["comic/c{n2}.webp"]},
+       {"tab": "animation", "id": "animation", "label": "애니메이션", "type": "video"}
+     ]},
+    {"id": "dream-harvesters", "page": "dh", "title": "꿈 수확자들", "image": "/img/dh-cover.jpg",
+     "summary": "인간의 꿈이 사라져 멸망 위기에 처한 드론 메이지 세계. 인간과 자신들을 구하기 위해 위험천만한 고대 마법을 찾아 나선 드론 메이지들의 여정.",
+     "sections": []},
+    {"id": "trip-to-shippo", "page": "sipo", "title": "시포의 여행", "image": "/img/sipo-cover.jpg",
+     "summary": "어린 왕자가 흥얼거리던 노래에 상자 속 어린 양 시포가 깨어난다. 상상력을 잃어 노래의 빛이 꺼진 우주에서 시포는 노래와 상상력으로 행성 주인들의 문제를 풀어 가고, 고요해진 우주에 다시 음악이 흐르기 시작한다.",
+     "sections": [
+       {"tab": "novel", "id": "episode", "label": "에피소드", "type": "text"},
+       {"tab": "animation", "id": "animation", "label": "애니메이션", "type": "video", "names": {"mv": "pilot-mv"}}
+     ]},
+    {"id": "omelrn-gets-rich", "page": "omel", "title": "0멜른의 부자 되기", "image": "/img/omel-cover2.jpg",
+     "summary": "언제나 머리로만 부자가 될 궁리를 하던 가난한 방랑 음악가 0멜른. “0을 모으면 부자가 될 수 있다”는 믿음으로 마법 피리를 불며 0을 모으는 여행을 떠난다. 그러나 0은 어떤 숫자와도 붙지 않으면 아무 가치가 없었다.",
+     "sections": [
+       {"tab": "novel", "id": "episode", "label": "에피소드", "type": "text"},
+       {"tab": "animation", "id": "animation", "label": "애니메이션", "type": "video", "names": {"sb": "pilot-storyboard", "theme": "theme-song"}}
+     ]},
+    {"id": "hellmap-hell", "page": "hell", "title": "저승 세계, 헬맵지옥", "image": "/img/hm-cover.jpg",
+     "summary": "이승의 죄를 심판하는 지옥이 있다면, 형벌 도구를 개발하는 지옥도 있다. 헬맵지옥 계신랄부 연구원들은 죄인을 혼쭐낼 극강의 매운맛을 만들지만, 너무 맛있게 만드는 탓에 오늘도 연구와 실험으로 바쁘다.",
+     "sections": [
+       {"tab": "novel", "id": "episode", "label": "에피소드", "type": "text"},
+       {"tab": "animation", "id": "animation", "label": "애니메이션", "type": "video", "names": {"op": "opening"}}
+     ]},
+    {"id": "zodiac-twelve", "page": "star", "title": "황도 12궁 이러쿵저러쿵", "image": "/img/star-cover.jpg",
+     "summary": "황도를 따라 사는 열두 별자리. 수호신과 수호성을 등에 업고도, 오늘도 서로 디스는 기본.",
+     "sections": [
+       {"tab": "episodes", "id": "episode", "label": "에피소드", "type": "text", "media": ["ep/ep{n2}.json"], "no": "{n}화"}
+     ]}
+  ],
+  "shorts": {
+    "zipper-kid":    {"title": "지퍼 아이", "folder": "shorts/zipper-kid", "en": "ZIPPER KID", "video": "/video/zipper_kid.mp4", "poster": "/img/zipper-poster.jpg", "w": 948, "h": 598, "dur": "3:52",
+                      "summary": "눈도, 코도, 입도 모두 지퍼로 된 아이의 이야기를 연필 드로잉으로 그린 단편 애니메이션."},
+    "milktea-lover": {"title": "밀크티 러버", "folder": "shorts/milktea-lover", "en": "MILKTEA LOVER", "video": "/video/milktea_lover.mp4", "poster": "/img/milktea-poster.jpg", "w": 1280, "h": 720, "dur": "0:04",
+                      "summary": "밀크티를 너무 좋아하는 아이가 부엌 가득 밀크티를 만들어 내는 짧은 애니메이션."},
+    "soulmate-mv":   {"title": "소울메이트 MV", "folder": "shorts/soulmate-mv", "en": "SOULMATE · MUSIC VIDEO", "video": "/video/soulmate_mv.mp4", "poster": "/img/soulmate-poster.jpg", "w": 848, "h": 480, "dur": "2:06",
+                      "summary": "닮은 듯 닮지 않은 티에로 쌍둥이의 우정을 담은 뮤직비디오."}
+  }
+}

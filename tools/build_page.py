@@ -134,7 +134,7 @@ def main():
         '<!doctype html>', '<html lang="ko">', '<head>', '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">',
         *extra, BASE_STYLE, '<script src="/_tierro/admin.js"></script>', '<script src="/_tierro/count.js"></script>',
-        *head_parts, '</head>', '<body>', body, count_tag, '</body>', '</html>', ''])
+        *head_parts, '</head>', '<body>', body, count_tag, '<script src="/_tierro/deeplink.js" defer></script>', '</body>', '</html>', ''])
     open(out_path, 'w', encoding='utf-8').write(html)
     print(note)
 

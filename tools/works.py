@@ -1,202 +1,375 @@
 #!/usr/bin/env python3
-"""public/works.json 관리 (작품 목록 · 공유 주소 · 알림 표시).
+"""public/works.json 만들기 · 고치기 (작품 조각 목록 · 고유 주소 · 미리보기 · 알림 표시).
 
   python3 tools/works.py build
-      works.json 검사 + 따로 페이지가 없는 작품(단편 등)의 공유 페이지를 works_pages.json 으로 만듦
-      (public/<folder>/index.html, 미리보기 이미지·제목 포함). 맨 위 updatedAt 도 맞춤.
+      설정(tools/works_config.json)에 따라 각 IP 페이지를 방문자 화면 그대로 열어, 지금 공개된 조각
+      (에피소드·웹툰·영상 …)을 모아 works.json 을 새로 씀. 조각마다 공유 페이지 public/w/<id>/ 를 만들고
+      (미리보기 이미지·제목, 열면 그 조각으로 바로 이동), 단편은 public/shorts/<id>/ 재생 페이지를 만듦.
+      - 처음 보는 조각 = 새로 공개 → createdAt=updatedAt=지금, "announce": true
+      - 조각의 파일(본문·이미지·영상)이나 제목·소개가 바뀜 → updatedAt=지금 (announce 는 내림)
+      - 비공개로 돌아간 조각은 목록과 공유 페이지에서 빠짐
+      필요: playwright (pip install playwright && playwright install chromium)
 
-  python3 tools/works.py touch <id 또는 사이트 폴더> [--announce "한 줄 설명"] [--when ISO시각]
-      작품을 수정했을 때. updatedAt 을 지금(또는 --when)으로 바꿈.
-      --announce 를 주면 "announce": true 와 "note" 를 넣고, 안 주면 둘 다 뺌.
-      알릴 만한 수정 = 새 회차·새 영상·새 웹툰처럼 방문자가 새로 볼 것이 생긴 경우, 새 작품 공개.
-      알리지 않는 수정 = 오타·디자인·버튼·공개 설정 정리·섬네일 교체 같은 손질.
+  python3 tools/works.py touch <id> [--announce "한 줄 설명"]
+      build 가 못 알아채는 수정(예: 같은 파일 이름의 이미지만 손봄)을 기록하거나, 수정에 알림을 붙일 때.
+      --announce 없이 쓰면 updatedAt 만 지금으로, 알림 표시는 내림.
 
-새 작품: works.json 의 works 에 항목을 추가(id는 바꾸지 않는 영문 소문자-하이픈 이름)하고,
-IP 페이지면 sites.json 의 해당 페이지에 "work_id", 단편 등은 works_pages.json 에 항목을 넣은 뒤 build.
+  python3 tools/works.py quiet <id>
+      build 가 새 조각/수정으로 잡았지만 알릴 일이 아닐 때 announce 만 내림.
 """
-import json, os, sys, argparse, html
+import json, os, sys, re, argparse, html, hashlib, subprocess, threading, shutil
 from datetime import datetime, timezone, timedelta
+from functools import partial
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WORKS = os.path.join(ROOT, 'public', 'works.json')
-PAGES = os.path.join(ROOT, 'tools', 'works_pages.json')
+PUB = os.path.join(ROOT, 'public')
+WORKS = os.path.join(PUB, 'works.json')
+CONFIG = os.path.join(ROOT, 'tools', 'works_config.json')
+STATE = os.path.join(ROOT, 'tools', 'works_state.json')
 SITES = os.path.join(ROOT, 'tools', 'sites.json')
 KST = timezone(timedelta(hours=9))
-TYPES = {'video', 'image', 'text'}
-KEYS = ['id', 'title', 'summary', 'type', 'createdAt', 'updatedAt', 'url', 'image', 'announce', 'note']
+KEYS = ['id', 'title', 'summary', 'type', 'createdAt', 'updatedAt', 'url', 'image', 'announce', 'note', 'work', 'kind']
+now = lambda: datetime.now(KST).replace(microsecond=0).isoformat()
+esc = lambda s: html.escape(str(s), quote=True)
 
 
-def load():
-    return json.load(open(WORKS, encoding='utf-8'))
+def jload(p, d=None):
+    try:
+        return json.load(open(p, encoding='utf-8'))
+    except FileNotFoundError:
+        return d
 
 
-def save(doc):
-    doc['works'] = [{k: w[k] for k in KEYS if k in w} | {k: v for k, v in w.items() if k not in KEYS} for w in doc['works']]
-    doc['updatedAt'] = max(w['updatedAt'] for w in doc['works'])
-    with open(WORKS, 'w', encoding='utf-8') as f:
-        json.dump(doc, f, ensure_ascii=False, indent=2)
+def jsave(p, obj):
+    with open(p, 'w', encoding='utf-8') as f:
+        json.dump(obj, f, ensure_ascii=False, indent=2)
         f.write('\n')
 
 
-def check(doc):
-    origin = doc['site'].rstrip('/')
-    seen, errs = set(), []
-    for w in doc['works']:
-        i = w.get('id', '')
-        if not i or i in seen or i != i.lower() or not all(c.isalnum() or c == '-' for c in i):
-            errs.append(f'id 문제: {i!r}')
-        seen.add(i)
-        for k in ['title', 'summary', 'type', 'createdAt', 'updatedAt', 'url', 'image']:
-            if not w.get(k):
-                errs.append(f'{i}: {k} 없음')
-        if w.get('type') not in TYPES:
-            errs.append(f'{i}: type 은 video/image/text 중 하나')
-        for k in ['url', 'image']:
-            u = w.get(k, '')
-            if not u.startswith(origin + '/'):
-                errs.append(f'{i}: {k} 는 {origin}/ 로 시작하는 절대 주소')
-            else:
-                rel = u[len(origin):].split('?')[0]
-                path = os.path.join(ROOT, 'public', rel.lstrip('/'))
-                if rel.endswith('/'):
-                    path = os.path.join(path, 'index.html')
-                if k == 'image' and not os.path.exists(path):
-                    errs.append(f'{i}: 이미지 파일 없음 {rel}')
-        for k in ['createdAt', 'updatedAt']:
-            try:
-                datetime.fromisoformat(w[k])
-            except Exception:
-                errs.append(f'{i}: {k} 형식(ISO 8601)')
-        if 'announce' in w and w['announce'] is not True:
-            errs.append(f'{i}: announce 는 true 이거나 아예 없음')
-    return errs
+# ───────── 페이지 훑기 ─────────
+SCAN_JS = r'''(sec)=>{
+  const vis=e=>!!(e.offsetWidth||e.offsetHeight||e.getClientRects().length);
+  const txt=e=>e?e.textContent.replace(/\s+/g,' ').trim():'';
+  const out=[];
+  for(const b of document.querySelectorAll('button[data-n],button[data-k]')){
+    if(!vis(b)||b.disabled||b.closest('nav,header,.tabs,[role=tablist]')) continue;
+    const key=b.dataset.n??b.dataset.k;
+    const t=b.querySelector('.ep-t');
+    let name=txt(b.querySelector('.toon-title,.ep-name,b > span'));
+    if(!name&&t){ const c=t.cloneNode(true); c.querySelectorAll('.ep-d,.toon-no').forEach(x=>x.remove()); name=txt(c); }
+    let no=txt(b.querySelector('.ep-no,.toon-no,.ep-dot'));
+    if(!no){ const bb=b.querySelector('b'); if(bb){ const c=bb.cloneNode(true); c.querySelectorAll('span').forEach(x=>x.remove()); no=txt(c);} }
+    const img=b.querySelector('img');
+    out.push({key, no, name, desc:txt(b.querySelector('.ep-d')), img:img?img.getAttribute('src'):null, media:null, video:false});
+  }
+  for(const v of document.querySelectorAll('video')){
+    if(!vis(v)) continue;
+    const src=v.getAttribute('src')||(v.querySelector('source')||{getAttribute:()=>null}).getAttribute('src');
+    if(!src) continue;
+    const box=(v.closest('.film-screen')||v).parentElement, h=box.querySelector('h3,figcaption');
+    let no='', name='';
+    if(h){ no=txt(h.querySelector('small')); const c=h.cloneNode(true); c.querySelectorAll('small,.len,.dur').forEach(x=>x.remove()); name=txt(c); }
+    out.push({key:src.replace(/^.*\//,'').replace(/\.[a-z0-9]+$/i,''), no, name, desc:'', img:v.getAttribute('poster'), media:src, video:true});
+  }
+  return out;
+}'''
 
 
-PAGE = '''<!doctype html>
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
+def scan(cfg):
+    from playwright.sync_api import sync_playwright
+    srv = ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=PUB))
+    srv.handle_error = lambda *a: None   # 브라우저가 영상 받기를 중간에 끊는 것은 무시
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    base = f'http://127.0.0.1:{srv.server_address[1]}'
+    found = {}
+    try:
+        with sync_playwright() as p:
+            br = p.chromium.launch()
+            pg = br.new_page(viewport={'width': 1280, 'height': 900})
+            for ip in cfg['ips']:
+                found[ip['id']] = {}
+                for sec in ip['sections']:
+                    pg.goto(f"{base}/{ip['page']}/", wait_until='load')
+                    pg.wait_for_timeout(700)
+                    ok = pg.evaluate("t=>{const b=document.querySelector('[data-tab=\"'+t+'\"]'); if(!b) return false; b.click(); return true}", sec['tab'])
+                    if not ok:
+                        raise SystemExit(f"{ip['page']}: 탭 {sec['tab']} 을 찾지 못함")
+                    pg.wait_for_timeout(700)
+                    items = pg.evaluate(SCAN_JS, sec)
+                    seen, uniq = set(), []
+                    for it in items:
+                        if it['key'] not in seen:
+                            seen.add(it['key']); uniq.append(it)
+                    found[ip['id']][sec['tab']] = uniq
+            br.close()
+    finally:
+        srv.shutdown()
+    return found
+
+
+# ───────── 조각 → 항목 ─────────
+def piece_id(sec, key):
+    m = re.fullmatch(r't(\d+)', key)
+    if m:
+        return f"trailer-{int(m[1]):02d}"
+    m = re.fullmatch(r'e(\d+)(?:-(\d+))?', key)
+    if m:
+        return f"{sec['id']}-{int(m[1]):02d}" + (f"-part-{m[2]}" if m[2] else '')
+    if key.isdigit():
+        return f"{sec['id']}-{int(key):02d}"
+    if key in sec.get('names', {}):
+        return sec['names'][key]
+    m = re.fullmatch(r'ep(\d+)', key)
+    if m:
+        return f"{sec['id']}-{int(m[1]):02d}"
+    return f"{sec['id']}-" + re.sub(r'[^a-z0-9]+', '-', key.lower()).strip('-')
+
+
+def clean_no(no):
+    no = re.sub(r'\s*·\s*\d+\s*CUTS', '', no or '', flags=re.I)
+    no = re.sub(r'\s*·\s*\d+:\d\d$', '', no)
+    return no.strip()
+
+
+def files_for(ip, sec, it):
+    page = os.path.join(PUB, ip['page'])
+    fs = []
+    if it['img']:
+        fs.append(os.path.join(page, it['img']))
+    if it['media']:
+        fs.append(os.path.join(page, it['media']))
+    elif it['img'] and it['img'].endswith('.jpg') and os.path.exists(os.path.join(page, it['img'][:-4] + '.mp4')):
+        fs.append(os.path.join(page, it['img'][:-4] + '.mp4'))
+    if it['key'].isdigit():
+        n = int(it['key'])
+        for pat in sec.get('media', []):
+            f = os.path.join(page, pat.format(n=n, n2=f'{n:02d}'))
+            if os.path.exists(f):
+                fs.append(f)
+                if '{n2}/ko' in pat or pat.endswith('.html'):
+                    break
+    return [f for f in fs if os.path.exists(f)]
+
+
+def digest(parts, files):
+    h = hashlib.sha256('\n'.join(parts).encode())
+    for f in sorted(set(files)):
+        h.update(open(f, 'rb').read())
+    return h.hexdigest()[:16]
+
+
+def git_dates(files):
+    first, last = [], []
+    for f in files:
+        r = subprocess.run(['git', 'log', '--format=%cI', '--', os.path.relpath(f, ROOT)], cwd=ROOT, capture_output=True, text=True).stdout.split()
+        if r:
+            last.append(r[0]); first.append(r[-1])
+    if not first:
+        return None, None
+    return min(first), max(last)
+
+
+def items_from(cfg, found, origin):
+    out = []
+    ipdesc = {k: v.get('description', '') for k, v in jload(SITES)['pages'].items()}
+    for ip in cfg['ips']:
+        intro_files = [os.path.join(PUB, ip['image'].lstrip('/')), os.path.join(PUB, ip['page'], 'src', 'page.html')]
+        out.append(dict(id=ip['id'], title=ip['title'], summary=ip['summary'], type='text',
+                        url=f"{origin}/{ip['page']}/", image=origin + ip['image'], work=ip['id'], kind='intro',
+                        _hash=digest([ip['title'], ip['summary']], intro_files[:1]), _files=intro_files, _share=None))
+        for sec in ip['sections']:
+            for it in found[ip['id']].get(sec['tab'], []):
+                pid = f"{ip['id']}-{piece_id(sec, it['key'])}"
+                no = sec['no'].format(n=it['key']) if sec.get('no') else clean_no(it['no'])
+                if it['key'].startswith('t') and sec['type'] == 'video' and not it['video']:
+                    label = '예고편'
+                    disp = it['name'].replace('예고편', '').strip()
+                else:
+                    label = sec['label']
+                    disp = it['name'] if sec.get('title') == 'name' else ' '.join(x for x in [no, it['name']] if x)
+                title = f"{ip['title']} · {label} {disp}".strip()
+                summary = it['desc'] or f"{label} {disp} · {ipdesc.get(ip['page'], ip['summary'])}"
+                if sec.get('note'):
+                    summary += f" ({sec['note']})"
+                if sec['type'] == 'text' or not it['img']:
+                    image = origin + ip['image']
+                else:
+                    image = f"{origin}/{ip['page']}/{it['img'].lstrip('/')}"
+                fs = files_for(ip, sec, it)
+                out.append(dict(id=pid, title=title, summary=summary, type=sec['type'],
+                                url=f"{origin}/w/{pid}/", image=image, work=ip['id'],
+                                kind='trailer' if label == '예고편' else sec['id'],
+                                _hash=digest([title, summary, image], fs), _files=fs,
+                                _share=f"/{ip['page']}/#{sec['tab']}/{it['key']}"))
+    for sid, s in cfg['shorts'].items():
+        fs = [os.path.join(PUB, s['poster'].lstrip('/')), os.path.join(PUB, s['video'].lstrip('/'))]
+        out.append(dict(id=sid, title=s['title'], summary=s['summary'], type='video',
+                        url=f"{origin}/{s['folder']}/", image=origin + s['poster'], work=sid, kind='short',
+                        _hash=digest([s['title'], s['summary']], fs), _files=fs, _share=None, _short=s))
+    return out
+
+
+# ───────── 페이지 쓰기 ─────────
+SHARE = '''<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{title} · 티에로 스튜디오</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
 <meta name="description" content="{summary}">
-<meta property="og:type" content="video.other">
+<meta property="og:type" content="{ogtype}">
 <meta property="og:site_name" content="티에로 스튜디오 · TIERRO STUDIO">
-<meta property="og:title" content="{title} · 티에로 스튜디오">
+<meta property="og:title" content="{title}">
 <meta property="og:description" content="{summary}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{image}">
-<meta property="og:video" content="{video_abs}">
-<meta property="og:video:type" content="video/mp4">
-<meta property="og:video:width" content="{w}">
-<meta property="og:video:height" content="{h}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{url}">
 <link rel="icon" href="/img/twin-y.png">
-<link rel="alternate" type="application/json" title="works" href="/works.json">
-<style>
-:root{{color-scheme:light;--ink:#14161c;--mute:#6b7080;--line:#dfe2ea;--b:#2f5bd3;--bg:#f4f6fa}}
-*{{box-sizing:border-box}}
-body{{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased}}
-.wrap{{max-width:1040px;margin:0 auto;padding:0 20px}}
-header{{border-bottom:1px solid var(--line);background:rgba(244,246,250,.92);position:sticky;top:0;backdrop-filter:blur(8px)}}
-header .wrap{{display:flex;align-items:center;justify-content:space-between;height:60px}}
-.mark{{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.04em;color:var(--ink);text-decoration:none}}
-.dots{{display:inline-flex;gap:2px}}.dots i{{width:10px;height:10px;transform:rotate(45deg);border-radius:2px;background:#5a6b3a}}.dots i+i{{background:var(--b)}}
-.back{{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;letter-spacing:.08em;color:var(--mute);text-decoration:none}}
-.back:hover{{color:var(--ink)}}
-main{{padding:36px 0 64px}}
-.kicker{{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.72rem;letter-spacing:.3em;color:var(--mute);margin:0 0 10px}}
-h1{{margin:0;font-size:clamp(1.8rem,4.5vw,2.8rem);letter-spacing:-.03em;line-height:1.15}}
-h1 small{{display:block;margin-top:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:400;font-size:.72rem;letter-spacing:.34em;color:var(--mute)}}
-.player{{margin:28px 0 20px;background:#000;border-radius:16px;overflow:hidden}}
-.player video{{display:block;width:100%;height:auto;max-height:80vh;aspect-ratio:{w}/{h};background:#000}}
-.summary{{font-size:1.05rem;line-height:1.75;max-width:720px;margin:0}}
-.meta{{display:flex;gap:16px;margin-top:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.74rem;color:var(--mute)}}
-.more{{display:inline-block;margin-top:32px;padding:12px 20px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-size:.92rem}}
-footer{{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-size:.78rem}}
-</style>
-<script src="/_tierro/count.js"></script>
+<script>location.replace({target});</script>
+<style>body{{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:#f4f6fa;color:#14161c}}a{{color:#2f5bd3}}</style>
 </head>
-<body>
-<header><div class="wrap"><a class="mark" href="/"><span class="dots" aria-hidden="true"><i></i><i></i></span>TIERRO</a><a class="back" href="/#shorts">← 단편 전체 · All Shorts</a></div></header>
-<main><div class="wrap">
-  <p class="kicker">SHORT · 단편</p>
-  <h1>{title}<small>{en}</small></h1>
-  <div class="player"><video controls playsinline preload="metadata" poster="{poster}" width="{w}" height="{h}"><source src="{video}" type="video/mp4"></video></div>
-  <p class="summary">{summary}</p>
-  <div class="meta"><span>{dur}</span><span>티에로 스튜디오</span></div>
-  <a class="more" href="/">티에로 스튜디오의 다른 작품 보기 →</a>
-</div></main>
-<footer><div class="wrap">© 2026 TIERRO STUDIO</div></footer>
-<script>TIERRO.count({count_path}, {count_title});</script>
-</body>
+<body><p><a href="{target_attr}">{title} 보러 가기 →</a></p></body>
 </html>
 '''
 
+SHORT = open(os.path.join(ROOT, 'tools', 'short_page.html'), encoding='utf-8').read() if os.path.exists(os.path.join(ROOT, 'tools', 'short_page.html')) else None
+
+
+def write_pages(items, origin):
+    keep = set()
+    wdir = os.path.join(PUB, 'w')
+    for w in items:
+        if w['_share']:
+            d = os.path.join(wdir, w['id'])
+            os.makedirs(d, exist_ok=True)
+            keep.add(w['id'])
+            open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(SHARE.format(
+                title=esc(w['title'] + ' · 티에로 스튜디오'), summary=esc(w['summary']), url=esc(w['url']),
+                image=esc(w['image']), ogtype='video.other' if w['type'] == 'video' else 'article',
+                target=json.dumps(w['_share']), target_attr=esc(w['_share'])))
+        if w.get('_short'):
+            s = w['_short']
+            d = os.path.join(PUB, s['folder'])
+            os.makedirs(d, exist_ok=True)
+            open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(SHORT.format(
+                title=esc(w['title']), summary=esc(w['summary']), url=esc(w['url']), image=esc(w['image']),
+                en=esc(s.get('en', '')), video=esc(s['video']), video_abs=esc(origin + s['video']),
+                poster=esc(s['poster']), w=s['w'], h=s['h'], dur=esc(s.get('dur', '')),
+                count_path=json.dumps(f"/go/{w['id']}/"), count_title=json.dumps(w['title'], ensure_ascii=False)))
+    if os.path.isdir(wdir):
+        for name in os.listdir(wdir):
+            if name not in keep:
+                shutil.rmtree(os.path.join(wdir, name))
+
 
 def build():
-    doc = load()
-    errs = check(doc)
-    pages = {k: v for k, v in json.load(open(PAGES, encoding='utf-8')).items() if not k.startswith('_')}
-    origin = doc['site'].rstrip('/')
-    byid = {w['id']: w for w in doc['works']}
-    for i, p in pages.items():
-        w = byid.get(i)
-        if not w:
-            errs.append(f'works_pages.json 의 {i} 가 works.json 에 없음')
-            continue
-        if w['url'] != f"{origin}/{p['folder']}/":
-            errs.append(f"{i}: url 이 {origin}/{p['folder']}/ 이어야 함")
-        e = lambda s: html.escape(str(s), quote=True)
-        out = PAGE.format(title=e(w['title']), summary=e(w['summary']), url=e(w['url']), image=e(w['image']),
-                          en=e(p.get('en', '')), video=e(p['video']), video_abs=e(origin + p['video']),
-                          poster=e(p['poster']), w=p['w'], h=p['h'], dur=e(p.get('dur', '')),
-                          count_path=json.dumps(f"/go/{i}/"), count_title=json.dumps(w['title'], ensure_ascii=False))
-        d = os.path.join(ROOT, 'public', p['folder'])
-        os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(out)
-    sites = json.load(open(SITES, encoding='utf-8'))
-    for folder, meta in sites['pages'].items():
-        wid = meta.get('work_id')
-        if wid and wid not in byid:
-            errs.append(f'sites.json {folder!r} 의 work_id {wid} 가 works.json 에 없음')
-        if wid and byid.get(wid) and byid[wid]['url'] != f'{origin}/{folder}/':
-            errs.append(f'{wid}: url 이 {origin}/{folder}/ 이어야 함')
-    save(doc)
+    cfg = jload(CONFIG)
+    origin = jload(SITES)['origin'].rstrip('/')
+    state = jload(STATE, {})
+    first_run = not state
+    found = scan(cfg)
+    items = items_from(cfg, found, origin)
+    t = now()
+    report = []
+    for w in items:
+        s = state.get(w['id'])
+        if s is None:
+            if first_run:
+                c, u = git_dates(w['_files'])
+                s = {'createdAt': c or t, 'updatedAt': u or t, 'hash': w['_hash']}
+            else:
+                s = {'createdAt': t, 'updatedAt': t, 'hash': w['_hash'], 'announce': True, 'note': '새로 공개'}
+                report.append(f"새로 공개: {w['id']}")
+            state[w['id']] = s
+        elif s['hash'] != w['_hash']:
+            s.update(updatedAt=t, hash=w['_hash'])
+            s.pop('announce', None); s.pop('note', None)
+            report.append(f"수정: {w['id']}")
+    ids = {w['id'] for w in items}
+    for gone in [k for k in state if k not in ids]:
+        report.append(f"목록에서 빠짐(비공개·삭제): {gone}")
+        del state[gone]
+    works = []
+    for w in items:
+        s = state[w['id']]
+        row = {k: w[k] for k in ['id', 'title', 'summary', 'type']}
+        row.update(createdAt=s['createdAt'], updatedAt=s['updatedAt'], url=w['url'], image=w['image'])
+        if s.get('announce'):
+            row['announce'] = True
+            row['note'] = s.get('note', '')
+        row.update(work=w['work'], kind=w['kind'])
+        works.append(row)
+    errs = check(works, origin)
+    write_pages(items, origin)
+    jsave(STATE, state)
+    jsave(WORKS, {'site': origin, 'updatedAt': max(w['updatedAt'] for w in works), 'works': works})
+    for r in report:
+        print(r)
     if errs:
-        print('문제:\n  ' + '\n  '.join(errs))
-        sys.exit(1)
-    print(f'ok · 작품 {len(doc["works"])}개 · 공유 페이지 {len(pages)}개')
+        print('문제:\n  ' + '\n  '.join(errs)); sys.exit(1)
+    print(f"ok · 항목 {len(works)}개 (IP 소개 {sum(w['kind']=='intro' for w in works)}, 조각 {sum(w['kind'] not in ('intro','short') for w in works)}, 단편 {sum(w['kind']=='short' for w in works)})")
 
 
-def touch(key, announce=None, when=None):
-    doc = load()
-    sites = json.load(open(SITES, encoding='utf-8'))
-    wid = sites['pages'].get(key, {}).get('work_id', key)
-    w = next((x for x in doc['works'] if x['id'] == wid), None)
-    if not w:
-        sys.exit(f'작품을 찾지 못함: {key}')
-    w['updatedAt'] = when or datetime.now(KST).replace(microsecond=0).isoformat()
+def check(works, origin):
+    errs, seen = [], set()
+    for w in works:
+        if w['id'] in seen or not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', w['id']):
+            errs.append(f"id 문제: {w['id']}")
+        seen.add(w['id'])
+        if w['type'] not in ('video', 'image', 'text'):
+            errs.append(f"{w['id']}: type")
+        for k in ['url', 'image']:
+            if not w[k].startswith(origin + '/'):
+                errs.append(f"{w['id']}: {k} 절대 주소 아님")
+        img = os.path.join(PUB, w['image'][len(origin) + 1:])
+        if not os.path.exists(img):
+            errs.append(f"{w['id']}: 이미지 없음 {w['image']}")
+    return errs
+
+
+def set_flag(wid, announce=None, bump=True):
+    state = jload(STATE, {})
+    if wid not in state:
+        sys.exit(f'없는 id: {wid}')
+    s = state[wid]
+    if bump:
+        s['updatedAt'] = now()
     if announce:
-        w['announce'] = True
-        w['note'] = announce
+        s['announce'] = True; s['note'] = announce
     else:
-        w.pop('announce', None)
-        w.pop('note', None)
-    save(doc)
-    print(f"{wid}: updatedAt={w['updatedAt']}" + (f" announce: {announce}" if announce else ''))
+        s.pop('announce', None); s.pop('note', None)
+    jsave(STATE, state)
+    doc = jload(WORKS)
+    for w in doc['works']:
+        if w['id'] == wid:
+            w['updatedAt'] = s['updatedAt']
+            w.pop('announce', None); w.pop('note', None)
+            if announce:
+                rest = {k: w.pop(k) for k in ['work', 'kind']}
+                w['announce'] = True; w['note'] = announce
+                w.update(rest)
+    doc['updatedAt'] = max(w['updatedAt'] for w in doc['works'])
+    jsave(WORKS, doc)
+    print(f"{wid}: updatedAt={s['updatedAt']}" + (f" · announce: {announce}" if announce else ' · announce 없음'))
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest='cmd', required=True)
     sub.add_parser('build')
-    t = sub.add_parser('touch')
-    t.add_argument('key')
-    t.add_argument('--announce')
-    t.add_argument('--when')
+    t = sub.add_parser('touch'); t.add_argument('id'); t.add_argument('--announce')
+    q = sub.add_parser('quiet'); q.add_argument('id')
     a = ap.parse_args()
     if a.cmd == 'build':
         build()
+    elif a.cmd == 'touch':
+        set_flag(a.id, a.announce, True)
     else:
-        touch(a.key, a.announce, a.when)
+        set_flag(a.id, None, False)

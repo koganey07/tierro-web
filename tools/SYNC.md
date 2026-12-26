@@ -26,9 +26,7 @@
      `edit_version`으로 `index.html`과 `src/page.html`(path 지정) 두 파일의
      `<script id="pub-state" type="application/json">…</script>` 안을 출력의 JSON으로 교체
      (공개 아티팩트라 `shared_live: "public"`, `artifact_title` 필요). 그다음 `synced_version`을 새 버전으로.
-3-1. **작품 목록(`public/works.json`) 갱신** — 아래 "works.json" 절 참고.
-   반영한 페이지에 방문자가 볼 변화가 있었으면 `python3 tools/works.py touch <페이지>` (알릴 만하면 `--announce "한 줄"`).
-   스튜디오 홈에 작품·단편이 새로 생겼으면 works.json 에 항목을 추가하고 `python3 tools/works.py build`.
+3-1. **작품 목록 갱신**: 모든 페이지를 본 뒤 **반영할 것이 없었어도 매번** `python3 tools/works.py build` (사이트 작업자 패널에서 회차를 공개한 경우도 여기서 잡힘). works.json·공유 페이지가 바뀌었으면 커밋. 아래 "works.json" 절 참고.
 4. `sites.json`의 `synced_version`을 (아티팩트에 되돌려 넣었다면 그 새 버전으로) 갱신. `tools/base/`도 함께 커밋 → 커밋(메시지: `아티팩트 반영: <페이지 이름>`) → `git push origin HEAD:main`
 5. GitHub check run `Workers Builds: tierro-web`가 success인지 확인.
 
@@ -49,20 +47,26 @@
 사용자에게 페이지에서 "2단계" 버튼을 눌러 달라고 함 → 파일 전체가 PNG 자산으로 저장됨 →
 `read_asset`를 byte_offset으로 나눠 받아 합치고 `/tmp/png/dec.py`(앞 4바이트=길이, RGB 바이트) 방식으로 풀어 sha256 확인.
 
-## works.json (작품 목록 · 공유 주소)
-`public/works.json` = 사이트의 모든 작품 목록(https://tierro-web.koganey07.workers.dev/works.json).
-항목: `id`(바뀌지 않는 영문 이름, 절대 바꾸지 않음) · `title` · `summary` · `type`(video/image/text 중 대표 하나) ·
-`createdAt` · `updatedAt`(ISO 8601, +09:00) · `url`(작품 고유 주소) · `image`(미리보기 이미지) · 알릴 때만 `announce: true` + `note`.
+## works.json (작품 조각 목록 · 공유 주소)
+`public/works.json` = 사이트에 지금 공개된 모든 조각 목록(https://tierro-web.koganey07.workers.dev/works.json).
+- 항목 종류(`kind`): IP 소개(`intro`), 에피소드(`episode`, 글), 웹툰·만화(`webtoon`/`toon`), 애니메이션(`animation`), 예고편(`trailer`), 단편(`short`). `work` = 속한 IP의 id.
+- 필드: `id`(바뀌지 않는 영문 이름) · `title` · `summary` · `type`(video/image/text) · `createdAt` · `updatedAt` · `url` · `image` · 알릴 때만 `announce: true` + `note`.
+- 미리보기 이미지: 소개·글 = IP 메인 이미지, 웹툰 = 회차 섬네일, 영상 = 영상 섬네일(포스터).
+- 주소: IP 소개 = `/<폴더>/`, 조각 = `/w/<id>/`(미리보기 이미지·제목이 있는 공유 페이지, 열면 `/<폴더>/#<탭>/<번호>`로 넘어가
+  `public/_tierro/deeplink.js`가 그 회차·영상을 바로 엶), 단편 = `/shorts/<id>/` 재생 페이지.
 
-- **작품을 추가하거나 수정할 때마다 반드시 함께 갱신**하고 같은 커밋에 넣음. 마지막에 `python3 tools/works.py build`(검사 + 공유 페이지 생성)가 ok 여야 함.
-- 수정: `python3 tools/works.py touch <id 또는 폴더> [--announce "한 줄 설명"]`
-  - 알릴 만한 수정(`--announce`): 새 회차·새 웹툰·새 영상·새 에피소드가 공개됨, 새 작품 공개, 작품을 크게 다시 만듦(예: 영상 전면 교체).
-  - 알리지 않는 수정(그냥 touch): 오타, 디자인·레이아웃, 섬네일·자막 손질, 공개 설정 정리, 링크 수정.
-  - 방문자가 볼 변화가 전혀 없는 반영(예약 작업이 붙인 UPDATE 표시만 바뀜 등)은 touch 하지 않음.
-  - touch 는 이전의 announce/note 를 지움(announce 는 "가장 최근 수정"에 대한 표시).
-- 새 작품: works.json 에 항목 추가(createdAt=updatedAt=공개 시각, 새 작품 공개는 announce).
-  - IP 페이지: `sites.json` 그 페이지에 `"work_id"`, url = `https://…/<폴더>/`, image = 그 페이지의 og_image.
-  - 단편 등 따로 페이지가 없는 작품: `tools/works_pages.json`에 folder(`shorts/<id>`)·영상·포스터·크기·길이를 넣으면
-    build 가 `public/shorts/<id>/index.html`(재생 화면 + 미리보기 이미지·제목) 을 만듦. url = `https://…/shorts/<id>/`.
-- 작품 이름·소개(logline)가 바뀌면 works.json 의 title/summary 와 `sites.json` 의 og 정보도 같이 고침.
-- 미리보기 태그(og:url·og:image 절대 주소)는 `build_page.py`가 `sites.json`의 `origin`으로 만듦. 도메인을 바꾸면 `origin`과 works.json 의 `site`·주소들을 함께 바꿈.
+**작품을 추가하거나 수정할 때마다(사람 요청이든 예약 작업이든) 마지막에 반드시 `python3 tools/works.py build` 후 같은 커밋에 넣음.**
+build 는 각 IP 페이지를 방문자 화면으로 열어 공개된 조각만 모으고, 지난번(`tools/works_state.json`)과 비교해:
+- 새로 공개된 조각 → createdAt=updatedAt=지금, `announce: true`, note "새로 공개" (출력 "새로 공개: …")
+- 파일·제목·소개가 바뀐 조각 → updatedAt=지금, announce 내림 (출력 "수정: …")
+- 비공개로 돌아가거나 지워진 조각 → 목록·공유 페이지에서 빠짐
+그다음 출력을 보고 판단:
+- "수정" 중 알릴 만한 것(영상 전면 교체, 웹툰 회차 새 버전처럼 방문자가 새로 볼 것이 생김) → `python3 tools/works.py touch <id> --announce "한 줄 설명"`
+- "새로 공개" 중 알릴 일이 아닌 것(예: 설정 정리로 다시 보이게 된 것) → `python3 tools/works.py quiet <id>`
+- 알리지 않는 수정: 오타, 디자인·레이아웃, 섬네일·자막 손질, 공개 설정 정리, 링크 수정.
+- build 가 못 알아채는 수정(같은 파일인데 내용만 바뀜 등)은 `touch <id>` 로 기록.
+
+새 작품·새 섹션·새 단편: `tools/works_config.json`에 추가(IP: id·page·title·summary·image·탭별 sections, 단편: shorts 항목)한 뒤 build.
+IP 이름·소개(logline)가 바뀌면 works_config.json 과 `sites.json`의 og 정보를 같이 고침.
+build 에는 playwright 가 필요(`pip install playwright && playwright install chromium`).
+미리보기 태그(og:url·og:image 절대 주소)는 `build_page.py`가 `sites.json`의 `origin`으로 만듦.
