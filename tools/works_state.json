@@ -46,16 +46,6 @@
     "updatedAt": "2026-12-20T23:04:17+09:00",
     "hash": "edfe9fd4ffbca4a3"
   },
-  "uncanny-valley-animation-02": {
-    "createdAt": "2026-12-20T23:04:17+09:00",
-    "updatedAt": "2026-12-20T23:04:17+09:00",
-    "hash": "3f814d7a5908fc70"
-  },
-  "uncanny-valley-animation-03": {
-    "createdAt": "2026-12-20T23:04:17+09:00",
-    "updatedAt": "2026-12-20T23:04:17+09:00",
-    "hash": "24bdf54fec06b2eb"
-  },
   "boundary-of-shedding": {
     "createdAt": "2026-12-16T13:08:58+09:00",
     "updatedAt": "2026-12-23T17:28:58+09:00",
@@ -121,26 +111,6 @@
     "hash": "e67a3df9ef02650e",
     "announce": true,
     "note": "애니메이션 Chapter 1 새 영상(1~3편) 공개"
-  },
-  "boundary-of-shedding-animation-02": {
-    "createdAt": "2026-12-16T15:56:00+09:00",
-    "updatedAt": "2026-12-16T15:56:00+09:00",
-    "hash": "dc147ed31532832f"
-  },
-  "boundary-of-shedding-animation-03": {
-    "createdAt": "2026-12-16T15:56:00+09:00",
-    "updatedAt": "2026-12-16T15:56:00+09:00",
-    "hash": "8f10ca690ce298ee"
-  },
-  "boundary-of-shedding-animation-04": {
-    "createdAt": "2026-12-16T15:56:00+09:00",
-    "updatedAt": "2026-12-16T15:56:00+09:00",
-    "hash": "238882f7729cd76d"
-  },
-  "boundary-of-shedding-animation-05": {
-    "createdAt": "2026-12-16T15:56:00+09:00",
-    "updatedAt": "2026-12-16T15:56:00+09:00",
-    "hash": "ee23a44be025364d"
   },
   "moms-strange-friends": {
     "createdAt": "2026-12-16T13:08:58+09:00",

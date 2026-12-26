@@ -113,30 +113,6 @@
       "kind": "animation"
     },
     {
-      "id": "uncanny-valley-animation-02",
-      "title": "불쾌한 골짜기 · 애니메이션 EP.02 목소리 없는 자의 복수",
-      "summary": "애니메이션 EP.02 목소리 없는 자의 복수 · 인간의 목소리가 자산으로 거래되는 세상. 목소리를 팔아 생계를 꾸리려던 소년은 사고에 휘말리고 범인을 추적한다.",
-      "type": "video",
-      "createdAt": "2026-12-20T23:04:17+09:00",
-      "updatedAt": "2026-12-20T23:04:17+09:00",
-      "url": "https://tierro-web.koganey07.workers.dev/w/uncanny-valley-animation-02/",
-      "image": "https://tierro-web.koganey07.workers.dev/uv/video/ep02.jpg",
-      "work": "uncanny-valley",
-      "kind": "animation"
-    },
-    {
-      "id": "uncanny-valley-animation-03",
-      "title": "불쾌한 골짜기 · 애니메이션 EP.03 이단자 집단",
-      "summary": "애니메이션 EP.03 이단자 집단 · 인간의 목소리가 자산으로 거래되는 세상. 목소리를 팔아 생계를 꾸리려던 소년은 사고에 휘말리고 범인을 추적한다.",
-      "type": "video",
-      "createdAt": "2026-12-20T23:04:17+09:00",
-      "updatedAt": "2026-12-20T23:04:17+09:00",
-      "url": "https://tierro-web.koganey07.workers.dev/w/uncanny-valley-animation-03/",
-      "image": "https://tierro-web.koganey07.workers.dev/uv/video/ep03.jpg",
-      "work": "uncanny-valley",
-      "kind": "animation"
-    },
-    {
       "id": "boundary-of-shedding",
       "title": "탈피의 경계",
       "summary": "인간이 되길 원하는 기계 인간과 기계 인간이 되길 원하는 인간이 공존하는 세계. 신체 요소 거래가 합법인 사회에서 이식 일을 하는 한 외과 의사는 누구도 접근하지 않았던 '뇌'를 접하게 되면서 삶이 바뀐다.",
@@ -283,54 +259,6 @@
       "image": "https://tierro-web.koganey07.workers.dev/tbs/video/ep01-3.jpg",
       "announce": true,
       "note": "애니메이션 Chapter 1 새 영상(1~3편) 공개",
-      "work": "boundary-of-shedding",
-      "kind": "animation"
-    },
-    {
-      "id": "boundary-of-shedding-animation-02",
-      "title": "탈피의 경계 · 애니메이션 Chapter 2",
-      "summary": "애니메이션 Chapter 2 · 인간과 기계 인간의 신체 요소 거래가 합법인 사회, 이식 외과 의사가 '뇌'를 마주하며 삶이 바뀌는 SF 스릴러.",
-      "type": "video",
-      "createdAt": "2026-12-16T15:56:00+09:00",
-      "updatedAt": "2026-12-16T15:56:00+09:00",
-      "url": "https://tierro-web.koganey07.workers.dev/w/boundary-of-shedding-animation-02/",
-      "image": "https://tierro-web.koganey07.workers.dev/tbs/video/ep02.jpg",
-      "work": "boundary-of-shedding",
-      "kind": "animation"
-    },
-    {
-      "id": "boundary-of-shedding-animation-03",
-      "title": "탈피의 경계 · 애니메이션 Chapter 3",
-      "summary": "애니메이션 Chapter 3 · 인간과 기계 인간의 신체 요소 거래가 합법인 사회, 이식 외과 의사가 '뇌'를 마주하며 삶이 바뀌는 SF 스릴러.",
-      "type": "video",
-      "createdAt": "2026-12-16T15:56:00+09:00",
-      "updatedAt": "2026-12-16T15:56:00+09:00",
-      "url": "https://tierro-web.koganey07.workers.dev/w/boundary-of-shedding-animation-03/",
-      "image": "https://tierro-web.koganey07.workers.dev/tbs/video/ep03.jpg",
-      "work": "boundary-of-shedding",
-      "kind": "animation"
-    },
-    {
-      "id": "boundary-of-shedding-animation-04",
-      "title": "탈피의 경계 · 애니메이션 Chapter 4",
-      "summary": "애니메이션 Chapter 4 · 인간과 기계 인간의 신체 요소 거래가 합법인 사회, 이식 외과 의사가 '뇌'를 마주하며 삶이 바뀌는 SF 스릴러.",
-      "type": "video",
-      "createdAt": "2026-12-16T15:56:00+09:00",
-      "updatedAt": "2026-12-16T15:56:00+09:00",
-      "url": "https://tierro-web.koganey07.workers.dev/w/boundary-of-shedding-animation-04/",
-      "image": "https://tierro-web.koganey07.workers.dev/tbs/video/ep04.jpg",
-      "work": "boundary-of-shedding",
-      "kind": "animation"
-    },
-    {
-      "id": "boundary-of-shedding-animation-05",
-      "title": "탈피의 경계 · 애니메이션 Chapter 5",
-      "summary": "애니메이션 Chapter 5 · 인간과 기계 인간의 신체 요소 거래가 합법인 사회, 이식 외과 의사가 '뇌'를 마주하며 삶이 바뀌는 SF 스릴러.",
-      "type": "video",
-      "createdAt": "2026-12-16T15:56:00+09:00",
-      "updatedAt": "2026-12-16T15:56:00+09:00",
-      "url": "https://tierro-web.koganey07.workers.dev/w/boundary-of-shedding-animation-05/",
-      "image": "https://tierro-web.koganey07.workers.dev/tbs/video/ep05.jpg",
       "work": "boundary-of-shedding",
       "kind": "animation"
     },
